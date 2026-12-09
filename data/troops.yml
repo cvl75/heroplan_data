@@ -1197,6 +1197,41 @@ troops:
       defense: 33
       health: 35
       mana: 11
+#  five_star_:
+#    key: five_star_
+#    id: 72
+#    stars: 5
+#    name: xx
+#    description: xx
+#    ability:
+#      icon: .jpg
+#      description: |-
+#        xx
+#         * xx
+#         * x
+#    images:
+#      full:
+#        purple: .jpg
+#        yellow: .jpg
+#        blue: .jpg
+#        green: .jpg
+#        red: .jpg
+#      half:
+#        purple: .jpg
+#        yellow: .jpg
+#        blue: .jpg
+#        green: .jpg
+#        red: .jpg
+#    mana_bonus:
+#      1: 1
+#      9: 1
+#      19: 1
+#      28: 1
+#    max_level_stats:
+#      attack: 33
+#      defense: 33
+#      health: 35
+#      mana: 11
 
 max_level_by_stars:
   1: 10
