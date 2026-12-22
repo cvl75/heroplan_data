@@ -1,0 +1,64 @@
+---
+name: Jim Cool
+source: tavernoflegends
+family: gridiron
+speed: Two-Way
+class: Ranger
+power: 549
+attack: 559
+defense: 540
+health: 985
+skillsObj:
+  special: s_jimcool
+  passives: "@p_stopChainAttacks#@\r\n@p_playBall#element=Holy;teamAhit=150;teamAdelay=3;teamAincrease=25;teamAmaxDmg=225;teamDdelay=2;teamDhit=250@"
+skill: Golden Comet
+effects:
+- 'Attack Team:'
+- ' * Deals 255% damage to the target and nearby enemies.'
+- ' * The caster and nearby allies are immune to new status ailments for 3 turns.
+  This effect is Stubborn. (Each attempt to dispel, cleanse or reallocate a Stubborn
+  effect reduces the duration by 1 turn or decreases activations by 1.)'
+- 'Defense Team:'
+- ' * Deals 365% damage to the target and nearby enemies.'
+- ' * The caster and nearby allies are immune to new status ailments for 5 turns.
+  This effect is Stubborn.'
+- ' * The caster and nearby allies get +55% attack for 5 turns. This effect is Stubborn.
+  (Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces the duration
+  by 1 turn or decreases activations by 1.)'
+types:
+- Hit 3
+- Stubborn Ailments Immunity Buff 3
+- Stubborn Attack Buff 3
+passives:
+- 'Stop Chain Attacks: Special Skills that chain or attack multiple times stop at
+  this character. Does not stop friendly effects.'
+- 'Play Ball: Whenever this character casts their Special Skill, one random Holy shield
+  turn into Gridiron Ball.'
+- 'Attack Team:'
+- ' * Deals 150 damage to all enemies on explosion'
+- ' * Explodes when matched or after 3 turns.'
+- ' * The damage increases by 25 each turn the Gridiron Ball is on the board, up to
+  225.'
+- ' * Only regular shields can turn into Gridiron Ball.'
+- ' * Maximum of 2 Gridiron Balls per element on the board at the same time.'
+- 'Defense Team:'
+- ' * Explodes after 2 turns if not matched.'
+- ' * Deals 250 damage to all enemies on explosion.'
+- ' * Only regular shields can turn into Gridiron Ball.'
+- ' * Maximum of 2 Gridiron Balls per element on the board at the same time.'
+image: https://i.imgur.com/6c49qJp.jpg
+dtReleased: "2026-12-22"
+dtModified: ""
+fancy_name: Backup Quarterback of the Windemer Wyverns
+aetherPower: attack_up
+lb1:
+  power: 614
+  attack: 633
+  defense: 612
+  health: 1116
+lb2:
+  power: 744
+  attack: 783
+  defense: 757
+  health: 1380
+...

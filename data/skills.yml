@@ -2964,4 +2964,197 @@ p_resistPoison:
   icon: /img/skills/status_poison.webp
   title: Resist Poison
   text: This character is immune to status ailments that deal Poison damage.
+info_criticalHits2:
+  key: info_criticalHits2
+  text: |-
+    The chance of dealing a critical hit is based on the Hero's overall critical chance when the damage is dealt. The chance is always at least 1%.
+    Critical hits caused by this Special Skill:
+     * Deal 50% more damage.
+    Critical hits reduce enemies' max health. This effect is stronger against boosted health.
+  vars:
+    display: inlineParenthesis
+ssCriticalChance:
+  key: ssCriticalChance
+  text: This Special Skill has a chance to deal critical hits. @info_criticalHits2#@
+boostHealthOnDmg:
+  key: boostHealthOnDmg
+  text: Boosts all allies' health by {boostP} of damage dealt. Boosted health can
+    exceed max HP.
+  vars:
+    boostP: 25%
+  types:
+  - Boosted Heal All
+manaGenBuffAllStubborn:
+  key: manaGenBuffAllStubborn
+  text: All allies get {manaP} mana generation for {turns} turns. This effect is Stubborn.
+    @info_manaGenStubborn#@
+  vars:
+    manaP: 99%
+    turns: 5
+  types:
+  - Stubborn Mana Generation Buff All
+info_manaGenStubborn:
+  key: info_manaGenStubborn
+  text: |-
+    Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.
+    Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces the duration by 1 turn or decreases activations left by 1.
+  vars:
+    display: inlineParenthesis
+p_stopChainAttacks:
+  key: p_stopChainAttacks
+  icon: /img/skills/passive_stop_chain.webp
+  title: Stop Chain Attacks
+  text: Special Skills that chain or attack multiple times stop at this character.
+    Does not stop friendly effects.
+p_playBall:
+  key: p_playBall
+  icon: /img/skills/passive_play_ball.webp
+  title: Play Ball
+  text: |-
+    Whenever this character casts their Special Skill, one random {element} shield turn into Gridiron Ball.
+    Attack Team:
+     * Deals {teamAhit} damage to all enemies on explosion
+     * Explodes when matched or after {teamAdelay} turns.
+     * The damage increases by {teamAincrease} each turn the Gridiron Ball is on the board, up to {teamAmaxDmg}.
+     * Only regular shields can turn into Gridiron Ball.
+     * Maximum of 2 Gridiron Balls per element on the board at the same time.
+    Defense Team:
+     * Explodes after {teamDdelay} turns if not matched.
+     * Deals {teamDhit} damage to all enemies on explosion.
+     * Only regular shields can turn into Gridiron Ball.
+     * Maximum of 2 Gridiron Balls per element on the board at the same time.
+  vars:
+    element: Holy
+    teamAhit: 500
+    teamAdelay: 3
+    teamAincrease: 100
+    teamAmaxDmg: 800
+    teamDdelay: 2
+    teamDhit: 1000
+  types:
+  - Gridiron Ball
+  - Delayed Exploding Ball All
+s_showtimeroy:
+  key: s_showtimeroy
+  title: Thunderbolt Rush
+  text: |-
+    Attack Team:
+     * @ssCriticalChance#@
+     * @hit1#hit=630%@
+     * @boostHealthOnDmg#boostP=25%@
+    Defense Team:
+     * @ssCriticalChance#@
+     * @hit1#hit=850%@
+     * @boostHealthOnDmg#boostP=35%@
+     * @manaGenBuffAllStubborn#manaP=+35%;turns=5@
+dot3Stubborn:
+  key: dot3Stubborn
+  text: The target and nearby enemies receive {dot3} {dot3Type} damage over {dot3Turns}
+    turns. @stubbornEffect#@ @info_stubborn@
+  vars:
+    dot3: 999
+    dot3Type: Burn
+    dot3Turns: 5
+  types:
+  - Stubborn DoT 3
+info_stubborn:
+  key: info_stubborn
+  text: Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces the
+    duration by 1 turn or decreases activations by 1.
+  vars:
+    display: inlineParenthesis
+stubbornEffect:
+  key: stubbornEffect
+  text: This effect is Stubborn.
+manaGenBuff3Stubborn:
+  key: manaGenBuff3Stubborn
+  text: The caster and nearby allies get {manaP} mana generation for {turns} turns.
+    @stubbornEffect@ @info_stubborn@
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Stubborn Mana Generation Buff 3
+manaGenBuff3:
+  key: manaGenBuff3
+  text: The caster and nearby allies get {manaP} mana generation for {turns} turns.
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Mana Generation Buff 3
+s_rocketrose:
+  key: s_rocketrose
+  title: Turbo Run
+  text: |-
+    Attack Team:
+     * @hit3#hit=285%@
+     * @dot3Stubborn#dot3=279;dot3Type=Burn;dot3Turns=3;info_stubborn.display=none@
+     * @manaGenBuff3Stubborn#manaP=+24%;turns=3@
+    Defense Team:
+     * @hit3#hit=415%@
+     * @dot3Stubborn#dot3=655;dot3Type=Burn;dot3Turns=5;info_stubborn.display=none@
+     * @manaGenBuff3Stubborn#manaP=+34%;turns=5;info_stubborn.display=none@
+     * @defBuff3Stubborn#def=+40%;turns=5@
+defBuff3:
+  key: defBuff3
+  text: The caster and nearby allies get {def} defense for {turns} turns.
+  vars:
+    def: +40%
+    turns: 5
+  types:
+  - Defense Buff 3
+defBuff3Stubborn:
+  key: defBuff3Stubborn
+  text: The caster and nearby allies get {def} defense for {turns} turns. @stubbornEffect@
+    @info_stubborn@
+  vars:
+    def: +99%
+    turns: 5
+  types:
+  - Stubborn Defense Buff 3
+s_jimcool:
+  key: s_jimcool
+  title: Golden Comet
+  text: |-
+    Attack Team:
+     * @hit3#hit=255%@
+     * @ailmentsImmun3Stubborn#turns=3@
+    Defense Team:
+     * @hit3#hit=365%@
+     * @ailmentsImmun3Stubborn#turns=5;info_stubborn.display=none@
+     * @attBuff3Stubborn#att=+55%;turns=5@
+ailmentsImmun3:
+  key: ailmentsImmun3
+  text: The caster and nearby allies are immune to new status ailments for {turns}
+    turns.
+  vars:
+    turns: 3
+  types:
+  - Ailments Immunity Buff 3
+ailmentsImmun3Stubborn:
+  key: ailmentsImmun3Stubborn
+  text: The caster and nearby allies are immune to new status ailments for {turns}
+    turns. @stubbornEffect@ @info_stubborn@
+  vars:
+    turns: 3
+  types:
+  - Stubborn Ailments Immunity Buff 3
+attBuff3:
+  key: attBuff3
+  text: The caster and nearby allies get {att} attack for {turns} turns.
+  vars:
+    att: +99%
+    turns: 5
+  types:
+  - Attack Buff 3
+attBuff3Stubborn:
+  key: attBuff3Stubborn
+  text: The caster and nearby allies get {att} attack for {turns} turns. @stubbornEffect@
+    @info_stubborn@
+  vars:
+    att: +99%
+    turns: 5
+  types:
+  - Stubborn Attack Buff 3
 ...
