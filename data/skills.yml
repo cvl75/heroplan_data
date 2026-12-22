@@ -2930,4 +2930,38 @@ p_cheatDeath:
     \nDoes not activate if this character is the only member of their team in battle."
   vars:
     redirectDmg: 2500
+s_ranvircostume1:
+  key: s_ranvircostume1
+  title: Mystic's Grace
+  text: |-
+    @hit1#hit=630%@
+    @attBuffAllWithBlind#attBuff=+195%;attBlind=-35%;turns=5@ @info_blind@
+    @dealsExtra#elem=Dark@
+    @elemLinkElemDefBuff#buffElem=Holy;buff=+60%;against=Dark;turns=4@
+elemLinkElemDefBuff:
+  key: elemLinkElemDefBuff
+  text: Element Link gives all {buffElem} allies {buff} defense against {against}
+    for {turns} turns. This effect can't be dispelled.
+  vars:
+    buffElem: Holy
+    buff: +60%
+    against: Dark
+    turns: 4
+  types:
+  - Elemental Link Defense Buff All
+p_legendaryReversal:
+  key: p_legendaryReversal
+  icon: /img/skills/passive_legendary_reversal.webp
+  title: Legendary Reversal
+  text: All allies gain {boostHP} boosted health and {boostMana} mana each time this
+    character resists any effects with Passive Skills. This effect can activate once
+    per turn.
+  vars:
+    boostHP: 600
+    boostMana: 10%
+p_resistPoison:
+  key: p_resistPoison
+  icon: /img/skills/status_poison.webp
+  title: Resist Poison
+  text: This character is immune to status ailments that deal Poison damage.
 ...
