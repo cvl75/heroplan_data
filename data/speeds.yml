@@ -227,7 +227,7 @@ speeds:
     code: 12
     shortName: TW
     description: Two-Way
-    descriptionLong: The Two-Way mana speed changes the Hero's mana speed depending on which team they are on: Fast on attack team and Slow on defend team.
+    descriptionLong: 'The Two-Way mana speed changes the Hero''s mana speed depending on which team they are on: Fast on attack team and Slow on defend team.'
     tiles:
       - 8
       - 12
