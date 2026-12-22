@@ -1,0 +1,51 @@
+---
+name: Zepzar
+fancy_name: ' '
+source: ancientUnderroot
+speed: Average
+power: 13700
+attack: 17946
+defense: 16677
+health: 15145
+skill: Unstable Wildspark
+skillsObj:
+  special: ds_zepzar
+  passives: '@dp_CracklingHatchling#chance=25%;dmg=350@'
+  assist: '@da_blindingBlaze#hit=830;heal=210@'
+effects:
+- Deals 230% damage to all enemies.
+- 'Wither: All enemies get -1500 defense.'
+- For the next 4 turns, this character deals 180% damage to 1 random enemy after an
+  enemy casts their Special Skill. (Each enemy can trigger this effect once per turn.)
+- Deals extra damage against Holy.
+types:
+- Hit All
+- Wither Defense All
+- Hit random 1 After Enemy SS
+passives:
+- 'Crackling Hatchling: At the start of each turn, each enemy has a 25% chance to
+  receive 350 damage.'
+spiritBonus:
+  spiritClass: Ranger
+  all:
+    attack: "+250"
+    defense: "+200"
+    health: "+100"
+  elementalBond:
+    attack: "+35"
+    defense: "+30"
+    health: "+30"
+  classLink:
+    attack: "+35"
+    defense: "+30"
+    health: "+30"
+assist:
+  name: Blinding Blaze
+  effects:
+  - Deals 830 damage to all enemies.
+  - Recovers 210 health for all allies.
+  - All enemies get -20% accuracy for 5 turns.
+image: https://i.imgur.com/M4FdUWg.jpg
+dtReleased: "2026-12-22"
+dtModified: ""
+...

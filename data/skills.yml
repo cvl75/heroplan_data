@@ -3157,4 +3157,44 @@ attBuff3Stubborn:
     turns: 5
   types:
   - Stubborn Attack Buff 3
+ds_zepzar:
+  key: ds_zepzar
+  title: Unstable Wildspark
+  text: |-
+    @hitAll#hit=230%@
+    @defWitherAll#wither=-1500@
+    @hitRandomAfterEnemySS#turns=4;hit=180%;count=1@
+    @dealsExtra#elem=Holy@
+defWitherAll:
+  key: defWitherAll
+  text: 'Wither: All enemies get {wither} defense. @info_witherGrowth@'
+  vars:
+    wither: -1500
+  types:
+  - Wither Defense All
+hitRandomAfterEnemySS:
+  key: hitRandomAfterEnemySS
+  text: For the next {turns} turns, this character deals {hit} damage to {count} random
+    enemy after an enemy casts their Special Skill. @info_triggerSS#display=inlineParenthesis@
+  vars:
+    turns: 4
+    hit: 180%
+    count: 1
+  types:
+  - Hit random {count} After Enemy SS
+ds_jawbreaker:
+  key: ds_jawbreaker
+  title: Cannibalizing Munch
+  text: |-
+    @hit1#hit=300%@
+    @hitNearbyIfElem#elem=Ice;hit2=250%@
+    @elemDefDebuff1#def=-3000;elem=Nature;turns=4@
+hitNearbyIfElem:
+  key: hitNearbyIfElem
+  text: If the target is of the {elem} element, deals {hit2} damage to nearby enemies.
+  vars:
+    elem: Ice
+    hit2: 250%
+  types:
+  - Hit 2 if target is {elem}
 ...
