@@ -3197,4 +3197,60 @@ hitNearbyIfElem:
     hit2: 250%
   types:
   - Hit 2 if target is {elem}
+s_magpyre:
+  key: s_magpyre
+  title: Primordial Entropy
+  text: |-
+    @hitAll#hit=320%@
+    @extraDmgPerShield#extra=10%;elem=Fire;max=400%@
+    @reviveBlockAll#turns=4@
+    @buffImmunAll#turns=4@
+extraDmgPerShield:
+  key: extraDmgPerShield
+  text: Deals additional {extra} damage per each {elem} shield on the board, up to
+    {max} damage in total.
+  vars:
+    extra: 99%
+    elem: Fire
+    max: 999%
+reviveBlockAll:
+  key: reviveBlockAll
+  text: All enemies can't revive their allies or themselves for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Revive Block All
+buffImmunAll:
+  key: buffImmunAll
+  text: All enemies are immune to new status effect buffs for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Buff Immunity Debuff All
+p_empoweredResistSSBlock:
+  key: p_empoweredResistSSBlock
+  icon: /img/skills/passive_resist_boost_special_blocking.webp
+  title: Empowered Resist Special Skill Blocking
+  text: This character is immune to status ailments that prevent the use of Special
+    Skills. They also gain {manaGain} mana each time they resist.
+  vars:
+    manaGain: 5%
+p_minionCore:
+  key: p_minionCore
+  icon: /img/skills/passive_minion_core.webp
+  title: '{core}'
+  text: |-
+    The Construct Core of this character is {core}.
+    The {core} activates each time this character’s Special Skill is cast:
+     * With fully charged {core}, summon a {minion} with {botHP} HP and {botAtt} attack inherited from the caster on all allies.
+     * The HP and attack inherited from the caster are scaled by the amount of charge in the Core. All charge is exhausted when the Core is activated.
+     * The {minion} recovers {botRecover} health for its owner at the end of each turn.
+     * Wither: Each hit from a Killer Bot Minion gives its target {wither} attack. @info_witherGrowth#display=none@
+  vars:
+    core: Minion Core
+    minion: Killer Bot Minion
+    botHP: 25%
+    botAtt: 110%
+    botRecover: 7%
+    wither: -40
 ...
