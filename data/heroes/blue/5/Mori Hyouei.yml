@@ -1,0 +1,61 @@
+---
+name: Mori Hyouei
+source: ninja
+family: ronin
+speed: Charge
+class: Rogue
+power: 1388
+attack: 1474
+defense: 1435
+health: 2472
+skillsObj:
+  special: s_morihyouei
+  passives: "@p_weakerMinions#healthP=-50%@\r\n@p_preventBoostedHealing#@\r\n@p_dishonorableDefeat#hit=450%;dot=1500;dotType=Bleed;turns=3@"
+skill: Whisper in the Night
+effects:
+- 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
+- 'x1 Mana Charge:'
+- ' * Deals 440% damage to the target.'
+- ' * The target gets silenced for 2 turns.'
+- ' * The caster regenerates 600 HP over 2 turns.'
+- 'x2 Mana Charge:'
+- ' * Deals 450% damage to the target and minor damage to nearby enemies.'
+- ' * The target and nearby enemies get silenced for 3 turns.'
+- ' * The caster and nearby allies regenerates 801 HP over 3'
+- 'x3 Mana Charge:'
+- ' * Deals 500% damage to all enemies.'
+- ' * All enemies get silenced for 4 turns.'
+- ' * All allies regenerate 1000 HP over 4 turns.'
+types:
+- Hit 1
+- Silence 1
+- HoT Self
+- Hit 3
+- Silence 3
+- HoT 3
+- Hit All
+- Silence All
+- HoT All
+passives:
+- 'Weaker Minions: Enemy Minions have -50% HP.'
+- 'Prevent Boosted Healing: Enemies'' health cannot increase above their max health.'
+- 'Dishonorable Defeat: When this character is defeated by a Special Skill, they perform
+  the following actions:'
+- ' * The attacker receives 450% damage.'
+- ' * The attacker receives 1500 Bleed damage over 3 turns.'
+image: https://i.imgur.com/B4Fp5v5.jpg
+dtReleased: "2026-12-25"
+dtModified: ""
+fancy_name: Shadowy Ronin
+aetherPower: special_boost
+lb1:
+  power: 1486
+  attack: 1588
+  defense: 1546
+  health: 2664
+lb2:
+  power: 1683
+  attack: 1818
+  defense: 1770
+  health: 3050
+...

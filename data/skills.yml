@@ -3253,4 +3253,89 @@ p_minionCore:
     botAtt: 110%
     botRecover: 7%
     wither: -40
+s_riverfang:
+  key: s_riverfang
+  title: Vicious Cyclone
+  text: |-
+    @dispel3#@
+    @hit3#hit=400%@
+    @dot3#dot3=540;dot3Type=Water;dot3Turns=3@ @dotAsHealthSelf#dotP=50%;dotType=Water@
+    @lastingIncresedDmgAilments3#extra=+50%@
+info_lasting:
+  key: info_lasting
+  text: This effect lasts until it is cleansed, replaced or removed.
+  vars:
+    display: inlineParenthesis
+lastingIncresedDmgAilments3:
+  key: lastingIncresedDmgAilments3
+  text: The target and nearby enemies take lasting {extra} increased damage from status
+    ailments and negative stacks. @info_lasting@
+  vars:
+    extra: +50%
+  types:
+  - Lasting Increased Damage from Ailments 3
+s_morihyouei:
+  key: s_morihyouei
+  title: Whisper in the Night
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=440%@
+     * @silence1#silenceTurns=2@
+     * @hotSelf#healSelf=600 HP;healSelfTurns=2@
+    x2 Mana Charge:
+     * @hit3Minor#hit1=450%;hit2=minor@
+     * @silence3#turns=3@
+     * @hot3#heal=801 HP;turns=3@
+    x3 Mana Charge:
+     * @hitAll#hit=500%@
+     * @silenceAll#turns=4@
+     * @hotAll#hot=1000 HP;turns=4@
+silence3:
+  key: silence3
+  text: The target and nearby enemies get silenced for {turns} turns.
+  vars:
+    turns: 3
+  types:
+  - Silence 3
+silenceAll:
+  key: silenceAll
+  text: All enemies get silenced for {turns} turns.
+  vars:
+    turns: 5
+  types:
+  - Silence All
+hot3:
+  key: hot3
+  text: The caster and nearby allies regenerates {hot3} over {turns}
+  vars:
+    hot3: 801 HP
+    turns: 3
+  types:
+  - HoT 3
+p_weakerMinions:
+  key: p_weakerMinions
+  icon: /img/skills/passive_reduce_minion_health.webp
+  title: Weaker Minions
+  text: Enemy Minions have {healthP} HP.
+  vars:
+    healthP: -50%
+p_preventBoostedHealing:
+  key: p_preventBoostedHealing
+  icon: /img/skills/passive_prevent_boosted_health.webp
+  title: Prevent Boosted Healing
+  text: Enemies' health cannot increase above their max health.
+p_dishonorableDefeat:
+  key: p_dishonorableDefeat
+  icon: /img/skills/passive_dishonorable_death.webp
+  title: Dishonorable Defeat
+  text: |-
+    When this character is defeated by a Special Skill, they perform the following actions:
+     * The attacker receives {hit} damage.
+     * The attacker receives {dot} {dotType} damage over {turns} turns.
+  vars:
+    hit: 450%
+    dot: 1500
+    dotType: Bleed
+    turns: 3
 ...
