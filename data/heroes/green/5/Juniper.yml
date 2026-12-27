@@ -8,6 +8,10 @@ power: 1379
 attack: 1464
 defense: 1421
 health: 2459
+skillsObj:
+  special: s_juniper
+  passives: "@p_enhancedShieldsOnSS#elem=Nature;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
 skill: Verdant Hunt
 effects:
 - Deals 600% damage to the target.
@@ -16,11 +20,12 @@ effects:
 - The target gets -40% defense for 3 turns. Against Ice Titans, the target gets -60%
   defense and the status effect lasts 2 turns longer.
 types:
+- Titan Expert
 - Hit 1
-- Bypass
+- Bypass Buffs
 - Defense Debuff 1
 passives:
-- 'Enhanced Shields on Special: Passive Skill as attacking character'
+- 'Enhanced Shields on Special: Passive Skill as attacking character:'
 - ' * Nature shields on the board become enhanced with +54% critical chance when this
   character casts their Special Skill.'
 - 'Passive Skill as defending character:'
@@ -31,7 +36,7 @@ passives:
   Flare receives additional 150 damage when they receive a critical hit.'
 image: https://i.imgur.com/Awmrgdm.jpg
 dtReleased: "2026-12-06"
-dtModified: ""
+dtModified: "2026-12-27"
 fancy_name: Vanguard of the Grove
 aetherPower: attack_up
 lb1:
@@ -40,8 +45,8 @@ lb1:
   defense: 1531
   health: 2650
 lb2:
-  power: 1671
-  attack: 1805
-  defense: 1752
-  health: 3033
+  power: 1672
+  attack: 1806
+  defense: 1753
+  health: 3034
 ...

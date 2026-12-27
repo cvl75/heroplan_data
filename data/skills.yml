@@ -2046,7 +2046,7 @@ info_criticalHits:
   key: info_criticalHits
   text: |-
     Critical hits deal +100% more damage from normal attacks.
-    Critical hits reduce enemies' max health in PVP battles. This effect is stronger against boosted health.
+    Critical hits reduce enemies' max health. This effect is stronger against boosted health.
   vars:
     display: inlineParenthesis
 ds_vraakhran:
@@ -3338,4 +3338,320 @@ p_dishonorableDefeat:
     dot: 1500
     dotType: Bleed
     turns: 3
+s_stella:
+  key: s_stella
+  title: '"Not So Fast, Fellas..."'
+  text: |-
+    @ssNeverMiss#@
+    @hitRandomAmong3#hits=2;dmg=550%@
+    @stackDoTonHit#dotType=Burn;dot=285@
+    @attackIncreaseBuff3#buff=+50%;incrP=20%;incrTurns=3;incrMax=+150%@
+p_trueGrit:
+  key: p_trueGrit
+  icon: /img/skills/passive_true_grit.webp
+  title: True Grit
+  text: |-
+    This character gets more powerful the fewer allies there are on the battlefield.
+    Bonus for 5 / 4 / 3 / 2 / 1 remaining allies:
+     * 0% / +20% / +30% / +40% / +50% attack.
+     * 0% / +20% / +30% / +40% / +50% defense.
+hitRandomAmong3:
+  key: hitRandomAmong3
+  text: Deals {hits} hits of {dmg} damage randomly among the target and nearby enemies.
+  vars:
+    hits: 2
+    dmg: 999%
+  types:
+  - Hit random {hits} from 3
+info_cleanseStack:
+  key: info_cleanseStack
+  text: Cleansing reduces negative stack by 1.
+  vars:
+    display: inlineParenthesis
+stackDoTonHit:
+  key: stackDoTonHit
+  text: 'Stack (Max: 10): Each hit adds a {dotType} Stack, which deals {dot} {dotType}
+    damage per turn. @info_cleanseStack#display=inlineParenthesis@'
+  vars:
+    dotType: Burn
+    dot: 999
+  types:
+  - DoT Stack on hit
+attackIncreaseBuff3:
+  key: attackIncreaseBuff3
+  text: The caster and nearby allies get {buff} attack, and a further {incrP} increase
+    every time they are hit during {incrTurns} turns, up to {incrMax} attack.
+  vars:
+    buff: +99%
+    incrP: 99%
+    incrTurns: 5
+    incrMax: +99%
+  types:
+  - Increasing Attack Buff 3
+s_nautica:
+  key: s_nautica
+  title: Pathfinder's Compass
+  text: |-
+    @healerAll#heal=45%@
+    @manaIncrease2#increase=33%;extraInfo=This has no effect on other Nautica characters. @
+    @manaGenBuff2#manaP=+40%;turns=4@
+    @criticalChance3#critP=+50%;critTurns=4@
+manaIncrease2:
+  key: manaIncrease2
+  text: Increases the mana of nearby allies by {increase}. ({extraInfo}@info_manaAdditions#count=5;display=inline@)
+  vars:
+    increase: 33%
+    extraInfo: ""
+  types:
+  - Mana Increase nearby
+manaGenBuff2:
+  key: manaGenBuff2
+  text: Nearby allies get {manaP} mana generation for {turns} turns. @info_manaGen#display=inlineParenthesis@
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Mana Generation Buff nearby
+criticalChance3:
+  key: criticalChance3
+  text: The caster and nearby allies get {critP} critical chance for {critTurns} turns.
+    @info_criticalHits#display=inlineParenthesis@
+  vars:
+    critP: +99%
+    critTurns: 5
+  types:
+  - Critical Chance Buff 3
+p_resistSSBlock:
+  key: p_resistSSBlock
+  icon: /img/skills/passive_resist_boost_special_blocking.webp
+  title: Resist Special Skill Blocking
+  text: This character is immune to status ailments that prevent the use of Special
+    Skills.
+p_repairCore:
+  key: p_repairCore
+  icon: /img/skills/passive_repair_core.webp
+  title: Repair Core
+  text: |-
+    The Construct Core of this character is a Repair Core. The Repair Core activates each time this character's Special Skill is cast
+     * With a fully charged Repair Core, boosts the health of all allies by {boostHP}.
+     * The healing is scaled by the amount of charge in the Core. All charge is exhausted when the Core is activated.
+  vars:
+    boostHP: 25%
+s_maar:
+  key: s_maar
+  title: Crimson Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Nature;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+againstTitansHit:
+  key: againstTitansHit
+  text: Against Titans, deals {hit} damage.
+  vars:
+    hit: 500%
+againstElemTitansAtt:
+  key: againstElemTitansAtt
+  text: Against {elem} Titans, all allies get {hit} attack.
+  vars:
+    elem: Nature
+    hit: +60%
+shieldAlterOnSS:
+  key: shieldAlterOnSS
+  text: '{elem} shields on the board become {change} with {mod} when this character
+    casts their Special Skill.'
+  vars:
+    elem: Fire
+    change: weakened
+    mod: -47% accuracy
+p_enhancedShieldsOnSS:
+  key: p_enhancedShieldsOnSS
+  icon: /img/skills/status_tile_enhancment_titan_hunter_red.webp
+  title: Enhanced Shields on Special
+  text: |-
+    Passive Skill as attacking character:
+     * @shieldsEnhanceOnSS@
+    Passive Skill as defending character:
+     * @shieldsWeakenOnSS@
+  vars:
+    elem: Fire
+    modEnhance: +54% critical chance
+    modWeaken: -47% accuracy
+shieldsEnhanceOnSS:
+  key: shieldsEnhanceOnSS
+  text: '{elem} shields on the board become enhanced with {modEnhance} when this character
+    casts their Special Skill.'
+  vars:
+    elem: Fire
+    modEnhance: +99% accuracy
+  types:
+  - '{elem} Shields enhance'
+shieldsWeakenOnSS:
+  key: shieldsWeakenOnSS
+  text: '{elem} shields on the board become weakened with {modWeaken} when this character
+    casts their Special Skill.'
+  vars:
+    elem: Fire
+    modWeaken: -99% accuracy
+  types:
+  - '{elem} Shields weaken'
+p_markTitanHunter:
+  key: p_markTitanHunter
+  icon: /img/skills/passive_mark_of_the_titan.webp
+  title: Mark of the Titan Hunter
+  text: When this character casts their Special Skill, they mark a random enemy with
+    a {mark} for {turns} turns. A target marked with a {mark} receives additional
+    {extraDmg} damage when they receive a critical hit.
+  vars:
+    mark: Hunting Flare
+    turns: 4
+    extraDmg: 150
+s_juniper:
+  key: s_juniper
+  title: Verdant Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Ice;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+againstElemTitansLonger:
+  key: againstElemTitansLonger
+  text: Against {elem} Titans, the target gets {debuff} and the status effect lasts
+    {extraTurns} turns longer.
+  vars:
+    elem: Ice
+    debuff: -60% defense
+    extraTurns: 2
+s_ingrith:
+  key: s_ingrith
+  title: Arctic Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Ice;elemTitan=Fire;repeatPerTurn=2@
+  vars:
+    afflictedWith: Spike Trap
+  types:
+  - Titan Expert
+becomeAfflictedOnHit:
+  key: becomeAfflictedOnHit
+  text: Hit enemies become afflicted with {afflictedWith}.
+  vars:
+    afflictedWith: Spike Trap
+titanhunterSpikeTrap:
+  key: titanhunterSpikeTrap
+  text: |-
+    The {afflictedWith} gives its target {elemDefDebuff} defense against {elemDef}. Against {elemTitan} Titans, the {afflictedWith} gives its target {defDebuff} defense against {elemDef}.
+    {afflictedWith} explode in 3 turns dealing 300 damage to their owner. (If a {afflictedWith} is replaced by a new {afflictedWith} of the same element, it explodes. This can happen up to {repeatPerTurn} times per turn.)
+  vars:
+    afflictedWith: Spike Trap
+    defDebuff: -65%
+    elemDefDebuff: -42%
+    elemDef: Ice
+    elemTitan: Fire
+    repeatPerTurn: 2
+  types:
+  - Elemental Defense Debuff on hit
+  - Exploding Spike Trap on hit
+s_vendela:
+  key: s_vendela
+  title: Venom Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Holy;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+s_veldt:
+  key: s_veldt
+  title: Desert Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Holy;elemTitan=Dark;repeatPerTurn=2@
+  types:
+  - Titan Expert
+s_orson:
+  key: s_orson
+  title: Verdant Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Ice;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+s_konradus:
+  key: s_konradus
+  title: Artic Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Fire;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+s_avestalon:
+  key: s_avestalon
+  title: Crimson Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Fire;elemTitan=Nature;repeatPerTurn=2@
+  types:
+  - Titan Expert
+s_dagny:
+  key: s_dagny
+  title: Desert Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Dark;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+s_brachynd:
+  key: s_brachynd
+  title: Venom Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Holy;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+s_borgholf:
+  key: s_borgholf
+  title: Verdant Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Nature;elemTitan=Ice;repeatPerTurn=2@
+  types:
+  - Titan Expert
+s_lumitaiga:
+  key: s_lumitaiga
+  title: Arctic Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Fire;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+s_adelitza:
+  key: s_adelitza
+  title: Crimson Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Nature;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
 ...

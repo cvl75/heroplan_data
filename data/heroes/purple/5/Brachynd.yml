@@ -8,23 +8,28 @@ power: 1297
 attack: 1365
 defense: 1316
 health: 2333
+skillsObj:
+  special: s_brachynd
+  passives: "@p_enhancedShieldsOnSS#elem=Dark;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
 skill: Venom Guard
 effects:
-- Deals 250% damage to all  enemies.
+- Deals 250% damage to all enemies.
 - Against Titans, deals 500% damage.
 - All allies get +50% attack for 4 turns. Against Holy Titans, all allies get +60%
   attack.
 - All allies become Soul Connected for 4 turns. Soul Connected allies share received
   damage.
 types:
+- Titan Expert
 - Hit All
 - Attack Buff All
 - Allies Damage Share
 passives:
-- 'Enhanced Shields on Special: Passive Skill as attacking character'
+- 'Enhanced Shields on Special: Passive Skill as attacking character:'
 - ' * Dark shields on the board become enhanced with +54% critical chance when this
   character casts their Special Skill.'
-- Passive Skill as defending character
+- 'Passive Skill as defending character:'
 - ' * Dark shields on the board become weakened with -47% accuracy when this character
   casts their Special Skill.'
 - 'Mark of the Titan Hunter: When this character casts their Special Skill, they mark
@@ -32,7 +37,7 @@ passives:
   Flare receives additional 150 damage when they receive a critical hit.'
 image: https://i.imgur.com/sN4V5j6.jpg
 dtReleased: "2026-03-09"
-dtModified: "2026-05-20"
+dtModified: "2026-12-27"
 fancy_name: Warden of the Cove
 aetherPower: defense_up
 lb1:
@@ -42,7 +47,7 @@ lb1:
   health: 2514
 lb2:
   power: 1571
-  attack: 1683
+  attack: 1684
   defense: 1623
-  health: 2877
+  health: 2878
 ...

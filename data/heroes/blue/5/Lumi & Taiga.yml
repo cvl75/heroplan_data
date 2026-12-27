@@ -8,6 +8,10 @@ power: 1284
 attack: 1349
 defense: 1301
 health: 2307
+skillsObj:
+  special: s_lumitaiga
+  passives: "@p_enhancedShieldsOnSS#elem=Ice;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
 skill: Arctic Guard
 effects:
 - Deals 250% damage to all enemies.
@@ -17,11 +21,12 @@ effects:
 - All allies become Soul Connected for 4 turns. Soul Connected allies share received
   damage.
 types:
+- Titan Expert
 - Hit All
 - Attack Buff All
-- Ally Damage Share
+- Allies Damage Share
 passives:
-- 'Enhanced Shields on Special: Passive Skill as attacking character'
+- 'Enhanced Shields on Special: Passive Skill as attacking character:'
 - ' * Ice shields on the board become enhanced with +54% critical chance when this
   character casts their Special Skill.'
 - 'Passive Skill as defending character:'
@@ -32,7 +37,7 @@ passives:
   Flare receives additional 150 damage when they receive a critical hit.'
 image: https://i.imgur.com/tYMi9YT.jpg
 dtReleased: "2026-01-25"
-dtModified: "2026-04-28"
+dtModified: "2026-12-27"
 fancy_name: Warden of the Tundra
 aetherPower: defense_up
 lb1:
@@ -41,8 +46,8 @@ lb1:
   defense: 1402
   health: 2486
 lb2:
-  power: 1554
-  attack: 1663
-  defense: 1604
-  health: 2845
+  power: 1555
+  attack: 1664
+  defense: 1605
+  health: 2846
 ...
