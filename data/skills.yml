@@ -3654,4 +3654,72 @@ s_adelitza:
     @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Nature;debuff=-60% defense;extraTurns=2@
   types:
   - Titan Expert
+s_aerontoon:
+  key: s_aerontoon
+  title: Toon Shield
+  text: |-
+    @hotAll#hot=1500 HP;turns=5@
+    @ailmentsImmun3#turns=5@ @undispelable#@
+    @elemDefBuff3#buff=+40%;elem=Holy;turns=5@
+    @cleanser3#@
+    @elementLink#elem=Dark;buff=+15% attack and +15% defense;turns=6@
+undispelable:
+  key: undispelable
+  text: This effect can't be dispelled.
+elemDefBuff3:
+  key: elemDefBuff3
+  text: The caster and nearby allies get {buff} defense against {elem} for {turns}
+    turns.
+  vars:
+    buff: +99%
+    elem: Holy
+    turns: 4
+  types:
+  - Elemental Defense Buff 3
+cleanser3:
+  key: cleanser3
+  text: Cleanses status ailments from the caster and nearby allies.
+  types:
+  - Cleanser 3
+elementLink:
+  key: elementLink
+  text: Element Link gives all {elem} allies {buff} for {turns} turns. @undispelable@
+  vars:
+    elem: Dark
+    buff: +15% attack and +15% defense
+    turns: 6
+  types:
+  - Elemental Link Buff All {elem}
+p_toon:
+  key: p_toon
+  icon: /img/skills/toon.png
+  title: Toon
+  text: '{toonP} extra chance to resist all status ailments, mana reductions, and
+    buff dispels.'
+  vars:
+    toonP: 75%
+s_aeron:
+  key: s_aeron
+  title: Nethershield
+  text: "@hotAll#hot=1150 HP;turns=5@\n@ailmentsImmun3#turns=5@ @undispelable#@    \n@cleanser3#@\n@elementLink#elem=Dark;buff=+15%
+    attack and +15% defense;turns=6@"
+s_aeroncostume1:
+  key: s_aeroncostume1
+  title: Voidshield
+  text: |-
+    @healerAll#heal=47%@
+    @liftsAllCleansable3#@
+    @elementLink#elem=Dark;buff=+15% attack and +15% defense;turns=6@
+p_cleanseOnSS:
+  key: p_cleanseOnSS
+  icon: /img/skills/status_dispel.webp
+  title: Cleanse on Special
+  text: When this character casts their Special Skill, they cleanse the newest status
+    ailment from all allies.
+liftsAllCleansable3:
+  key: liftsAllCleansable3
+  text: Lifts all cleansable status ailments from the caster and nearby allies and
+    randomly distributes them on enemies.
+  types:
+  - Lifts Ailments 3
 ...

@@ -8,6 +8,9 @@ power: 768
 attack: 733
 defense: 712
 health: 1341
+skillsObj:
+  special: s_aeron
+  passives: ""
 skill: Nethershield
 effects:
 - All allies regenerate 1150 HP over 5 turns.
@@ -18,8 +21,9 @@ effects:
   effect can't be dispelled.
 types:
 - HoT All
-- Status Ailment Immunity 3
+- Ailments Immunity Buff 3
 - Cleanser 3
+- Elemental Link Buff All Dark
 image: https://i.imgur.com/9AxepJ9.jpg
 dtReleased: "2018-04-01"
 dtModified: "2026-08-24"
@@ -43,6 +47,9 @@ costume:
   attack: 898
   defense: 931
   health: 1976
+  skillsObj:
+    special: s_aeroncostume1
+    passives: p_cleanseOnSS
   skill: Voidshield
   effects:
   - Recovers 47% health for all allies.
@@ -53,12 +60,13 @@ costume:
   types:
   - Healer All
   - Lifts Ailments 3
+  - Elemental Link Buff All Dark
   passives:
   - 'Cleanse on Special: When this character casts their Special Skill, they cleanse
     the newest status ailment from all allies.'
   image: https://i.imgur.com/WvBRV3O.jpg
   dtReleased: "2023-01-23"
-  dtModified: "2026-08-24"
+  dtModified: "2026-12-28"
   fancy_name: Periwig Judge
   aetherPower: special_armor
   lb1:
@@ -68,7 +76,51 @@ costume:
     health: 2130
   lb2:
     power: 1175
-    attack: 1107
+    attack: 1108
     defense: 1148
-    health: 2437
+    health: 2438
+costume2:
+  design: toon
+  bonuses: 90/90/90/5
+  class: Monk
+  power: 1349
+  attack: 1396
+  defense: 1356
+  health: 2544
+  skillsObj:
+    special: s_aerontoon
+    passives: p_toon
+  skill: Toon Shield
+  effects:
+  - All allies regenerate 1500 HP over 5 turns.
+  - The caster and nearby allies are immune to new status ailments for 5 turns. This
+    effect can't be dispelled.
+  - The caster and nearby allies get +40% defense against Holy for 5 turns.
+  - Cleanses status ailments from the caster and nearby allies.
+  - Element Link gives all Dark allies +15% attack and +15% defense for 6 turns. This
+    effect can't be dispelled.
+  types:
+  - HoT All
+  - Ailments Immunity Buff 3
+  - Elemental Defense Buff 3
+  - Cleanser 3
+  - Elemental Link Buff All Dark
+  passives:
+  - 'Toon: 75% extra chance to resist all status ailments, mana reductions, and buff
+    dispels.'
+  image: https://i.imgur.com/TdVNQrI.jpg
+  dtReleased: "2026-12-28"
+  dtModified: "2026-12-28"
+  fancy_name: Toon Judge
+  aetherPower: defense_up
+  lb1:
+    power: 1444
+    attack: 1504
+    defense: 1461
+    health: 2742
+  lb2:
+    power: 1635
+    attack: 1722
+    defense: 1673
+    health: 3139
 ...
