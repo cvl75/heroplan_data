@@ -27,6 +27,7 @@ effects:
 - ' * All enemies get silenced for 4 turns.'
 - ' * All allies regenerate 1000 HP over 4 turns.'
 types:
+- Charge
 - Hit 1
 - Silence 1
 - HoT Self

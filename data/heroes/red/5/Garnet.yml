@@ -8,26 +8,30 @@ power: 798
 attack: 731
 defense: 751
 health: 1481
+skillsObj:
+  special: s_garnet
+  passives: p_weakerMinions
 skill: Awaken Ki
 effects:
-- 1x Mana Charge
+- 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
+- 'x1 Mana Charge:'
 - ' * Boosts health of all allies by 230. Boosted health can exceed max HP.'
 - ' * All allies are immune to new status ailments for 2 turns.'
-- 2x Mana Charge
+- 'x2 Mana Charge:'
 - ' * Boosts health of all allies by 450. Boosted health can exceed max HP.'
 - ' * All allies are immune to new status ailments for 3 turns.'
-- 3x Mana Charge
+- 'x3 Mana Charge:'
 - ' * Boosts health of all allies by 750. Boosted health can exceed max HP.'
 - ' * All allies are immune to new status ailments for 4 turns.'
 types:
 - Charge
-- Health Boost All
-- Status Ailment Immunity Buff All
+- Boosts Health All
+- Ailments Immunity Buff All
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 image: https://i.imgur.com/Vxe7UpD.jpg
 dtReleased: "2020-10-13"
-dtModified: "2026-06-08"
+dtModified: "2026-12-28"
 fancy_name: Ninja of Soaring Vitality
 aetherPower: attack_up
 lb1:
@@ -37,9 +41,9 @@ lb1:
   health: 1596
 lb2:
   power: 955
-  attack: 901
+  attack: 902
   defense: 926
-  health: 1826
+  health: 1827
 costume:
   design: costume1
   bonuses: 79/79/78/1
@@ -48,32 +52,36 @@ costume:
   attack: 1297
   defense: 1360
   health: 2643
+  skillsObj:
+    special: s_garnetcostume1
+    passives: "@p_weakerMinions#healthP=-50%@\r\n@p_rendingTouch#dot=544;dotType=Bleed;turns=4@"
   skill: Restorative Ki
   effects:
-  - 'Special Skill has a different effect when charged with 100%/200%/300%:'
-  - 1x Mana Charge
+  - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
+  - 'x1 Mana Charge:'
   - ' * Boosts health of all allies by 300. Boosted health can exceed max HP.'
   - ' * All allies are immune to new status ailments for 2 turns, and recover 100
     health for each attempted status ailment.'
-  - 2x Mana Charge
+  - 'x2 Mana Charge:'
   - ' * Boosts health of all allies by 600. Boosted health can exceed max HP.'
   - ' * All allies are immune to new status ailments for 3 turns, and recover 200
     health for each attempted status ailment.'
-  - 3x Mana Charge
+  - 'x3 Mana Charge:'
   - ' * Boosts health of all allies by 2000. Boosted health can exceed max HP.'
   - ' * All allies are immune to new status ailments for 4 turns, and recover 550
     health for each attempted status ailment.'
   types:
   - Charge
-  - Health Boost All
-  - Status Ailment Immunity Buff All
+  - Boosts Health All
+  - Ailments Immunity Buff All
+  - Heal on attempted Ailment All
   passives:
   - 'Weaker Minions: Enemy Minions have -50% HP.'
   - 'Rending Touch: Each time this character counterattacks an enemy, the attacker
     receives 544 Bleed damage over 4 turns.'
   image: https://i.imgur.com/v4HyBJH.jpg
   dtReleased: "2026-05-30"
-  dtModified: "2026-06-08"
+  dtModified: "2026-12-28"
   fancy_name: Ninja of Flaming Vigor
   aetherPower: defense_up
   lb1:
@@ -82,8 +90,8 @@ costume:
     defense: 1466
     health: 2849
   lb2:
-    power: 1610
-    attack: 1599
-    defense: 1677
-    health: 3260
+    power: 1611
+    attack: 1600
+    defense: 1678
+    health: 3261
 ...

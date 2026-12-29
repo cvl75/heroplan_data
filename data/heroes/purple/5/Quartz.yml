@@ -8,21 +8,24 @@ power: 818
 attack: 751
 defense: 774
 health: 1526
+skillsObj:
+  special: s_quartz
+  passives: p_weakerMinions
 skill: Incite Ki
 effects:
-- 'Special Skill has a different effect when charged with 100%/200%/300% mana:'
-- '1x Mana Charge:'
-- ' - All allies regenerate 204 HP over 2 turns.'
-- ' - All allies get +34% attack for 2 turns.'
-- ' - Cleanses status ailments from all allies.'
-- '2x Mana Charge:'
-- ' - All allies regenerate 624 HP over 3 turns.'
-- ' - All allies get +44% attack for 3 turns.'
-- ' - Cleanses status ailments from all allies.'
-- '3x Mana Charge:'
-- ' - All allies regenerate 940 HP over 4 turns. This effect can''t be dispelled.'
-- ' - All allies get +54% attack for 4 turns.'
-- ' - Cleanses status ailments from all allies.'
+- 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
+- 'x1 Mana Charge:'
+- ' * All allies regenerate 204 HP over 2 turns.'
+- ' * All allies get +34% attack for 2 turns.'
+- ' * Cleanses status ailments from all allies.'
+- 'x2 Mana Charge:'
+- ' * All allies regenerate 624 HP over 3 turns.'
+- ' * All allies get +44% attack for 3 turns.'
+- ' * Cleanses status ailments from all allies.'
+- 'x3 Mana Charge:'
+- ' * All allies regenerate 940 HP over 4 turns. This effect can''t be dispelled.'
+- ' * All allies get +54% attack for 4 turns.'
+- ' * Cleanses status ailments from all allies.'
 types:
 - Charge
 - HoT All
@@ -32,7 +35,7 @@ passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 image: https://i.imgur.com/DHtXxDR.jpg
 dtReleased: "2021-11-10"
-dtModified: "2026-06-08"
+dtModified: "2026-12-28"
 fancy_name: Ninja of Quiet Graves
 aetherPower: defense_up
 lb1:
@@ -41,10 +44,10 @@ lb1:
   defense: 834
   health: 1645
 lb2:
-  power: 979
+  power: 980
   attack: 926
-  defense: 954
-  health: 1882
+  defense: 955
+  health: 1883
 costume:
   design: costume1
   bonuses: 74/74/74/1
@@ -53,28 +56,31 @@ costume:
   attack: 1310
   defense: 1346
   health: 2655
+  skillsObj:
+    special: s_quartzcostume1
+    passives: "@p_weakerMinions#healthP=-50%@\r\n@p_rendingTouch#dot=548;dotType=Bleed;turns=4@"
   skill: Investigate Ki
   effects:
-  - 'Special Skill has a different effect when charged with 100%/200%/300% mana:'
+  - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
   - 'x1 Mana Charge:'
-  - ' - All allies regenerate 600 HP over 2 turns.'
-  - ' - All allies get +40% attack, and a further +20% increase every time they are
+  - ' * All allies regenerate 600 HP over 2 turns.'
+  - ' * All allies get +40% attack and a further 20% increase every time they are
     hit during 2 turns, up to +100% attack.'
-  - ' - Cleanses status ailments from all allies.'
+  - ' * Cleanses status ailments from all allies.'
   - 'x2 Mana Charge:'
-  - ' - All allies regenerate 900 HP over 3 turns.'
-  - ' - All allies get +50% attack, and a further +20% increase every time they are
+  - ' * All allies regenerate 900 HP over 3 turns.'
+  - ' * All allies get +50% attack and a further 20% increase every time they are
     hit during 3 turns, up to +150% attack.'
-  - ' - Cleanses status ailments from all allies.'
+  - ' * Cleanses status ailments from all allies.'
   - 'x3 Mana Charge:'
-  - ' - All allies regenerate 1500 HP over 4 turns. This effect can''t be dispelled.'
-  - ' - All allies get +60% attack, and a further +20% increase every time they are
+  - ' * All allies regenerate 1500 HP over 4 turns. This effect can''t be dispelled.'
+  - ' * All allies get +60% attack and a further 20% increase every time they are
     hit during 4 turns, up to +200% attack.'
-  - ' - Cleanses status ailments from all allies.'
+  - ' * Cleanses status ailments from all allies.'
   types:
   - Charge
   - HoT All
-  - Attack Buff All
+  - Increasing Attack Buff All
   - Cleanser All
   passives:
   - 'Weaker Minions: Enemy Minions have -50% HP.'
@@ -82,7 +88,7 @@ costume:
     receives 548 Bleed damage over 4 turns.'
   image: https://i.imgur.com/7yEetHx.jpg
   dtReleased: "2026-06-22"
-  dtModified: ""
+  dtModified: "2026-12-28"
   fancy_name: Ninja of Ancient Graves
   aetherPower: boosted_regen
   lb1:
@@ -91,8 +97,8 @@ costume:
     defense: 1450
     health: 2862
   lb2:
-    power: 1613
-    attack: 1615
+    power: 1614
+    attack: 1616
     defense: 1660
-    health: 3274
+    health: 3276
 ...

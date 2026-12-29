@@ -8,6 +8,9 @@ power: 788
 attack: 655
 defense: 844
 health: 1417
+skillsObj:
+  special: s_heimdall
+  passives: ""
 skill: Boon of Gjallarhorn
 effects:
 - Boosts health of all allies by 500. Boosted health can exceed max HP.
@@ -17,8 +20,8 @@ effects:
   for them to be revived is -50% on each subsequent Special Skill revive.)
 - All allies get +30% attack for 4 turns.
 types:
-- Health Boost All
-- Reviver
+- Boosts Health All
+- Reviver All
 - Attack Buff All
 image: https://i.imgur.com/bjKzbra.jpg
 dtReleased: "2020-02-27"
@@ -31,10 +34,10 @@ lb1:
   defense: 909
   health: 1527
 lb2:
-  power: 943
-  attack: 807
+  power: 944
+  attack: 808
   defense: 1041
-  health: 1747
+  health: 1748
 costume:
   design: costume1
   bonuses: 28/28/35/5
@@ -43,9 +46,12 @@ costume:
   attack: 832
   defense: 1099
   health: 1887
+  skillsObj:
+    special: s_heimdallcostume1
+    passives: ""
   skill: Blessing of Gjallarhorn
   effects:
-  - Each defeated ally has 50% chance to get revived with 20% HP. (After a character
+  - Each defeated ally has a 50% chance to get revived with 20% HP. (After a character
     has been revived by a Special Skill, their HP is -50% less on each subsequent
     Special Skill revive. After a character has been revived by a Special Skill, the
     chance for them to be revived is -50% on each subsequent Special Skill revive.)
@@ -53,7 +59,7 @@ costume:
   - All allies regenerate 672 boosted health over 4 turns. Boosted health can exceed
     max HP.
   types:
-  - Reviver
+  - Reviver All
   - Attack Buff All
   - Boosted HoT All
   image: https://i.imgur.com/YoTKnv0.jpg
@@ -69,8 +75,8 @@ costume:
   lb2:
     power: 1189
     attack: 1026
-    defense: 1355
-    health: 2327
+    defense: 1356
+    health: 2328
 costume2:
   design: toon
   bonuses: 84/84/84/5
@@ -79,6 +85,9 @@ costume2:
   attack: 1219
   defense: 1541
   health: 2614
+  skillsObj:
+    special: s_heimdalltoon
+    passives: p_toon
   skill: Toon Boon of Gjallarhorn
   effects:
   - Boosts health of all allies by 1000. Boosted health can exceed max HP.
@@ -89,15 +98,15 @@ costume2:
   - All allies get +50% attack for 4 turns. This status effect is undispellable and
     lasts 2 turns longer on Nature characters.
   types:
-  - Health Boost All
-  - Reviver
+  - Boosts Health All
+  - Reviver All
   - Attack Buff All
   passives:
   - 'Toon: 75% extra chance to resist all status ailments, mana reductions and buff
     dispels.'
   image: https://i.imgur.com/xm7NgBC.jpg
   dtReleased: "2026-11-26"
-  dtModified: ""
+  dtModified: "2026-12-28"
   fancy_name: Vigilant Toon
   aetherPower: heal_increase
   lb1:
@@ -106,8 +115,8 @@ costume2:
     defense: 1661
     health: 2817
   lb2:
-    power: 1634
-    attack: 1503
-    defense: 1900
-    health: 3224
+    power: 1635
+    attack: 1504
+    defense: 1901
+    health: 3225
 ...

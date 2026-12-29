@@ -23,7 +23,7 @@ effects:
   miss also applies to offensive Special Skills.)
 types:
 - Hit 3
-- Fiend Summoner 3
+- Angry Kitten Fiend Summoner 3
 - Accuracy Debuff Fiend
 spiritBonus:
   spiritClass: Monk
@@ -47,5 +47,5 @@ assist:
   - All enemies resist new Minions for 5 turns.
 image: https://i.imgur.com/90uJLRA.jpg
 dtReleased: "2025-08-19"
-dtModified: "2026-11-29"
+dtModified: "2026-12-28"
 ...

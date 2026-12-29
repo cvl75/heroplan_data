@@ -8,42 +8,51 @@ power: 1313
 attack: 1374
 defense: 1343
 health: 2366
+skillsObj:
+  special: s_mikanagimiran
+  passives: "@p_weakerMinions#healthP=-50%@\r\n@p_preventBoostedHealing#@\r\n@p_dishonorableDefeat#hit=450%;dot=1500;dotType=Bleed;turns=3@"
 skill: Iaijutsu
 effects:
 - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
 - 'x1 Mana Charge:'
-- Deals 320% damage to the target.
-- Deals additional 320% damage to 1 random enemies.
-- 'Stack (Max: 10): Each hit gives its target -5% defense.'
-- Dispel 1 buffs from each hit enemy.
+- ' * Deals 320% damage to the target.'
+- ' * Deals additional 320% damage to 1 random enemies.'
+- ' * Stack (Max: 10): Each hit gives its target -5% defense. (Cleansing reduces negative
+  stack by 1.)'
+- ' * Dispel 1 buff from each hit enemy.'
 - 'x2 Mana Charge:'
-- Deals 330% damage to the target.
-- Deals additional 330% damage to 4 random enemies.
-- 'Stack (Max: 10): Each hit gives its target -5% defense.'
-- Dispel 1 buffs from each hit enemy.
+- ' * Deals 330% damage to the target.'
+- ' * Deals additional 330% damage to 4 random enemies.'
+- ' * Stack (Max: 10): Each hit gives its target -5% defense. (Cleansing reduces negative
+  stack by 1.)'
+- ' * Dispel 1 buff from each hit enemy.'
 - 'x3 Mana Charge:'
-- Deals 340% damage to the target.
-- Deals additional 340% damage to 10 random enemies.
-- 'Stack (Max: 10): Each hit gives its target -5% defense.'
-- Safely Dispels 1 buff from each hit enemy. (Safe dispel bypasses secondary effects,
+- ' * Deals 340% damage to the target.'
+- ' * Deals additional 340% damage to 10 random enemies.'
+- ' * Stack (Max: 10): Each hit gives its target -5% defense. (Cleansing reduces negative
+  stack by 1.)'
+- ' * Safely dispels 1 buff from each hit enemy. (Safe dispel bypasses secondary effects,
   such as damage on removal, from the removed status effect buffs. External effects
-  such as passives skills and family effects can still activate.)
+  such as passive skills and family effects can still activate.)'
 types:
 - Charge
 - Hit 1
-- Hit Random 1 / 4 / 10
-- Dispel / Dispel / Safely Dispel 1 buff on hit
+- Hit random 1
 - Defense Debuff Stack on hit
+- Dispel 1 Buff on hit
+- Hit random 4
+- Hit random 10
+- Safely Dispel 1 Buff on hit
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 - 'Prevent Boosted Healing: Enemies'' health cannot increase above their max health.'
 - 'Dishonorable Defeat: When this character is defeated by a Special Skill, they perform
-  the following actions'
+  the following actions:'
 - ' * The attacker receives 450% damage.'
 - ' * The attacker receives 1500 Bleed damage over 3 turns.'
 image: https://i.imgur.com/Qq5yN3I.jpg
 dtReleased: "2026-03-10"
-dtModified: "2026-07-27"
+dtModified: "2026-12-29"
 fancy_name: Demon Ronin
 aetherPower: attack_up
 lb1:
@@ -53,7 +62,7 @@ lb1:
   health: 2550
 lb2:
   power: 1590
-  attack: 1694
-  defense: 1656
-  health: 2918
+  attack: 1695
+  defense: 1657
+  health: 2919
 ...

@@ -8,14 +8,17 @@ power: 818
 attack: 821
 defense: 704
 health: 1491
+skillsObj:
+  special: s_topaz
+  passives: p_weakerMinions
 skill: Lethal Needles
 effects:
-- 'Special Skill has a different effect when charged with 100%/200%/300% mana:'
+- 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
 - 'x1 Mana Charge:'
 - ' * Destroys all Minions from the target. This effect damages Mega Minions.'
 - ' * Deals 310% damage to the target.'
 - ' * All allies get a small amount of mana for each destroyed Minion. (After a character
-  has received 5 direct mana additions from Special Skill during a single turn, all
+  has received 5 direct mana additions from Special Skills during a single turn, all
   subsequent direct mana additions done by Special Skills will have reduced power
   on that character.)'
 - 'x2 Mana Charge:'
@@ -23,26 +26,30 @@ effects:
   Mega Minions.'
 - ' * Deals 350% damage to the target and nearby enemies.'
 - ' * All allies get a small amount of mana for each destroyed Minion. (After a character
-  has received 5 direct mana additions from Special Skill during a single turn, all
+  has received 5 direct mana additions from Special Skills during a single turn, all
   subsequent direct mana additions done by Special Skills will have reduced power
   on that character.)'
 - 'x3 Mana Charge:'
 - ' * Destroys all Minions from all enemies. This effect damages Mega Minions.'
 - ' * Deals 390% damage to all enemies.'
 - ' * All allies get a small amount of mana for each destroyed Minion. (After a character
-  has received 5 direct mana additions from Special Skill during a single turn, all
+  has received 5 direct mana additions from Special Skills during a single turn, all
   subsequent direct mana additions done by Special Skills will have reduced power
   on that character.)'
 types:
 - Charge
-- Minion Destroyer 1/3/All
-- Hit 1/3/All
-- Mana Boost All on Minion kill
+- Minion Destroyer 1
+- Hit 1
+- Mana Increase All on Minion kill
+- Minion Destroyer 3
+- Hit 3
+- Minion Destroyer All
+- Hit All
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 image: https://i.imgur.com/yKvm70P.jpg
 dtReleased: "2022-02-02"
-dtModified: "2026-07-27"
+dtModified: "2026-12-28"
 fancy_name: Ninja of Perfect Precision
 aetherPower: special_boost
 lb1:
@@ -51,8 +58,8 @@ lb1:
   defense: 758
   health: 1607
 lb2:
-  power: 979
-  attack: 1012
+  power: 980
+  attack: 1013
   defense: 868
   health: 1839
 costume:
@@ -63,48 +70,59 @@ costume:
   attack: 1453
   defense: 1249
   health: 2649
+  skillsObj:
+    special: s_topazcostume1
+    passives: "@p_weakerMinions#healthP=-50%@\r\n@p_rendingTouch#dot=608;dotType=Bleed;turns=4@"
   skill: Precise Needles
   effects:
-  - 'Special Skill has a different effect when charged with 100%/200%/300% mana:'
+  - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
   - 'x1 Mana Charge:'
-  - Destroys all Minions from the target. This effect damages Mega Minions.
-  - Deals 410% damage to the target.
-  - The target can't summon new Minions with Special Skill and receives 100 damage
-    for each Minion they attempt to summon for 2 turns.
-  - All allies get 5% mana for each destroyed Minion. (After a character has received
-    5 direct mana additions from Special Skill during a single turn, all subsequent
-    direct mana additions done by Special Skills will have reduced power on that character.)
+  - ' * Destroys all Minions from the target. This effect damages Mega Minions.'
+  - ' * Deals 410% damage to the target.'
+  - ' * The target can''t summon new Minions with Special Skill and receives 100 damage
+    for each Minion they attempt to summon for 2 turns.'
+  - ' * All allies get 5% mana for each destroyed Minion. (After a character has received
+    5 direct mana additions from Special Skills during a single turn, all subsequent
+    direct mana additions done by Special Skills will have reduced power on that character.)'
   - 'x2 Mana Charge:'
-  - Destroys all Minions from the target and nearby enemies. This effect damages Mega
-    Minions.
-  - Deals 420% damage to the target and nearby enemies.
-  - The target and nearby enemies can't summon new Minions with Special Skill and
-    receives 200 damage for each Minion they attempt to summon for 3 turns.
-  - All allies get 5% mana for each destroyed Minion. (After a character has received
-    5 direct mana additions from Special Skill during a single turn, all subsequent
-    direct mana additions done by Special Skills will have reduced power on that character.)
+  - ' * Destroys all Minions from the target and nearby enemies. This effect damages
+    Mega Minions.'
+  - ' * Deals 420% damage to the target and nearby enemies.'
+  - ' * The target and nearby enemies can''t summon new Minions with Special Skill
+    and receives 200 damage for each Minion they attempt to summon for 3 turns.'
+  - ' * All allies get 5% mana for each destroyed Minion. (After a character has received
+    5 direct mana additions from Special Skills during a single turn, all subsequent
+    direct mana additions done by Special Skills will have reduced power on that character.)'
   - 'x3 Mana Charge:'
-  - Destroys all Minions from all enemies and damages Mega Minions.
-  - Deals 430% damage to all enemies.
-  - All enemies can't summon new Minions with Special Skill and receives 500 damage
-    for each Minion they attempt to summon for 4 turns.
-  - All allies get 5% mana for each destroyed Minion. (After a character has received
-    5 direct mana additions from Special Skill during a single turn, all subsequent
-    direct mana additions done by Special Skills will have reduced power on that character.)
+  - ' * Destroys all Minions from all enemies. This effect damages Mega Minions.'
+  - ' * Deals 430% damage to all enemies.'
+  - ' * All enemies can''t summon new Minions with Special Skill and receives 500
+    damage for each Minion they attempt to summon for 4 turns.'
+  - ' * All allies get 5% mana for each destroyed Minion. (After a character has received
+    5 direct mana additions from Special Skills during a single turn, all subsequent
+    direct mana additions done by Special Skills will have reduced power on that character.)'
   types:
   - Charge
-  - Minion Destroyer 1/3/All
-  - Hit 1/3/All
-  - Minion Immunity Debuff 1/3/All
-  - Damage on each attempted summon
-  - Mana Boost All on Minion kill
+  - Minion Destroyer 1
+  - Hit 1
+  - Block Minion Summon 1
+  - Damage on each attempted Summon 1
+  - Mana Increase All on Minion kill
+  - Minion Destroyer 3
+  - Hit 3
+  - Block Minion Summon 3
+  - Damage on each attempted Summon 3
+  - Minion Destroyer All
+  - Hit All
+  - Block Minion Summon All
+  - Damage on each attempted Summon All
   passives:
   - 'Weaker Minions: Enemy Minions have -50% HP.'
   - 'Rending Touch: Each time this character counterattacks an enemy, the attacker
     receives 608 Bleed damage over 4 turns.'
   image: https://i.imgur.com/3kGSGh9.jpg
   dtReleased: "2026-08-27"
-  dtModified: ""
+  dtModified: "2026-12-28"
   fancy_name: Ninja of Deadly Precision
   aetherPower: attack_up
   lb1:
@@ -113,8 +131,8 @@ costume:
     defense: 1346
     health: 2855
   lb2:
-    power: 1640
+    power: 1641
     attack: 1792
-    defense: 1540
-    health: 3267
+    defense: 1541
+    health: 3268
 ...

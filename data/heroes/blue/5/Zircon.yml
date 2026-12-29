@@ -8,40 +8,43 @@ power: 818
 attack: 735
 defense: 840
 health: 1435
+skillsObj:
+  special: s_zircon
+  passives: p_weakerMinions
 skill: Wall of Ki
 effects:
-- 'Special Skill has a different effect when charged with 100%/200%/300% mana:'
-- '1x Mana Charge:'
-- ' - All allies regenerate 144 boosted health over 2 turns. Boosted health can exceed
+- 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
+- 'x1 Mana Charge:'
+- ' * All allies regenerate 144 boosted health over 2 turns. Boosted health can exceed
   max HP.'
-- ' - All allies get +24% defense, and a further 5% increase every time they are hit
+- ' * All allies get +24% defense, and a further 5% increase every time they are hit
   during 2 turns, up to +49% defense.'
-- ' - All allies are immune to buff dispels and reallocations for 2 turns. (The immunity
+- ' * All allies are immune to buff dispels and reallocations for 2 turns. (The immunity
   also includes this effect itself. Also includes Ransack.)'
-- '2x Mana Charge:'
-- ' - All allies regenerate 504 boosted health over 3 turns. Boosted health can exceed
+- 'x2 Mana Charge:'
+- ' * All allies regenerate 504 boosted health over 3 turns. Boosted health can exceed
   max HP.'
-- ' - All allies get +34% defense, and a further 5% increase every time they are hit
+- ' * All allies get +34% defense, and a further 5% increase every time they are hit
   during 3 turns, up to +59% defense.'
-- ' - All allies are immune to buff dispels and reallocations for 3 turns. (The immunity
+- ' * All allies are immune to buff dispels and reallocations for 3 turns. (The immunity
   also includes this effect itself. Also includes Ransack.)'
-- '3x Mana Charge:'
-- ' - All allies regenerate 980 boosted health over 4 turns. Boosted health can exceed
+- 'x3 Mana Charge:'
+- ' * All allies regenerate 980 boosted health over 4 turns. Boosted health can exceed
   max HP.'
-- ' - All allies get +54% defense, and a further 5% increase every time they are hit
+- ' * All allies get +54% defense, and a further 5% increase every time they are hit
   during 4 turns, up to +79% defense.'
-- ' - All allies are immune to buff dispels and reallocations for 4 turns. (The immunity
+- ' * All allies are immune to buff dispels and reallocations for 4 turns. (The immunity
   also includes this effect itself. Also includes Ransack.)'
 types:
 - Charge
 - Boosted HoT All
-- Defense Buff All
-- Buff Dispel Immunity All
+- Increasing Defense Buff All
+- Dispel Immunity Buff All
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 image: https://i.imgur.com/3XPQv8U.jpg
 dtReleased: "2021-11-10"
-dtModified: "2026-06-22"
+dtModified: "2026-12-28"
 fancy_name: Ninja of Silent Waves
 aetherPower: heal_increase
 lb1:
@@ -53,7 +56,7 @@ lb2:
   power: 979
   attack: 906
   defense: 1036
-  health: 1769
+  health: 1770
 costume:
   design: costume1
   bonuses: 76/76/76/1
@@ -62,39 +65,42 @@ costume:
   attack: 1297
   defense: 1478
   health: 2525
+  skillsObj:
+    special: s_zirconcostume1
+    passives: "@p_weakerMinions@\r\n@p_rendingTouch#dot=544;dotType=Bleed;turns=4@"
   skill: Defensive Ki
   effects:
-  - 'Special Skill has a different effect when charged with 100%/200%/300% mana:'
+  - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
   - 'x1 Mana Charge:'
-  - Boosts health of all allies by 300. Boosted health can exceed max HP.
-  - All allies get +30% defense, and a further +5% increase every time they are hit
-    during 2 turns, up to +50% defense.
-  - All allies are immune to buff dispels and reallocations for 2 turns. (The immunity
-    also includes this effect itself. Also includes Ransack.)
+  - ' * Boosts health of all allies by 300. Boosted health can exceed max HP.'
+  - ' * All allies get +30% defense, and a further 5% increase every time they are
+    hit during 2 turns, up to +50% defense.'
+  - ' * All allies are immune to buff dispels and reallocations for 2 turns. (The
+    immunity also includes this effect itself. Also includes Ransack.)'
   - 'x2 Mana Charge:'
-  - Boosts health of all allies by 600. Boosted health can exceed max HP.
-  - All allies get +50% defense, and a further +5% increase every time they are hit
-    during 3 turns, up to +75% defense.
-  - All allies are immune to buff dispels and reallocations for 3 turns. (The immunity
-    also includes this effect itself. Also includes Ransack.)
+  - ' * Boosts health of all allies by 600. Boosted health can exceed max HP.'
+  - ' * All allies get +50% defense, and a further 5% increase every time they are
+    hit during 3 turns, up to +75% defense.'
+  - ' * All allies are immune to buff dispels and reallocations for 3 turns. (The
+    immunity also includes this effect itself. Also includes Ransack.)'
   - 'x3 Mana Charge:'
-  - Boosts health of all allies by 2000. Boosted health can exceed max HP.
-  - All allies get +65% defense, and a further +5% increase every time they are hit
-    during 4 turns, up to +90% defense.
-  - All allies are immune to buff dispels and reallocations for 4 turns. (The immunity
-    also includes this effect itself. Also includes Ransack.)
+  - ' * Boosts health of all allies by 2000. Boosted health can exceed max HP.'
+  - ' * All allies get +65% defense, and a further 5% increase every time they are
+    hit during 4 turns, up to +90% defense.'
+  - ' * All allies are immune to buff dispels and reallocations for 4 turns. (The
+    immunity also includes this effect itself. Also includes Ransack.)'
   types:
   - Charge
-  - Boosted Heal All
-  - Defense Buff All
-  - Buff Dispel Immunity All
+  - Boosts Health All
+  - Increasing Defense Buff All
+  - Dispel Immunity Buff All
   passives:
   - 'Weaker Minions: Enemy Minions have -50% HP.'
   - 'Rending Touch: Each time this character counterattacks an enemy, the attacker
     receives 544 Bleed damage over 4 turns.'
   image: https://i.imgur.com/AzyLq2u.jpg
   dtReleased: "2026-07-27"
-  dtModified: ""
+  dtModified: "2026-12-28"
   fancy_name: Ninja of Iron Waves
   aetherPower: defense_up
   lb1:
@@ -104,7 +110,7 @@ costume:
     health: 2721
   lb2:
     power: 1631
-    attack: 1599
+    attack: 1600
     defense: 1823
-    health: 3114
+    health: 3115
 ...

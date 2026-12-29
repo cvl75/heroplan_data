@@ -8,26 +8,34 @@ power: 798
 attack: 801
 defense: 685
 health: 1435
+skillsObj:
+  special: s_cobalt
+  passives: p_weakerMinions
 skill: Katana Rain
 effects:
-- 1x Mana Charge
+- 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
+- 'x1 Mana Charge:'
 - ' * Deals 320% damage to the target.'
 - ' * The attack has a 60% chance to bypass defensive buffs. (This includes counterattacks.)'
-- 2x Mana Charge
+- 'x2 Mana Charge:'
 - ' * Deals 355% damage to the target and nearby enemies.'
 - ' * The attack has a 85% chance to bypass defensive buffs. (This includes counterattacks.)'
-- 3x Mana Charge
+- 'x3 Mana Charge:'
 - ' * Deals 390% damage to all enemies.'
+- ' * The attack has a 99% chance to bypass defensive buffs. (This includes counterattacks.)'
 - ' * The attack bypasses defensive buffs. (This includes counterattacks.)'
 types:
 - Charge
-- Hit 1/3/All
-- Bypass Chance
+- Hit 1
+- Bypass Buffs Chance
+- Hit 3
+- Hit All
+- Bypass Buffs
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 image: https://i.imgur.com/23jWlvs.jpg
 dtReleased: "2020-10-13"
-dtModified: "2026-06-08"
+dtModified: "2026-12-29"
 fancy_name: Ninja of Whispering Seas
 aetherPower: special_boost
 lb1:
@@ -36,10 +44,10 @@ lb1:
   defense: 738
   health: 1546
 lb2:
-  power: 954
-  attack: 987
-  defense: 844
-  health: 1769
+  power: 955
+  attack: 988
+  defense: 845
+  health: 1770
 costume:
   design: costume1
   bonuses: 78/78/78/1
@@ -48,42 +56,49 @@ costume:
   attack: 1425
   defense: 1219
   health: 2557
+  skillsObj:
+    special: s_cobaltcostume1
+    passives: "@p_weakerMinions#healthP=-50%@\r\n@p_rendingTouch#dot=596;dotType=Bleed;turns=4@"
   skill: Katana Tempest
   effects:
   - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
   - 'x1 Mana Charge:'
-  - Deals 420% damage to the target.
-  - The attack has a 65% chance to bypass defensive buffs. (This includes counterattacks.)
-  - The caster gains 15% mana if any defensive buffs were bypassed. (After a character
-    has received 5 direct mana additions from Special Skill during a single turn,
+  - ' * Deals 420% damage to the target.'
+  - ' * The attack has a 65% chance to bypass defensive buffs. (This includes counterattacks.)'
+  - ' * The caster gains 15% mana if any defensive buffs were bypassed. (After a character
+    has received 5 direct mana additions from Special Skills during a single turn,
     all subsequent direct mana additions done by Special Skills will have reduced
-    power on that character.)
+    power on that character.)'
   - 'x2 Mana Charge:'
-  - Deals 430% damage to the target and nearby enemies.
-  - The attack has a 85% chance to bypass defensive buffs. (This includes counterattacks.)
-  - The caster gains 25% mana if any defensive buffs were bypassed. (After a character
-    has received 5 direct mana additions from Special Skill during a single turn,
+  - ' * Deals 430% damage to the target and nearby enemies.'
+  - ' * The attack has a 85% chance to bypass defensive buffs. (This includes counterattacks.)'
+  - ' * The caster gains 25% mana if any defensive buffs were bypassed. (After a character
+    has received 5 direct mana additions from Special Skills during a single turn,
     all subsequent direct mana additions done by Special Skills will have reduced
-    power on that character.)
+    power on that character.)'
   - 'x3 Mana Charge:'
-  - Deals 440% damage to all enemies.
-  - The attack bypasses defensive buffs. (This includes counterattacks.)
-  - After the Special Skill has been cast, increases the mana of the caster by 50%.
-    (After a character has received 5 direct mana additions from Special Skill during
-    a single turn, all subsequent direct mana additions done by Special Skills will
-    have reduced power on that character.)
+  - ' * Deals 440% damage to all enemies.'
+  - ' * The attack bypasses defensive buffs. (This includes counterattacks.)'
+  - ' * After the Special Skill has been cast, increases the mana of the caster by
+    50%. (After a character has received 5 direct mana additions from Special Skills
+    during a single turn, all subsequent direct mana additions done by Special Skills
+    will have reduced power on that character.)'
   types:
   - Charge
-  - Hit 1/3/All
-  - Bypass Chance
-  - Mana Boost Self on bypass
+  - Hit 1
+  - Bypass Buffs Chance
+  - Gain Mana Self on bypass
+  - Hit 3
+  - Hit All
+  - Bypass Buffs
+  - Gain Mana Self
   passives:
   - 'Weaker Minions: Enemy Minions have -50% HP.'
   - 'Rending Touch: Each time this character counterattacks an enemy, the attacker
     receives 596 Bleed damage over 4 turns.'
   image: https://i.imgur.com/HxhmhK3.jpg
   dtReleased: "2026-05-03"
-  dtModified: "2026-07-27"
+  dtModified: "2026-12-29"
   fancy_name: Ninja of Turbulent Seas
   aetherPower: attack_up
   lb1:
@@ -92,8 +107,8 @@ costume:
     defense: 1314
     health: 2756
   lb2:
-    power: 1602
-    attack: 1757
-    defense: 1503
-    health: 3153
+    power: 1603
+    attack: 1758
+    defense: 1504
+    health: 3155
 ...
