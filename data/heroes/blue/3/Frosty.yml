@@ -8,6 +8,9 @@ power: 475
 attack: 441
 defense: 523
 health: 783
+skillsObj:
+  special: s_frosty
+  passives: ""
 skill: Joyful Backup
 effects:
 - Recovers 32% health for all allies.
@@ -15,21 +18,21 @@ effects:
   caster.
 types:
 - Healer All
-- Summoner All
+- Elf Minion Summoner All
 image: https://i.imgur.com/33YbQ2h.jpg
 dtReleased: "2020-12-01"
 dtModified: "2026-05-04"
 fancy_name: Northern Sentinel
 aetherPower: defense_up
 lb1:
-  power: 529
-  attack: 499
-  defense: 592
+  power: 530
+  attack: 500
+  defense: 593
   health: 887
 lb2:
-  power: 639
-  attack: 617
-  defense: 732
+  power: 640
+  attack: 618
+  defense: 733
   health: 1097
 costume:
   design: costume1
@@ -39,6 +42,9 @@ costume:
   attack: 521
   defense: 618
   health: 912
+  skillsObj:
+    special: s_frostycostume1
+    passives: '@p_dotOnMinionHit#dot=Frost;dmg=196;turns=4@'
   skill: Joyful Conjuration
   effects:
   - Recovers 35% health for all allies.
@@ -54,17 +60,17 @@ costume:
     196 Frost damage over 4 turns.'
   image: https://i.imgur.com/29LV4R5.jpg
   dtReleased: "2026-12-01"
-  dtModified: ""
+  dtModified: "2026-12-30"
   fancy_name: Northern Alchemist
   aetherPower: dodge
   lb1:
     power: 612
     attack: 590
     defense: 700
-    health: 1033
+    health: 1034
   lb2:
     power: 741
     attack: 730
-    defense: 865
-    health: 1277
+    defense: 866
+    health: 1278
 ...

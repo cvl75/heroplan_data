@@ -500,7 +500,7 @@ dotAll:
   - DoT All
 dotOnHitEachTurn:
   key: dotOnHitEachTurn
-  text: All hit targets receive {randomDoT} {dotType}damage each turn for {turns}
+  text: All hit targets receive {randomDoT} {dotType} damage each turn for {turns}
     turns. (The amount of damage dealt is randomized each turn.
   vars:
     randomDoT: 700-2100
@@ -826,7 +826,7 @@ stackDefBuff:
   - Defense Buff Stack All
 summonFiend3:
   key: summonFiend3
-  text: Summons {fiendPrefix}{fiend} Fiend to the target and nearby enemies. @fiendHit@
+  text: Summons {fiendPrefix}{fiend} Fiend for the target and nearby enemies. @fiendHit@
   vars:
     fiend: Angry Kitten
     fiendPrefix: 'an '
@@ -1244,8 +1244,7 @@ counterattack3:
 reflectAilm3:
   key: reflectAilm3
   text: The caster and nearby allies reflect status ailments and negative stacks for
-    {reflect3} turns. (Status effects cast by characters, Minions and Fiends on the
-    same side cannot be refreshed.)
+    {reflect3} turns. @info_reflectSameSide#display=inlineParenthesis@
   vars:
     reflect3: 4
   types:
@@ -1391,9 +1390,10 @@ ds_hightide:
     @hitAllWhenTakesDmg#triggerTurns=5;triggerDmg=2000@
 info_triggerSS:
   key: info_triggerSS
-  text: Each enemy can trigger this effect once per turn.
+  text: Each {who} can trigger this effect once per turn.
   vars:
     display: inlineParenthesis
+    who: enemy
 hitAllWhenTakesDmg:
   key: hitAllWhenTakesDmg
   text: For the next {triggerTurns} turns, each time the caster takes damage from
@@ -1648,14 +1648,15 @@ da_crashingBlaze:
     @dotAll#dot=500;type=Burn;turns=5@
 minionSummon3:
   key: minionSummon3
-  text: Summons a {minionType} Minion for the caster and nearby allies with {minionHP}
-    HP and {minionAtt} attack inherited from the caster.
+  text: Summons {count} {minionType} Minion for the caster and nearby allies with
+    {minionHP} HP and {minionAtt} attack inherited from the caster.
   vars:
+    count: a
     minionType: Hydra Head
     minionHP: 99%
     minionAtt: 99%
   types:
-  - Minion Summoner 3
+  - '{minionType} Minion Summoner 3'
 minionDefeatedBuff:
   key: minionDefeatedBuff
   text: |-
@@ -2120,11 +2121,12 @@ ds_smoldercoil:
     dotType: Burn
 dotOnHit:
   key: dotOnHit
-  text: All hit enemies receive {dot} {dotType} damage over {turns} turns.
+  text: All hit {hitWord} receive {dot} {dotType} damage over {turns} turns.
   vars:
     dot: 999
     dotType: Burn
     turns: 3
+    hitWord: enemies
   types:
   - DoT on hit
 dotAsHealthSelf:
@@ -2440,7 +2442,7 @@ manaGenStealAll:
     steal: 10%
     stealTurns: 4
   types:
-  - Mana Steal All
+  - Mana Generated Steal All
 info_removeOnKill:
   key: info_removeOnKill
   text: This effect gets removed if the caster is defeated.
@@ -4697,4 +4699,627 @@ p_seedlingSummoner:
     f1h: 20%
     f2h: 25%
     f3h: 70%
+s_flurry:
+  key: s_flurry
+  title: Snowball Incoming!
+  text: |-
+    @hit1#hit=500%@
+    @taunt#tauntTurns=3@
+    @counterattack1#counter1=100%;counter1Turns=3@
+    @minionSummonSelf#minionType=Snowsprite;minionHP=20%;minionAtt=20%@
+minionSummonSelf:
+  key: minionSummonSelf
+  text: Summons {count} {minionType} Minion with {minionHP} HP and {minionAtt} attack
+    inherited from the caster.
+  vars:
+    count: a
+    minionType: Snowsprite
+    minionHP: 99%
+    minionAtt: 99%
+  types:
+  - '{minionType} Minion Summoner Self'
+p_dotOnMinionHit:
+  key: p_dotOnMinionHit
+  icon: /img/skills/status_frost_on_minion_damage.webp
+  title: Frost on Minion Hit
+  text: Each hit from the Minions owned by the character inflicts {dmg} {dot} damage
+    over {turns} turns.
+  vars:
+    dot: Frost
+    dmg: 999
+    turns: 4
+s_tinsel:
+  key: s_tinsel
+  title: Malevolent Toys
+  text: |-
+    @hit3#hit=340%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defDebuffElemIncr3#def=-14%;decrease=-5%;elem=Ice;turns=4;max=-54%@
+    @blindElemDecrease3#blind=-10%;decrease=-5%;elem=Ice;turns=4;max=-50%@
+defDebuffElemIncr3:
+  key: defDebuffElemIncr3
+  text: The target and nearby enemies get {def} defense, and a further {decrease}
+    decrease per each {elem} shield on the board for {turns} turns, up to {max} defense.
+  vars:
+    def: -14%
+    decrease: -5%
+    elem: Ice
+    turns: 4
+    max: -99%
+  types:
+  - Defense Debuff 3
+blindElemDecrease3:
+  key: blindElemDecrease3
+  text: The target and nearby enemies get {blind} accuracy, and a further {decrease}
+    decrease per each {elem} shield on the board for {turns} turns, up to {max} accuracy.
+  vars:
+    blind: -10%
+    decrease: -5%
+    elem: Ice
+    turns: 4
+    max: -99%
+  types:
+  - Blind 3
+s_tinselcostume1:
+  key: s_tinselcostume1
+  title: Malevolent Utensils
+  text: |-
+    @hit3#hit=370%@
+    @extraDmgPerShield#extra=10%;elem=Ice;max=450%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defDebuffElemIncr3#def=-15%;decrease=-5%;elem=Ice;turns=4;max=-55%@
+    @blindElemDecrease3#blind=-15%;decrease=-5%;elem=Ice;turns=4;max=-55%@
+stealMana1:
+  key: stealMana1
+  text: The caster steals {steal} mana from the target. @info_manaAdditions#count=5;display=inlineParenthesis@
+  vars:
+    steal: 15%
+  types:
+  - Mana Steal 1
+s_carolcostume1:
+  key: s_carolcostume1
+  title: Spiced Present
+  text: |-
+    @stealMana1#steal=15%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @bomb1Exploding3#minionPrefix=a;bomb=Gift;turns=3;dmg=550;when=when@
+bomb1Exploding3:
+  key: bomb1Exploding3
+  text: The target receives {minionPrefix} {bomb} Bomb. After 3 turns the {bomb} Bomb
+    explodes and deals {dmg} damage to the target and nearby enemies. The {bomb} Bomb
+    also explodes {when} the target is defeated.
+  vars:
+    minionPrefix: a
+    bomb: Gift
+    turns: 3
+    dmg: 999
+    when: when
+  types:
+  - Delayed {bomb} Bomb 1 damages 3
+s_carol:
+  key: s_carol
+  title: Perilous Present
+  text: |-
+    @manaReduct1#reduct1=25%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @bomb1Exploding3#minionPrefix=a;bomb=Gift;turns=3;dmg=374;when=when@
+s_frosty:
+  key: s_frosty
+  title: Joyful Backup
+  text: |-
+    @healerAll#heal=32%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+minionSummonAll:
+  key: minionSummonAll
+  text: Summons {count} {minionType} Minion for each ally with {minionHP} HP and {minionAtt}
+    attack inherited from the caster.
+  vars:
+    count: 1
+    minionType: Elf
+    minionHP: 99%
+    minionAtt: 99%
+  types:
+  - '{minionType} Minion Summoner All'
+s_frostycostume1:
+  key: s_frostycostume1
+  title: Joyful Conjuration
+  text: |-
+    @healerAll#heal=35%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defBuffAll#def=+25%;turns=4@
+s_ginger:
+  key: s_ginger
+  title: Hasty Trigger Finger
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @hitRandomAfterAllySS#turns=3;hit=500%;count=1@
+    @ssExtraDmgAll#extra=+25%;turns=3@
+hitRandomAfterAllySS:
+  key: hitRandomAfterAllySS
+  text: For the next {turns} turns, this character deals {hit} damage to {count} random
+    enemy each time any other ally casts their Special Skill. @info_triggerSS#display=inlineParenthesis;who=character@
+  vars:
+    turns: 4
+    hit: 999%
+    count: a
+  types:
+  - Hit random {count} after Ally SS
+ssExtraDmgAll:
+  key: ssExtraDmgAll
+  text: All allies' except the caster's Special Skill deal an additional {extra} damage
+    for {turns} turns.
+  vars:
+    extra: +99%
+    turns: 3
+  types:
+  - SS Increased Damage Buff All
+s_gingercostume1:
+  key: s_gingercostume1
+  title: Hasty Gift Wrapper
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @hitRandomAfterAllySS#turns=3;hit=520%;count=1@
+    @manaGenBuff4#manaP=+15%;turns=3@
+    @ssExtraDmgAll#extra=+30%;turns=3@
+manaGenBuff4:
+  key: manaGenBuff4
+  text: All allies except the caster get {manaP} mana generation for {turns} turns.
+    @info_manaGen#display=inlineParenthesis@
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Mana Generation Buff All except Self
+s_noel:
+  key: s_noel
+  title: Sledge Slide
+  text: |-
+    @boostHealAll#boostedHealth=760@
+    @enhancedDodgeAll#dodgeP=+50%;minion=Snowsprite;minionHP=20%;minionAtt=20%@
+enhancedDodgeAll:
+  key: enhancedDodgeAll
+  title: Enhanced Dodge
+  text: |-
+    Enhanced Dodge: All allies get {dodgeP} chance to dodge Special Skills that deal damage. This effect lasts until the ally successfully dodge once.
+    After the Enhance Dodge ends or is removed or replaced, the ally gets a {minion} Minion.
+    The {minion} Minion has {minionHP} HP and {minionAtt} attack inherited from the caster.
+  vars:
+    dodgeP: +99%
+    minion: Snowsprite
+    minionHP: 99%
+    minionAtt: 99%
+  types:
+  - Enhanced Dodge All
+  - '{minion} Minion Summoner All'
+s_florencia:
+  key: s_florencia
+  title: Watchful Duty
+  text: |-
+    @ssNeverMiss#@
+    @hitAll#hit=345%@
+    @silenceHighest1#turns=4@
+    @minionSummonAll#minionType=Snowsprite;minionHP=20%;minionAtt=20%@
+silenceHighest1:
+  key: silenceHighest1
+  text: The enemy that had the highest remaining HP gets silenced for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Silence 1
+s_mrpengi:
+  key: s_mrpengi
+  title: Herring Blaster
+  text: |-
+    @hit1#hit=450%@
+    @hitExtraRandomMinions#hit=130%@
+    @dotOnHit#dot=132;dotType=Frost;turns=3;hitWord=targets@
+    @minionSummon3#minionType=Elf;minionHP=10%;minionAtt=10%@
+hitExtraRandomMinions:
+  key: hitExtraRandomMinions
+  text: Deals an additional {hit} damage to as many random enemies as there are Minions
+    owned by allies. @dmgReducedConsec@
+  vars:
+    hit: 999%
+  types:
+  - Hit random
+dmgReducedConsec:
+  key: dmgReducedConsec
+  text: The damage is reduced on each consecutive hit.
+s_mrpengicostume1:
+  key: s_mrpengicostume1
+  title: Herring Surprise
+  text: |-
+    @hit1#hit=400%@
+    @hitExtraRandomMinions#hit=160%@
+    @dotOnHit#dot=231;dotType=Frost;turns=3;hitWord=targets@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+s_albin:
+  key: s_albin
+  title: A Cozy Break
+  text: |-
+    @hitAll#hit=440%@
+    @resetBuffsDuration#@
+    @minionSummonAll#count=2;minionType=Elf;minionHP=10%;minionAtt=10%@
+resetBuffsDuration:
+  key: resetBuffsDuration
+  text: The duration of buffs is reset for all allies.
+  types:
+  - Buff Duration Reset All
+s_ottilia:
+  key: s_ottilia
+  title: Mistletoe Medley
+  text: |-
+    @hit1#hit=440%@
+    @copyBuffToSelf#@
+    @healerSelfPerCopiedBuff#healP=10%;max=50%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+copyBuffToSelf:
+  key: copyBuffToSelf
+  text: Copies all dispellable buffs from the target to the caster.
+  types:
+  - Copy buffs to Self
+healerSelfPerCopiedBuff:
+  key: healerSelfPerCopiedBuff
+  text: The caster recovers {healP} health per copied buffs, up to {max} health in
+    total.
+  vars:
+    healP: 10%
+    max: 50%
+  types:
+  - Healer Self on buff copied
+s_zappa:
+  key: s_zappa
+  title: Blue Shroom Wand
+  text: |-
+    @hit1#hit=350%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @spreadingDOT1#dot=531;type=Frost;turns=3@
+s_cookie:
+  key: s_cookie
+  title: Mystery Potions
+  text: |-
+    @manaReductAll#reduce=20%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @bombAll#bomb=Mystery Potion;turns=3;dmg=450@
+bombAll:
+  key: bombAll
+  text: All enemies receive a {bomb}. After {turns} turns the {bomb} explodes and
+    deals {dmg} damage to the target. After the explosion the target can't gain mana
+    for {turns} turns.
+  vars:
+    bomb: Mystery Potion
+    turns: 3
+    dmg: 999
+  types:
+  - Delayed {bomb} Bomb Debuff All
+  - Mana Gain Freeze after explosion
+s_augustus:
+  key: s_augustus
+  title: Wisdom of the Gnomes
+  text: |-
+    @cleanserAll@
+    @boostHealAll#boostedHealth=690@
+    @boostHealthPerElemShield#boost=30;elem=Nature;max=930@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defBuffAllIncreasePerElemShield#buffP=+34%;buffIncrP=+6%;elem=Nature;turns=5;max=82%@
+boostHealthPerElemShield:
+  key: boostHealthPerElemShield
+  text: Boosts health by additional {boost} per each Nature shield on the board, up
+    to {max} boosted health.
+  vars:
+    boost: 99
+    elem: Fire
+    max: 999%
+defBuffAllIncreasePerElemShield:
+  key: defBuffAllIncreasePerElemShield
+  text: All allies get {buffP} defense and a further {buffIncrP} increase per each
+    {elem} shields on the board for {turns} turns, up to {max} defense.
+  vars:
+    buffP: +99%
+    buffIncrP: +99%
+    elem: Nature
+    turns: 5
+    max: 99%
+  types:
+  - Defense Buff All
+s_peppermint:
+  key: s_peppermint
+  title: Putrid Perfume
+  text: |-
+    @hitAll#hit=250%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @dotAllIncreasePerElemShield#dot=280;dotType=Poison;increase=16;elem=Dark;turns=4;max=408@
+dotAllIncreasePerElemShield:
+  key: dotAllIncreasePerElemShield
+  text: All enemies receive {dot} {dotType} damage, and an increase of {increase}
+    damage per each {elem} shield on the board over {turns} turns, up to {max} damage.
+  vars:
+    dot: 999
+    dotType: Poison
+    increase: 99
+    elem: Dark
+    turns: 5
+    max: 999
+  types:
+  - DoT All
+s_mothernorth:
+  key: s_mothernorth
+  title: Super Porridge
+  text: |-
+    @healerAll#heal=30%@
+    @reviveChanceAll#chance=50%;revHP=10%@ @info_revivedBySSLess#display=inlineParenthesis@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+s_mothernorthcostume1:
+  key: s_mothernorthcostume1
+  title: Hyper Porridge
+  text: |-
+    @reviveChanceAll#chance=50%;revHP=20%@ @info_revivedBySSLess#display=inlineParenthesis@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @hotAll#hot=612 HP;turns=4@
+s_santaclaus:
+  key: s_santaclaus
+  title: Ultimate Gift Sack
+  text: |-
+    @hitAll#hit=200%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attDebuffAll#debuff=-34%;turns=3@
+    @defenseDebuffAll#defDebuff=-44%;turns=3@
+s_santaclauscostume1:
+  key: s_santaclauscostume1
+  title: Gift of Rock
+  text: |-
+    @hitAll#hit=150%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attDebuffAll#debuff=-24%;turns=4@
+    @defenseDebuffAll#defDebuff=-54%;turns=4@
+s_krampuscostume1:
+  key: s_krampuscostume1
+  title: Merriest Misery
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @taunt#tauntTurns=3@
+    @defBuffSelf#defSelf=+30%;defSelfTurns=3@
+    @attackIncreaseBuffAll#buff=+45%;incrP=20%;incrTurns=3;incrMax=+145%@
+s_krampus:
+  key: s_krampus
+  title: Scourge of Joy
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @taunt#tauntTurns=3@
+    @defBuffSelfIncreaseOnHit#def=+44%;increase=10%;turns=3;max=+94%@ @undispelable@
+    @attBuffAll#attBuff=+50%;attBuffTurns=3@
+defBuffSelfIncreaseOnHit:
+  key: defBuffSelfIncreaseOnHit
+  text: The caster gets {def} defense, and a further {increase} increase every time
+    they are hit during {turns} turns, up to {max} defense.
+  vars:
+    def: +44%
+    increase: 10%
+    turns: 3
+    max: +99%
+  types:
+  - Defense Buff Self
+s_buddycostume1:
+  key: s_buddycostume1
+  title: Gift List
+  text: |-
+    @hit3#hit=220%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attackDebuff3#debuff3=-18%;debuff3Turns=3@
+    @defDebuff3#defDebuff3=-38%;defDebuff3Turns=3@
+    @dealsExtra#elem=Ice@
+s_buddy:
+  key: s_buddy
+  title: Gift Sack
+  text: |-
+    @hit3#hit=205%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attackDebuff3#debuff3=-24%;debuff3Turns=3@
+    @defDebuff3#defDebuff3=-34%;defDebuff3Turns=3@
+s_dizzy:
+  key: s_dizzy
+  title: Gloomy Tune
+  text: |-
+    @hit3#hit=250%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @reflectBlock3FromElem#elem=Holy;turns=4@
+reflectBlock3FromElem:
+  key: reflectBlock3FromElem
+  text: The caster and nearby allies reflect all status effects and 100% damage back
+    to the attacker and block all other negative effect from enemies' {elem} Special
+    Skills for {turns} turns. @info_reflectSameSide#display=inlineParenthesis@
+  vars:
+    elem: Holy
+    turns: 4
+  types:
+  - Elemental Reflect Ailments 3
+  - Elemental Counterattack 3
+info_reflectSameSide:
+  key: info_reflectSameSide
+  text: Status effects cast by characters, Minions and Fiends on the same side cannot
+    be reflected.
+  vars:
+    display: inlineParenthesis
+s_holly:
+  key: s_holly
+  title: Hearty Stew
+  text: |-
+    @healerAll#heal=20%@
+    @healerExtraPerElemShield#extra=3%;elem=Holy;max=44%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attBuffAllIncreasePerElemShield#buffP=+14%;buffIncrP=5%;elem=Holy;turns=4;max=+54%@
+healerExtraPerElemShield:
+  key: healerExtraPerElemShield
+  text: Recovers additional {extra} health per each {elem} shield on the board, up
+    to {max} health in total.
+  vars:
+    extra: 3%
+    elem: Holy
+    max: 44%
+attBuffAllIncreasePerElemShield:
+  key: attBuffAllIncreasePerElemShield
+  text: All allies get {buffP} attack, and a further {buffIncrP} increase per each
+    {elem} shield on the board for {turns} turns, up to {max} attack.
+  vars:
+    buffP: +99%
+    buffIncrP: +99%
+    elem: Nature
+    turns: 5
+    max: +99%
+  types:
+  - Attack Buff All
+s_rudolphcostume1:
+  key: s_rudolphcostume1
+  title: Titanium Antler Attack
+  text: |-
+    @hit1#hit=295%@
+    @manaReduct1#reduct1=23%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defBuffSelf#defSelf=+24%;defSelfTurns=3@
+s_rudolph:
+  key: s_rudolph
+  title: Antler Attack
+  text: |-
+    @hit1#hit=285%@
+    @manaReduct1#reduct1=20%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+s_jolly:
+  key: s_jolly
+  title: Birch Blessing
+  text: |-
+    @boostHealAll#boostedHealth=475@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @dmgReductBuffAll#reduce=-45%;turns=6@
+    @manaGenBuffAll#manaP=+35%;turns=6@
+s_buster:
+  key: s_buster
+  title: Frosty Punches
+  text: |-
+    @hit3#hit=275%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @damageIncreaseDebuff 3ElemShield#debuff=+24%;increase=+2%;elem=Fire;turns=4;max=+40%@
+damageIncreaseDebuff 3ElemShield:
+  key: damageIncreaseDebuff 3ElemShield
+  text: All damage the target and nearby enemies receive is increased by {debuff}
+    and a further {increase} increase per each {elem} shield on the board for {turns}
+    turns, up to {max} received damage.
+  vars:
+    debuff: +99%
+    increase: +99%
+    elem: Fire
+    turns: 5
+    max: +99%
+  types:
+  - Damage Increase Debuff 3
+p_toymakerSiege:
+  key: p_toymakerSiege
+  icon: /img/skills/passive_toymakers_siege.webp
+  title: Toymaker's Siege
+  text: This character has {critP} critical chance for each Toy Soldier Minion owned
+    by the allies and for each Toy Soldier Fiend owned by the enemies.
+  vars:
+    critP: +5%
+s_hans:
+  key: s_hans
+  title: Midnight Barrage
+  text: |-
+    @hit3#hit=380%@
+    @summonFiend3#fiend=Toy Soldier;fiendPrefix=a ;fiendHit.display=none@ @info_toySoldierFiend@
+    @dotForMinionFiendOwner#dot=534;dotType=Frost;turns=3@
+info_toySoldierFiend:
+  key: info_toySoldierFiend
+  text: |-
+    Toy Soldier Fiend absorbs healing. It disappears after absorbing a healing amount equal to {absorb} of its target's max health.
+    Toy Soldier Fiend explodes after {turns} turns, dealing {dmg} damage to its target.
+    Each Toy Soldier Fiend decreases its target's defense by {defP}, down to {max}. @info_uncleansable#@
+    Toy Soldier Fiend cannot be replaced by Mega Minions.
+  vars:
+    display: inlineParenthesis
+    absorb: 20%
+    turns: 3
+    dmg: 700
+    defP: -20%
+    max: -60%
+    info_uncleansable.display: inline
+  types:
+  - Exploding Fiend
+  - Defense Debuff Fiend
+dotForMinionFiendOwner:
+  key: dotForMinionFiendOwner
+  text: All enemies who own a Minion or a Fiend receives {dot} {dotType} damage over
+    {turns} turns.
+  vars:
+    dot: 999
+    dotType: Burn
+    turns: 5
+  types:
+  - DoT for each Minion owner
+  - DoT for each Fiend owner
+info_toySoldierMinion:
+  key: info_toySoldierMinion
+  text: |-
+    Toy Soldier Minion has {health} HP inherited from the caster.
+    Toy Soldier Minion explodes after {turns} turns, dealing {dmg} damage to a random enemy.
+    Each Toy Soldier Minion increases its owner's attack by {attP}, up to {max}. @undispelable@
+    Toy Soldier Minion cannot be replaced by Mega Fiends.
+  vars:
+    display: inlineParenthesis
+    health: 10%
+    turns: 3
+    dmg: 700
+    attP: +50%
+    max: +150%
+    undispelable.display: inline
+  types:
+  - Exploding Minion
+  - Attack Buff Minion
+s_marie:
+  key: s_marie
+  title: Midnight Miracle
+  text: |-
+    Summons a Toy Soldier Minion for each ally. @info_toySoldierMinion#display=inlineParenthesis;health=10%;turns=3;dmg=700;attP=+50%;max=+150%;undispelable.display=inline@
+    @boostHealthPerMinion#boost=130@
+    @manaEffectsImmunityAll#turns=4@
+    @cleanserAll#endOfTurn=@
+  types:
+  - Toy Soldier Minion Summoner All
+boostHealthPerMinion:
+  key: boostHealthPerMinion
+  text: All allies' health is boosted by {boost} HP for each Minion owned by the allies.
+  vars:
+    boost: 130
+  types:
+  - Boosts Health All per minion
+manaEffectsImmunityAll:
+  key: manaEffectsImmunityAll
+  text: All allies are immune to new negative mana effects for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Mana Effects Immunity All
+s_kingmouserinks:
+  key: s_kingmouserinks
+  title: Midnight Ultimatum
+  text: |-
+    @hit3#hit=650%@
+    @summonFiend3#fiend=Toy Soldier;fiendPrefix=a ;fiendHit.display=none@ @info_toySoldierFiend@
+    Summons a Toy Soldier Minion for the caster and nearby allies. @info_toySoldierMinion#display=inlineParenthesis;health=10%;turns=3;dmg=700;attP=+50%;max=+150%;undispelable.display=inline@
+  types:
+  - Toy Soldier Minion Summoner 3
+s_kratz:
+  key: s_kratz
+  title: Cavalry's Downfall
+  text: |-
+    @hit3#hit=300%@
+    Summons a Toy Soldier Minion for the caster and nearby allies. @info_toySoldierMinion#display=inlineParenthesis;health=5%;turns=3;dmg=250;attP=+50%;max=+150%;undispelable.display=inline@
+  types:
+  - Toy Soldier Minion Summoner 3
+s_mauser:
+  key: s_mauser
+  title: Petal Slash
+  text: |-
+    @hit1#hit=400%@
+    Summons 2 Toy Soldier Fiends for the target. @info_toySoldierFiend#display=inlineParenthesis;absorb=5%;turns=3;dmg=250;defP=-20%;max=-60%;info_uncleansable.display=inline@
+  types:
+  - 2x Toy Soldier Fiend Summoner 1
 ...

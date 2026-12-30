@@ -8,6 +8,9 @@ power: 806
 attack: 833
 defense: 816
 health: 1440
+skillsObj:
+  special: s_kratz
+  passives: '@p_toymakerSiege#critP=+2%@'
 skill: Cavalry's Downfall
 effects:
 - Deals 300% damage to the target and nearby enemies.
@@ -15,27 +18,28 @@ effects:
   has 5% HP inherited from the caster. Toy Soldier Minion explodes after 3 turns,
   dealing 250 damage to a random enemy. Each Toy Soldier Minion increases its owner's
   attack by +50%, up to +150%. This effect can't be dispelled. Toy Soldier Minion
-  cannot be replaced by Mega Fiends.)
+  cannot be replaced by Mega Fiends. )
 types:
+- Toy Soldier Minion Summoner 3
 - Hit 3
-- Exploding Toy Soldier Minion Summoner 3
-- Minion with Attack Buff
+- Exploding Minion
+- Attack Buff Minion
 passives:
-- 'Toymaker''s Siege: This character has +5% critical chance for each Toy Soldier
+- 'Toymaker''s Siege: This character has +2% critical chance for each Toy Soldier
   Minion owned by the allies and for each Toy Soldier Fiend owned by the enemies.'
 image: https://i.imgur.com/CcynLRC.jpg
 dtReleased: "2026-12-01"
-dtModified: ""
+dtModified: "2026-12-30"
 fancy_name: Menace to the Toy Cavalry
 aetherPower: attack_up
 lb1:
-  power: 868
+  power: 869
   attack: 905
-  defense: 886
-  health: 1564
+  defense: 887
+  health: 1565
 lb2:
   power: 994
-  attack: 1049
-  defense: 1028
-  health: 1815
+  attack: 1050
+  defense: 1029
+  health: 1816
 ...

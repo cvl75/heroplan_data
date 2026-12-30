@@ -8,23 +8,27 @@ power: 1259
 attack: 1322
 defense: 1266
 health: 2263
+skillsObj:
+  special: s_florencia
+  passives: '@p_dotOnMinionHit#dot=Frost;dmg=500;turns=4@'
 skill: Watchful Duty
 effects:
 - This Special Skill never misses its targets.
 - Deals 345% damage to all enemies.
-- The enemy that had the highest remaining HP gets silence for 4 turns.
+- The enemy that had the highest remaining HP gets silenced for 4 turns.
 - Summons an Snowsprite Minion for each ally with 20% HP and 20% attack inherited
   from the caster.
 types:
+- Never Miss
 - Hit All
 - Silence 1
-- Summoner All
+- Snowsprite Minion Summoner All
 passives:
-- 'Frost on Minion Hit: Each hit from the Minions owned by this character inflict
+- 'Frost on Minion Hit: Each hit from the Minions owned by the character inflicts
   500 Frost damage over 4 turns.'
 image: https://i.imgur.com/d4FSEfL.jpg
 dtReleased: "2025-12-01"
-dtModified: ""
+dtModified: "2026-12-30"
 fancy_name: Snow Warden
 aetherPower: attack_up
 lb1:
@@ -33,8 +37,8 @@ lb1:
   defense: 1364
   health: 2439
 lb2:
-  power: 1523
-  attack: 1630
-  defense: 1561
-  health: 2791
+  power: 1524
+  attack: 1631
+  defense: 1562
+  health: 2792
 ...

@@ -8,6 +8,9 @@ power: 802
 attack: 667
 defense: 852
 health: 1468
+skillsObj:
+  special: s_krampus
+  passives: ""
 skill: Scourge of Joy
 effects:
 - Summons an Elf Minion for each ally with 10% HP and 10% attack inherited from the
@@ -18,7 +21,7 @@ effects:
   during 3 turns, up to +94% defense. This effect can't be dispelled.
 - All allies get +50% attack for 3 turns.
 types:
-- Summoner All
+- Elf Minion Summoner All
 - Taunt
 - Defense Buff Self
 - Attack Buff All
@@ -34,9 +37,9 @@ lb1:
   health: 1582
 lb2:
   power: 960
-  attack: 822
-  defense: 1050
-  health: 1810
+  attack: 823
+  defense: 1051
+  health: 1811
 costume:
   design: costume1
   bonuses: 37/37/38/5
@@ -45,6 +48,9 @@ costume:
   attack: 1028
   defense: 1074
   health: 1926
+  skillsObj:
+    special: s_krampuscostume1
+    passives: '@p_dotOnMinionHit#dot=Frost;dmg=388;turns=4@'
   skill: Merriest Misery
   effects:
   - Summons an Elf Minion for each ally with 10% HP and 10% attack inherited from
@@ -52,19 +58,19 @@ costume:
   - The caster gets Taunt that prevents enemies from using Special Skills on the caster's
     allies for 3 turns.
   - The caster gets +30% defense for 3 turns.
-  - All allies get +45% attack, and a further 20% increase every time they are hit
+  - All allies get +45% attack and a further 20% increase every time they are hit
     during 3 turns, up to +145% attack.
   types:
-  - Summoner All
+  - Elf Minion Summoner All
   - Taunt
-  - Self Defense Buff
-  - Attack Buff All
+  - Defense Buff Self
+  - Increasing Attack Buff All
   passives:
-  - 'Frost on Minion Hit: Each hit from the Minions owned by the Hero inflicts 388
-    Frost damage over 4 turns.'
+  - 'Frost on Minion Hit: Each hit from the Minions owned by the character inflicts
+    388 Frost damage over 4 turns.'
   image: https://i.imgur.com/fkiwdOj.jpg
   dtReleased: "2021-12-01"
-  dtModified: "2026-12-05"
+  dtModified: "2026-12-30"
   fancy_name: Holiday Prankster
   aetherPower: dodge
   lb1:
@@ -73,8 +79,8 @@ costume:
     defense: 1157
     health: 2076
   lb2:
-    power: 1271
-    attack: 1267
-    defense: 1324
-    health: 2375
+    power: 1272
+    attack: 1268
+    defense: 1325
+    health: 2376
 ...

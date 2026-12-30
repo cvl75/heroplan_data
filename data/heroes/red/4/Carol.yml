@@ -8,32 +8,35 @@ power: 674
 attack: 624
 defense: 646
 health: 1357
+skillsObj:
+  special: s_carol
+  passives: ""
 skill: Perilous Present
 effects:
-- Reduces mana of the target by 25%.
+- Reduces the mana of the target by 25%.
 - Summons an Elf Minion with 10% HP and 10% attack inherited from the caster.
 - The target receives a Gift Bomb. After 3 turns the Gift Bomb explodes and deals
-  374 damage to the target and nearby enemies. The gift Bomb also explodes when the
+  374 damage to the target and nearby enemies. The Gift Bomb also explodes when the
   target is defeated.
 types:
 - Mana Reduction 1
-- Minion Summoner Self
-- Delayed Bomb 1 damages 3
+- Elf Minion Summoner Self
+- Delayed Gift Bomb 1 damages 3
 image: https://i.imgur.com/rj2dz3k.jpg
 dtReleased: "2020-12-01"
 dtModified: "2026-11-02"
 fancy_name: Santa's Little Helper
 aetherPower: special_armor
 lb1:
-  power: 724
+  power: 725
   attack: 678
-  defense: 701
-  health: 1474
+  defense: 702
+  health: 1475
 lb2:
   power: 827
   attack: 786
   defense: 814
-  health: 1710
+  health: 1711
 costume:
   design: costume1
   bonuses: 22/22/23/5
@@ -42,35 +45,38 @@ costume:
   attack: 763
   defense: 793
   health: 1659
+  skillsObj:
+    special: s_carolcostume1
+    passives: '@p_dotOnMinionHit#dot=Frost;dmg=288;turns=4@'
   skill: Spiced Present
   effects:
   - The caster steals 15% mana from the target. (After a character has received 5
-    direct mana additions from Special Skill during a single turn, all subsequent
+    direct mana additions from Special Skills during a single turn, all subsequent
     direct mana additions done by Special Skills will have reduced power on that character.)
   - Summons an Elf Minion with 10% HP and 10% attack inherited from the caster.
   - The target receives a Gift Bomb. After 3 turns the Gift Bomb explodes and deals
     550 damage to the target and nearby enemies. The Gift Bomb also explodes when
     the target is defeated.
   types:
-  - Mana Reduction 1
+  - Mana Steal 1
   - Elf Minion Summoner Self
-  - Delayed Gift Bomb Debuff 1 damages 3
+  - Delayed Gift Bomb 1 damages 3
   passives:
   - 'Frost on Minion Hit: Each hit from the Minions owned by the character inflicts
     288 Frost damage over 4 turns.'
   image: https://i.imgur.com/aJqpHwK.jpg
   dtReleased: "2026-12-01"
-  dtModified: ""
+  dtModified: "2026-12-30"
   fancy_name: Gingerbread Artisan
   aetherPower: bulwark
   lb1:
     power: 868
     attack: 829
-    defense: 861
-    health: 1802
+    defense: 862
+    health: 1803
   lb2:
-    power: 993
-    attack: 961
-    defense: 999
-    health: 2091
+    power: 994
+    attack: 962
+    defense: 1000
+    health: 2092
 ...

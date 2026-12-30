@@ -19,7 +19,7 @@ effects:
   4 turns.
 - The caster and nearby allies reflect status ailments and negative stacks for 4 turns.
   (Status effects cast by characters, Minions and Fiends on the same side cannot be
-  refreshed.)
+  reflected.)
 types:
 - Boosts Health 3
 - Counterattack 3
@@ -48,5 +48,5 @@ assist:
     5 turns, up to +25% attack.
 image: https://i.imgur.com/xRpNKYZ.jpg
 dtReleased: "2025-11-21"
-dtModified: "2026-11-27"
+dtModified: "2026-12-30"
 ...

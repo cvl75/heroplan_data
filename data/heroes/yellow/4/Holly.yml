@@ -8,9 +8,12 @@ power: 684
 attack: 622
 defense: 716
 health: 1298
+skillsObj:
+  special: s_holly
+  passives: ""
 skill: Hearty Stew
 effects:
-- Recovers 20% heath for all allies.
+- Recovers 20% health for all allies.
 - Recovers additional 3% health per each Holy shield on the board, up to 44% health
   in total.
 - Summons an Elf Minion for each ally with 10% HP and 10% attack inherited from the
@@ -19,7 +22,7 @@ effects:
   board for 4 turns, up to +54% attack.
 types:
 - Healer All
-- Summoner All
+- Elf Minion Summoner All
 - Attack Buff All
 image: https://i.imgur.com/n6rgqje.jpg
 dtReleased: "2022-12-01"
@@ -28,7 +31,7 @@ fancy_name: Gnome Head Chef
 aetherPower: defense_up
 lb1:
   power: 736
-  attack: 675
+  attack: 676
   defense: 778
   health: 1410
 lb2:

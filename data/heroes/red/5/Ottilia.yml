@@ -8,6 +8,9 @@ power: 1124
 attack: 1165
 defense: 1100
 health: 2027
+skillsObj:
+  special: s_ottilia
+  passives: ""
 skill: Mistletoe Medley
 effects:
 - Deals 440% damage to the target.
@@ -16,12 +19,12 @@ effects:
 - Summons an Elf Minion with 10% HP and 10% attack inherited from the caster.
 types:
 - Hit 1
-- Copy buff
-- Self Heal on buff copied
-- Summoner 1
+- Copy buffs to Self
+- Healer Self on buff copied
+- Elf Minion Summoner Self
 image: https://i.imgur.com/Y8kn5Mx.jpg
 dtReleased: "2024-12-01"
-dtModified: ""
+dtModified: "2026-03-20"
 fancy_name: Gnome Decorator
 aetherPower: attack_up
 lb1:
@@ -30,8 +33,8 @@ lb1:
   defense: 1185
   health: 2185
 lb2:
-  power: 1357
-  attack: 1436
-  defense: 1356
-  health: 2500
+  power: 1358
+  attack: 1437
+  defense: 1357
+  health: 2501
 ...
