@@ -4615,4 +4615,86 @@ markBleedAll:
     increase: +5%
   types:
   - Mark of Bleed Stack All
+info_uproot:
+  key: info_uproot
+  text: |-
+    Uproot safely removes 2 status ailments, negative Stacks or Wither effects from each target. This includes uncleansable status ailments and dance effects.
+     * The caster receives 7% boosted health for each effect removed. @info_boostedHP@
+     * @info_safeCleanse@
+     * Wither effects are removed first. Other effects, the latest is removed first.
+  vars:
+    display: inlineParenthesis
+    info_boostedHP.display: inline
+    info_safeCleanse.display: inline
+info_boostedHP:
+  key: info_boostedHP
+  text: Boosted health can exceed max HP.
+info_externalEffects:
+  key: info_externalEffects
+  text: External effects such as passive skills and family effects can still activate.
+info_safeCleanse:
+  key: info_safeCleanse
+  text: Safe cleanse bypasses secondary effects, such as damage on removal, from the
+    removed status ailment. @info_externalEffects@
+uprootAll:
+  key: uprootAll
+  text: Uproots debuffs from all allies. @info_uproot@
+  types:
+  - Uproot all debuffs All
+s_cauliver:
+  key: s_cauliver
+  title: Happy Hops
+  text: |-
+    @uprootAll#@
+    @healingBuffAll#healP=+30%;turns=4@
+    @dodgeChance4#dodgeP=+45%;turns=4@ @boostHealthOnDodge#boost=500@
+healingBuffAll:
+  key: healingBuffAll
+  text: All allies get {healP} increase for any healing received for {turns} turns.
+  vars:
+    healP: +30%
+    turns: 4
+  types:
+  - Healing Buff All
+dodgeChance4:
+  key: dodgeChance4
+  text: All allies except the caster get {dodgeP} chance to dodge Special Skills for
+    4 turns.
+  vars:
+    dodgeP: +45%
+    turns: 4
+  types:
+  - Dodge Chance Buff All except Self
+boostHealthOnDodge:
+  key: boostHealthOnDodge
+  text: Each dodge boosts health by {boost}. @info_boostedHP#@
+  vars:
+    boost: 999
+  types:
+  - Boosts Health on dodge
+p_seedlingSummoner:
+  key: p_seedlingSummoner
+  icon: /img/skills/passive_seedling_summoner.webp
+  title: Seedling Summoner
+  text: |-
+    Summons a {fiend1} Fiend every turn to a random enemy.
+     * The {fiend1} Fiend evolves into a {fiend2} Fiend after {f2t} turns.
+     * The {fiend2} Fiend evolves into a {fiend3} Fiend after {f3t} turns.
+     * Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.
+     * An Evolving Fiend can't replace another Evolving Fiend.
+    {fiend1} Fiend: {f1a} attack, {f1h} health.
+    {fiend2} Fiend: {f2a} attack, {f2h} health.
+    {fiend3} Fiend: {f3a} attack, {f3h} health.
+  vars:
+    fiend1: Seedling
+    fiend2: Sprout
+    fiend3: Blossom Mega
+    f2t: 3
+    f3t: 3
+    f1a: 50%
+    f2a: 75%
+    f3a: 150%
+    f1h: 20%
+    f2h: 25%
+    f3h: 70%
 ...
