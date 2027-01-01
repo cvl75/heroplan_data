@@ -5551,4 +5551,14 @@ p_healthRecoveryOnAilment:
     or a negative stack.
   vars:
     heal: 10%
+s_crag:
+  key: s_crag
+  title: Desert Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Dark;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
 ...
