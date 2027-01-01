@@ -1,7 +1,73 @@
-key: 2025
+---
 code: 2025
-description: 2025
-image: https://i.imgur.com/0z61ZQj.png
+key: "2025"
+image: https://i.imgur.com/0l5tRGC.png
+description: "2025"
+famDescText: HOTM-2025
 bonus:
-  - "Bonus for 1/2/3 Heroes of the same element in team:"
-  - "* +15%/+20%/+25% critical chance."
+- 'Bonus for 1/2/3 Heroes of the same element in team:'
+- ' * +15%/+20%/+25% critical chance.'
+bonusCostume-5star: ""
+bonusCostume-4star: ""
+bonusCostume-3star: ""
+costumebonus-ascension:
+  3:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+  4:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+    16: ""
+    17: ""
+    18: ""
+    19: ""
+    20: ""
+  5:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+    16: ""
+    17: ""
+    18: ""
+    19: ""
+    20: ""
+zodiacAnimals: ""
+...

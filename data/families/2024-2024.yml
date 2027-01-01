@@ -1,7 +1,73 @@
-key: 2024
+---
 code: 2024
-description: 2024
-image: https://i.imgur.com/1Smrj7d.png
+key: "2024"
+image: https://i.imgur.com/b1HaYQ2.png
+description: "2024"
+famDescText: HOTM-2024
 bonus:
-  - "Bonus for 1/2/3 Heroes of the same element in team:"
-  - " * +20%/+25%/+30% healing."
+- 'Bonus for 1/2/3 Heroes of the same element in team:'
+- ' * +20%/+25%/+30% healing.'
+bonusCostume-5star: ""
+bonusCostume-4star: ""
+bonusCostume-3star: ""
+costumebonus-ascension:
+  3:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+  4:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+    16: ""
+    17: ""
+    18: ""
+    19: ""
+    20: ""
+  5:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+    16: ""
+    17: ""
+    18: ""
+    19: ""
+    20: ""
+zodiacAnimals: ""
+...
