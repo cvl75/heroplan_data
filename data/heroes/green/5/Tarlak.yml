@@ -8,14 +8,16 @@ power: 773
 attack: 824
 defense: 667
 health: 1240
+skillsObj:
+  special: s_tarlak
+  passives: ""
 skill: Martial Prowess
 effects:
-- All allies get +100% normal attack for 4 turns. This effect can be active in addition
-  to effects that alter attack in general. Normal attacks can have a total maximum
-  of +160% increased power while this effect is active.
+- All allies get +100% normal attack for 4 turns. (If additional effects increase
+  attack in general, normal attacks can have a total maximum of +160% increased power.)
 - All allies regenerate 324 HP over 4 turns.
 types:
-- Titan Attack Buff All
+- Normal Attack Buff All
 - HoT All
 image: https://i.imgur.com/VmIENFl.jpg
 dtReleased: "2018-08-01"
@@ -28,10 +30,10 @@ lb1:
   defense: 719
   health: 1336
 lb2:
-  power: 924
+  power: 925
   attack: 1016
-  defense: 822
-  health: 1529
+  defense: 823
+  health: 1530
 costume:
   design: costume1
   bonuses: 25/25/30/5
@@ -40,16 +42,20 @@ costume:
   attack: 867
   defense: 1030
   health: 1627
+  skillsObj:
+    special: s_tarlakcostume1
+    passives: ""
   skill: Kane Prowess
   effects:
-  - Boosts health for all allies by 470. Boosted health can exceed max HP.
+  - Boosts health of all allies by 470. Boosted health can exceed max HP.
   - All allies get +80% normal attack for 5 turns. The normal attack is increased
     by +20% each turn. This effect can be active in addition to effects that alter
     attack in general. Normal attacks can have a total maximum of +160% increased
-    power while this effect is active.
+    power while this effect is active. (If additional effects increase attack in general,
+    normal attacks can have a total maximum of +160% increased power.)
   types:
-  - Health Boost All
-  - Titan Attack Buff All
+  - Boosts Health All
+  - Normal Attack Buff All
   image: https://i.imgur.com/UPOaKMz.jpg
   dtReleased: "2022-12-12"
   dtModified: "2026-04-11"
@@ -64,7 +70,7 @@ costume:
     power: 1135
     attack: 1069
     defense: 1270
-    health: 2006
+    health: 2007
 costume2:
   design: toon
   bonuses: 87/87/90/5
@@ -73,6 +79,9 @@ costume2:
   attack: 1559
   defense: 1232
   health: 2348
+  skillsObj:
+    special: s_tarlaktoon
+    passives: '@p_toon#toonP=75%@'
   skill: Toon Prowess
   effects:
   - All allies get +150% normal attack for 4 turns. This status effect is undispellable
@@ -82,14 +91,14 @@ costume2:
   - All allies regenerate 800 HP over 4 turns. This status effect is undispellable
     and lasts 2 turns longer on Nature characters.
   types:
-  - Titan Attack Buff All
+  - Normal Attack Buff All
   - HoT All
   passives:
   - 'Toon: 75% extra chance to resist all status ailments, mana reductions and buff
     dispels.'
   image: https://i.imgur.com/gd2zgzQ.jpg
   dtReleased: "2026-05-23"
-  dtModified: "2026-11-02"
+  dtModified: "2026-12-31"
   fancy_name: Toon of the Jungle
   aetherPower: counterattack
   lb1:
@@ -98,8 +107,8 @@ costume2:
     defense: 1328
     health: 2531
   lb2:
-    power: 1628
-    attack: 1922
-    defense: 1519
-    health: 2896
+    power: 1629
+    attack: 1923
+    defense: 1520
+    health: 2897
 ...

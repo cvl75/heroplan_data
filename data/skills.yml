@@ -1411,8 +1411,9 @@ ds_firewing:
     @attBuffAll#attBuff=+3000;attBuffTurns=3@
 attBuffAll:
   key: attBuffAll
-  text: All allies get {attBuff} attack for {attBuffTurns} turns.
+  text: All {elem}allies get {attBuff} attack for {attBuffTurns} turns.
   vars:
+    elem: ""
     attBuff: "+999"
     attBuffTurns: 3
   types:
@@ -3719,7 +3720,7 @@ s_aeroncostume1:
 p_cleanseOnSS:
   key: p_cleanseOnSS
   icon: /img/skills/status_dispel.webp
-  title: Cleanse on Special
+  title: Cleanse on Special Skill
   text: When this character casts their Special Skill, they cleanse the newest status
     ailment from all allies.
 liftsAllCleansable3:
@@ -5322,4 +5323,196 @@ s_mauser:
     Summons 2 Toy Soldier Fiends for the target. @info_toySoldierFiend#display=inlineParenthesis;absorb=5%;turns=3;dmg=250;defP=-20%;max=-60%;info_uncleansable.display=inline@
   types:
   - 2x Toy Soldier Fiend Summoner 1
+s_tarlak:
+  key: s_tarlak
+  title: Martial Prowess
+  text: |-
+    @normalAttBuffAll#normalP=+100%;normalTurns=4;info_normalAttackMax.normalMax=+160%@
+    @hotAll#hot=324 HP;turns=4@
+s_tarlakcostume1:
+  key: s_tarlakcostume1
+  title: Kane Prowess
+  text: |-
+    @boostHealAll#boostedHealth=470@
+    @normalAttBuffAllIncreasing#normalP=+80%;turns=5;increase=+20%;normalMax=+160%@
+normalAttBuffAllIncreasing:
+  key: normalAttBuffAllIncreasing
+  text: All allies get {normalP} normal attack for {turns} turns. The normal attack
+    is increased by {increase} each turn. This effect can be active in addition to
+    effects that alter attack in general. Normal attacks can have a total maximum
+    of {normalMax} increased power while this effect is active. @info_normalAttackMax@
+  vars:
+    normalP: +80%
+    turns: 5
+    increase: +20%
+    normalMax: +160%
+  types:
+  - Normal Attack Buff All
+s_tarlaktoon:
+  key: s_tarlaktoon
+  title: Toon Prowess
+  text: |-
+    @normalAttBuffAll#normalP=+150%;normalTurns=4;info_normalAttackMax.display=none@ @undispelableAndElemLastsLonger#turns=2;elem=Nature@ @info_normalAttackMax#display=inlineParenthesis;normalMax=+200%@
+    @hotAll#hot=800 HP;turns=4@ @undispelableAndElemLastsLonger#turns=2;elem=Nature@
+s_delilah:
+  key: s_delilah
+  title: Summon Temple Guardians
+  text: |-
+    @healerAll#heal=42%@
+    @minionSummonAll#count=a;minionType=Guardian;minionHP=20%;minionAtt=20%@
+    @elementLinkGivesFor#elem=Holy;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_delilahcostume1:
+  key: s_delilahcostume1
+  title: Summon Celestial Guardians
+  text: |-
+    @healerAll#heal=40%@
+    @minionSummonAll#count=a;minionType=Guardian;minionHP=25%;minionAtt=30%@
+    @elementLinkGivesFor#elem=Holy;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_delilahtoon:
+  key: s_delilahtoon
+  title: Summon Toon Guardians
+  text: |-
+    @healerAll#heal=47%@
+    @minionSummonAll#count=a;minionType=Guardian;minionHP=25%;minionAtt=30%@
+    @defBuffElemAll#def=+40%;elem=Dark;turns=4@
+    @elementLinkGivesFor#elem=Holy;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+elementLinkGivesFor:
+  key: elementLinkGivesFor
+  text: Element Link gives {buff} for all {elem} allies for {turns} turns. @undispelable@
+  vars:
+    elem: Dark
+    buff: +15% attack and +15% defense
+    turns: 6
+  types:
+  - Elemental Link Buff All {elem}
+elementLinkRecovers:
+  key: elementLinkRecovers
+  text: Element Link recovers +4% health for all {elem} allies for {turns} turns.
+    @undispelable@
+  vars:
+    elem: Dark
+    heal: +99%
+    turns: 6
+  types:
+  - Elemental Link Buff All {elem}
+elementLinkSummon:
+  key: elementLinkSummon
+  text: Element Link summons {article} {elem} Minion for all {elem} allies with {minHP}
+    HP and {minAtt} attack inherited from the caster.
+  vars:
+    article: a
+    elem: Dark
+    minHP: 99%
+    minAtt: 99%
+  types:
+  - Elemental Link Minion to All {elem}
+defBuffElemAll:
+  key: defBuffElemAll
+  text: All allies get {def} defense against {elem} for {turns} turns.
+  vars:
+    def: +40%
+    elem: Dark
+    turns: 4
+  types:
+  - Elemental Defense Buff All
+s_zeline:
+  key: s_zeline
+  title: Emerald Flash
+  text: |-
+    @hitAll#hit=255%@
+    @attDebuffAll#debuff=-34%;turns=4@
+    @dealsExtra#elem=Ice@
+    @dispelAll#@
+    @elementLinkGivesFor#elem=Nature;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_zelinecostume1:
+  key: s_zelinecostume1
+  title: Plume Flash
+  text: |-
+    @dispelAll#@
+    @hitAll#hit=240%@
+    @attDebuffAll#debuff=-38%;turns=4@
+    @dealsExtra#elem=Ice@
+    @elementLinkGivesFor#elem=Nature;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_zelinetoon:
+  key: s_zelinetoon
+  title: Toon Flash
+  text: |-
+    @hitAll#hit=280%@
+    @attDebuffAll#debuff=-40%;turns=4@
+    @defDebuffElemAll#def=-35%;elem=Nature;turns=4@
+    @dealsExtra#elem=Ice@
+    @dispelAll#@
+    @elementLinkGivesFor#elem=Nature;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+defDebuffElemAll:
+  key: defDebuffElemAll
+  text: All enemies get {def} defense against {elem} for {turns} turns.
+  vars:
+    def: -99%
+    elem: Fire
+    turns: 4
+  types:
+  - Elemental Defense Debuff All
+p_dispelOnSpecialSkill:
+  key: p_dispelOnSpecialSkill
+  icon: /img/skills/status_dispel_buff.webp
+  title: Dispel on Special Skill
+  text: When this character casts their Special Skill, they dispel the newest status
+    effect buff from all enemies.
+s_natalya:
+  key: s_natalya
+  title: Burning Chains
+  text: |-
+    @dot1#dot=1016;dotType=Burn;turns=4@ @info_uncleansable#@
+    @manaGenDebuff1#manaP1=-54%;turns1=4;info_manaGen.display=none@ @info_uncleansable#@ @info_manaGen@
+    @dealsExtra#elem=Nature@
+    @elementLinkGivesFor#elem=Fire;buff=+10% mana generation;turns=4@ @info_manaGen@
+s_natalyacostume1:
+  key: s_natalyacostume1
+  title: Burning Thread
+  text: |-
+    @dot1#dot=1504;dotType=Burn;turns=4@ @info_uncleansable#@
+    @manaGenDebuff1#manaP1=-50%;turns1=4;info_manaGen.display=none@ @info_uncleansable#@ @info_manaGen@
+    @dealsExtra#elem=Nature@
+    @elementLinkGivesFor#elem=Fire;buff=+10% mana generation;turns=4@ @info_manaGen@
+s_natalyatoon:
+  key: s_natalyatoon
+  title: Burning Toon Chains
+  text: |-
+    @dot1#dot=1968;dotType=Burn;turns=4@ @info_uncleansable#@
+    @manaGenDebuff1#manaP1=-54%;turns1=4;info_manaGen.display=none@ @info_uncleansable#@ @info_manaGen@
+    @elemDefDebuff1#def=-34%;elem=Fire;turns=4@ @info_uncleansable#@
+    @dealsExtra#elem=Nature@
+    @elementLinkGivesFor#elem=Fire;buff=+10% mana generation;turns=4@ @info_manaGen@
+s_tethys:
+  key: s_tethys
+  title: Amphibious Assault
+  text: |-
+    @hit3#hit=300%@
+    @dot3#dot3=396;dot3Type=Water;dot3Turns=3@
+    @allAlliesNotElem#elem=Ice;get=+30% attack;turns=3@
+    @attBuffAll#elem=Ice ;attBuff=+60%;attBuffTurns=3@
+allAlliesNotElem:
+  key: allAlliesNotElem
+  text: All allies that are not of {elem} element get {get} for {turns} turns.
+  vars:
+    elem: Ice
+    get: +35% attack
+    turns: 3
+s_tethyscostume1:
+  key: s_tethyscostume1
+  title: Oceanic Offensive
+  text: |-
+    @hit3#hit=400%@
+    @dot3#dot3=657;dot3Type=Water;dot3Turns=3@
+    @allAlliesNotElem#elem=Ice;get=+35% attack;turns=3@
+    @attBuffAll#elem=Ice ;attBuff=+65%;attBuffTurns=3@
+s_tethystoon:
+  key: s_tethystoon
+  title: Toon Assault
+  text: |-
+    @hit3#hit=410%@
+    @dot3#dot3=909;dot3Type=Water;dot3Turns=3@
+    @allAlliesNotElem#elem=Ice;get=+40% attack;turns=3@
+    @attBuffAll#elem=Ice ;attBuff=+70%;attBuffTurns=3@ @undispelable#@
+    @dealsExtra#elem=Fire@
 ...

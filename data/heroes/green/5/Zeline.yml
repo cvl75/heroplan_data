@@ -8,6 +8,9 @@ power: 768
 attack: 764
 defense: 688
 health: 1308
+skillsObj:
+  special: s_zeline
+  passives: ""
 skill: Emerald Flash
 effects:
 - Deals 255% damage to all enemies.
@@ -20,7 +23,8 @@ effects:
 types:
 - Hit All
 - Attack Debuff All
-- Dispeller All
+- Dispel All
+- Elemental Link Buff All Nature
 image: https://i.imgur.com/lrpsqzO.jpg
 dtReleased: "2018-02-01"
 dtModified: "2026-08-25"
@@ -32,10 +36,10 @@ lb1:
   defense: 741
   health: 1410
 lb2:
-  power: 917
+  power: 918
   attack: 942
   defense: 848
-  health: 1613
+  health: 1614
 costume:
   design: costume1
   bonuses: 28/26/45/5
@@ -44,6 +48,9 @@ costume:
   attack: 961
   defense: 882
   health: 1908
+  skillsObj:
+    special: s_zelinecostume1
+    passives: '@p_cleanseOnSS#@'
   skill: Plume Flash
   effects:
   - Dispels buffs from all enemies.
@@ -54,15 +61,16 @@ costume:
     effect can't be dispelled. (Affects only mana generated from matching shields
     or mana gained by the defense team at the end of their turn.)
   types:
-  - Dispeller All
+  - Dispel All
   - Hit All
   - Attack Debuff All
+  - Elemental Link Buff All Nature
   passives:
   - 'Cleanse on Special Skill: When this character casts their Special Skill, they
     cleanse the newest status ailment from all allies.'
   image: https://i.imgur.com/QJNIkdZ.jpg
   dtReleased: "2023-12-19"
-  dtModified: "2026-11-22"
+  dtModified: "2026-12-31"
   fancy_name: Avian Celestial
   aetherPower: special_boost
   lb1:
@@ -73,8 +81,8 @@ costume:
   lb2:
     power: 1173
     attack: 1185
-    defense: 1087
-    health: 2353
+    defense: 1088
+    health: 2354
 costume2:
   design: toon
   bonuses: 90/90/90/5
@@ -83,6 +91,9 @@ costume2:
   attack: 1455
   defense: 1311
   health: 2489
+  skillsObj:
+    special: s_zelinetoon
+    passives: p_toon
   skill: Toon Flash
   effects:
   - Deals 280% damage to all enemies.
@@ -96,14 +107,15 @@ costume2:
   types:
   - Hit All
   - Attack Debuff All
-  - Elemental Defense Buff All
-  - Dispeller All
+  - Elemental Defense Debuff All
+  - Dispel All
+  - Elemental Link Buff All Nature
   passives:
   - 'Toon: 75% extra chance to resist all status ailments, mana reductions and buff
     dispels.'
   image: https://i.imgur.com/QbW64rh.jpg
   dtReleased: "2026-10-18"
-  dtModified: ""
+  dtModified: "2027-01-01"
   fancy_name: Toon Celestial of Nature
   aetherPower: attack_up
   lb1:
@@ -113,7 +125,7 @@ costume2:
     health: 2683
   lb2:
     power: 1635
-    attack: 1794
+    attack: 1795
     defense: 1617
-    health: 3070
+    health: 3071
 ...
