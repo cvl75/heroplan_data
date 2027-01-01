@@ -5515,4 +5515,40 @@ s_tethystoon:
     @allAlliesNotElem#elem=Ice;get=+40% attack;turns=3@
     @attBuffAll#elem=Ice ;attBuff=+70%;attBuffTurns=3@ @undispelable#@
     @dealsExtra#elem=Fire@
+s_azucena:
+  key: s_azucena
+  title: Maddening Sun Glare
+  text: |-
+    @hit1#hit=600%@
+    @castMindlessAttack1#cast=Shifting Mindless Attack;turns=4;shiftingMindlessAttack.display=inline@
+    @dispel1#@
+    @elementLinkSummon#article=a;elem=Holy;minHP=10%;minAtt=15%@
+shiftingMindlessAttack:
+  key: shiftingMindlessAttack
+  text: When this effect is triggered, it shifts to the hit ally and the duration
+    is refreshed.
+castMindlessAttack1:
+  key: castMindlessAttack1
+  text: The target automatically casts {cast} on a random ally when mana is full at
+    the start of a turn during {turns} turns. @shiftingMindlessAttack@
+  vars:
+    cast: Shifting Mindless Attack
+    turns: 4
+    shiftingMindlessAttack.display: inline
+  types:
+  - '{cast} Debuff 1'
+p_resistBuffBlocking:
+  key: p_resistBuffBlocking
+  icon: /img/skills/status_unbuffable.webp
+  title: Resist Buff Blocking
+  text: This character is immune to effects that would block them from receiving new
+    status effect buffs.
+p_healthRecoveryOnAilment:
+  key: p_healthRecoveryOnAilment
+  icon: /img/skills/passive_heal_on_debuff.webp
+  title: Health Recovery on Status Ailment Received
+  text: This character recovers {heal}  health when they receive a status ailment
+    or a negative stack.
+  vars:
+    heal: 10%
 ...
