@@ -1,0 +1,51 @@
+---
+name: Isharra
+source: astral
+family: astraldemons
+speed: Fast
+class: Paladin
+power: 1391
+attack: 1429
+defense: 1481
+health: 2513
+skillsObj:
+  special: s_isharra
+  passives: "@p_hinderMana#manaP=-80%@\r\n@p_resistManaReduction@\r\n@p_resistHealingAilments@"
+skill: March of Constellations
+effects:
+- Recovers 30% health for all allies.
+- All allies get +40% attack for 3 turns. The attack increase by 10% each turn, up
+  to +60%.
+- At the end of each turn, all allies shoot an Astral Beam at a random enemy for 3
+  turns.
+- Each Astral Beam deals 75% damage.
+- Each Astral Beam reduces the Max Health of the hit enemy by 75. The effect is stronger
+  against targets with boosted health. (Max health can’t get lower than 30% of the
+  original max health. Any boosted health is reduced by an additional 75.)
+types:
+- Healer All
+- Attack Buff All
+- Astral Beam Buff All
+passives:
+- 'Hinder Mana: Reduces the amount of mana increased by Special Skills, Passive Skills,
+  family bonuses and status effects by -80%. The effect applies to all enemies in
+  the battle.'
+- 'Resist Mana Reduction: This character is immune to mana reductions.'
+- 'Resist Healing Ailments: This character is immune to status ailments that affect
+  healing.'
+image: https://i.imgur.com/a8GpAS5.jpg
+dtReleased: "2027-01-02"
+dtModified: ""
+fancy_name: Astral Demon Sentinel
+aetherPower: defense_up
+lb1:
+  power: 1490
+  attack: 1540
+  defense: 1596
+  health: 2708
+lb2:
+  power: 1687
+  attack: 1763
+  defense: 1827
+  health: 3100
+...

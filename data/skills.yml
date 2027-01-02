@@ -5561,4 +5561,56 @@ s_crag:
     @soulConnBuffAll#turns=4@
   types:
   - Titan Expert
+p_hinderMana:
+  key: p_hinderMana
+  icon: /img/skills/passive_mana_generation_modifier.webp
+  title: Hinder Mana
+  text: Reduces the amount of mana increased by Special Skills, Passive Skills, family
+    bonuses and status effects by {manaP}. The effect applies to all enemies in the
+    battle.
+  vars:
+    manaP: -80%
+p_resistManaReduction:
+  key: p_resistManaReduction
+  icon: /img/skills/status_mana_direct_reduction.webp
+  title: Resist Mana Reduction
+  text: This character is immune to mana reductions.
+p_perfectAccuracy:
+  key: p_perfectAccuracy
+  icon: /img/skills/status_never_miss.webp
+  title: Perfect Accuracy
+  text: This character's Special Skill never misses its targets.
+p_resistHealingAilments:
+  key: p_resistHealingAilments
+  icon: /img/skills/status_deep_wound.webp
+  title: Resist Healing Ailments
+  text: This character is immune to status ailments that affect healing.
+s_isharra:
+  key: s_isharra
+  title: March of Constellations
+  text: |-
+    @healerAll#heal=30%@
+    @attBuffAll#elem=;attBuff=+40%;attBuffTurns=3@ @buffIncreaseToMax#buff=attack;increase=10%;max=+60%@
+    @shootAll#shoot=Astral Beam;article=an;turns=3;hit=75%;healthReduce=75;extra=75@
+buffIncreaseToMax:
+  key: buffIncreaseToMax
+  text: The {buff} increase by {increase} each turn, up to {max}.
+  vars:
+    buff: attack
+    increase: 99%
+    max: +99%
+shootAll:
+  key: shootAll
+  text: |-
+    At the end of each turn, all allies shoot an {shoot} at a random enemy for {turns} turns.
+    Each {shoot} deals {hit} damage.
+    Each {shoot} reduces the Max Health of the hit enemy by {healthReduce}. The effect is stronger against targets with boosted health. @info_maxHealth#display=inlineParenthesis;minP=30%;extra=75@
+  vars:
+    shoot: Astral Beam
+    article: an
+    turns: 4
+    hit: 100%
+    healthReduce: 100
+  types:
+  - '{shoot} Buff All'
 ...
