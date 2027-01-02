@@ -1,0 +1,52 @@
+---
+name: Magpyre
+source: covenant
+family: construct
+speed: Average
+class: Fighter
+power: 1388
+attack: 1462
+defense: 1421
+health: 2531
+skillsObj:
+  special: s_magpyre
+  passives: "@p_empoweredResistSSBlock#manaGain=5%@\r\n@p_minionCore#core=Minion Core;minion=Killer
+    Bot Minion;botHP=25%;botAtt=110%;botRecover=7%;wither=-40@"
+skill: Primordial Entropy
+effects:
+- Deals 320% damage to all enemies.
+- Deals additional 10% damage per each Fire shield on the board, up to 400% damage
+  in total.
+- All enemies can't revive their allies or themselves for 4 turns.
+- All enemies are immune to new status effect buffs for 4 turns.
+types:
+- Hit All
+- Revive Block All
+- Buff Immunity Debuff All
+passives:
+- 'Empowered Resist Special Skill Blocking: This character is immune to status ailments
+  that prevent the use of Special Skills. They also gain 5% mana each time they resist.'
+- 'Minion Core: The Construct Core of this character is Minion Core.'
+- 'The Minion Core activates each time this character’s Special Skill is cast:'
+- ' * With fully charged Minion Core, summon a Killer Bot Minion with 25% HP and 110%
+  attack inherited from the caster on all allies.'
+- ' * The HP and attack inherited from the caster are scaled by the amount of charge
+  in the Core. All charge is exhausted when the Core is activated.'
+- ' * The Killer Bot Minion recovers 7% health for its owner at the end of each turn.'
+- ' * Wither: Each hit from a Killer Bot Minion gives its target -40 attack.'
+image: https://i.imgur.com/pWxlbOA.jpg
+dtReleased: "2026-12-23"
+dtModified: ""
+fancy_name: Volatile Furnace Construct
+aetherPower: rage
+lb1:
+  power: 1487
+  attack: 1576
+  defense: 1531
+  health: 2728
+lb2:
+  power: 1684
+  attack: 1804
+  defense: 1753
+  health: 3123
+...

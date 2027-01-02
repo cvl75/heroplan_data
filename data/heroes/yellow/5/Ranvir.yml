@@ -8,6 +8,9 @@ power: 770
 attack: 768
 defense: 782
 health: 1126
+skillsObj:
+  special: ""
+  passives: ""
 skill: Mystic's Virtue
 effects:
 - Deals 265% damage to the target.
@@ -35,4 +38,47 @@ lb2:
   attack: 947
   defense: 964
   health: 1388
+costume:
+  design: costume1
+  bonuses: 96/96/95/5
+  class: Cleric
+  power: 1389
+  attack: 1513
+  defense: 1528
+  health: 2195
+  skillsObj:
+    special: s_ranvircostume1
+    passives: "@p_legendaryReversal#boostHP=600;boostMana=10%@\r\n@p_resistPoison#@"
+  skill: Mystic's Grace
+  effects:
+  - Deals 630% damage to the target.
+  - All allies get +195% attack with -35% accuracy for 5 turns. (Chance to miss also
+    applies to offensive Special Skills.)
+  - Deals extra damage against Dark.
+  - Element Link gives all Holy allies +60% defense against Dark for 4 turns. This
+    effect can't be dispelled.
+  types:
+  - Hit 1
+  - Attack Buff All with Blind
+  - Elemental Link Defense Buff All
+  passives:
+  - 'Legendary Reversal: All allies gain 600 boosted health and 10% mana each time
+    this character resists any effects with Passive Skills. This effect can activate
+    once per turn.'
+  - 'Resist Poison: This character is immune to status ailments that deal Poison damage.'
+  image: https://i.imgur.com/xGoico5.jpg
+  dtReleased: "2026-12-22"
+  dtModified: ""
+  fancy_name: Sunlit Centaur
+  aetherPower: attack_up
+  lb1:
+    power: 1487
+    attack: 1630
+    defense: 1647
+    health: 2366
+  lb2:
+    power: 1685
+    attack: 1866
+    defense: 1885
+    health: 2708
 ...

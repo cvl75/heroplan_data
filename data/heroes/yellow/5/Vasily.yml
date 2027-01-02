@@ -1,0 +1,44 @@
+---
+name: Vasily
+source: goblinvillage
+family: shadyscoundrel
+speed: Average
+class: Fighter
+power: 1387
+attack: 1464
+defense: 1425
+health: 2511
+skillsObj:
+  special: s_vasily
+  passives: "@p_thiefsOpportunity#@\r\n@p_cheatDeath#redirectDmg=2500@"
+skill: Stunning Right Jab
+effects:
+- Ransacks enemies on the edges of the enemy formation, stealing 400 health and a
+  buff. If there is only one enemy ransacks twice. (Safely steals one random status
+  effect buff from the target. This includes undispellable buffs. Safe stealing bypasses
+  secondary effects, such as damage on removal, from the removed buffs. Passive skills
+  and family effects can still activate.)
+- Deals 450% damage to the enemies on the edges of the enemy formation. If there is
+  only one enemy, the damage is doubled.
+- After 1 turn the enemies on the edges of the enemy formation get Paralyzed for 2
+  turns. (Paralyzed enemies can't attack or gain mana and receive +50% increased damage.
+  Once Paralyzed, the effect can't be cleansed. A Paralyzed character's Shielded status
+  is bypassed. Bosses, Titans and Mythic Titans are not affected by this status effect.)
+types:
+- Ransack 2
+- Hit 2
+- Delayed Paralyze 2
+passives:
+- 'Thief''s Opportunity: When any other ally casts a Special Skill, this character
+  Ransacks the enemy with the most buffs:'
+- ' * Steals 100 health.'
+- ' * Safely steals a buff from the enemy. This includes undispellable buffs.'
+- 'Cheat Death: The first time this character would receive fatal damage from normal
+  attacks or Special Skills, they instead redirect up to 2500 damage to the attacker.'
+- Does not activate if this character is the only member of their team in battle.
+image: https://i.imgur.com/ITfFFkg.jpg
+dtReleased: "2026-12-21"
+dtModified: ""
+fancy_name: Scale Clan's Debt Collector
+aetherPower: counterattack
+...

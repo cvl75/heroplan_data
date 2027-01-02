@@ -8,19 +8,24 @@ power: 1369
 attack: 1448
 defense: 1415
 health: 2441
+skillsObj:
+  special: s_ingrith
+  passives: "@p_enhancedShieldsOnSS#elem=Ice;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
 skill: Arctic Trap
 effects:
 - Deals 275% damage to 3 random enemies.
 - Hit enemies become afflicted with Spike Trap.
-- The Spike Trap gives its target with -42% defense against Ice. Against Fire Titans,
-  the Spike Trap gives its target -65% defense against Ice.
-- Spike Traps explode in 3 turns dealing 300 damage to their owner. (If a Spike Trap
+- The Spike Trap gives its target -42% defense against Ice. Against Fire Titans, the
+  Spike Trap gives its target -65% defense against Ice.
+- Spike Trap explode in 3 turns dealing 300 damage to their owner. (If a Spike Trap
   is replaced by a new Spike Trap of the same element, it explodes. This can happen
   up to 2 times per turn.)
 types:
-- Hit random 3
-- Exploding Spike Trap on hit
+- Titan Expert
+- Hit Random 3
 - Elemental Defense Debuff on hit
+- Exploding Spike Trap on hit
 passives:
 - 'Enhanced Shields on Special: Passive Skill as attacking character:'
 - ' * Ice shields on the board become enhanced with +54% critical chance when this
@@ -33,7 +38,7 @@ passives:
   Flare receives additional 150 damage when they receive a critical hit.'
 image: https://i.imgur.com/UKIRO6Q.jpg
 dtReleased: "2026-11-01"
-dtModified: ""
+dtModified: "2026-12-27"
 fancy_name: Trapper from the Tundra
 aetherPower: regen
 lb1:
@@ -44,6 +49,6 @@ lb1:
 lb2:
   power: 1660
   attack: 1786
-  defense: 1745
-  health: 3010
+  defense: 1746
+  health: 3012
 ...

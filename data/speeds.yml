@@ -222,3 +222,28 @@ speeds:
     breakPoints:
       "17":
         - 6
+  two_way:
+    key: two_way
+    code: 12
+    shortName: TW
+    description: Two-Way
+    descriptionLong: 'The Two-Way mana speed changes the Hero''s mana speed depending on which team they are on: Fast on attack team and Slow on defend team.'
+    tiles:
+      - 8
+      - 12
+    tilesFloat:
+      - 8
+      - 12
+    breakPoints:
+      "10":
+        - 8
+        - 11
+      "15":
+        - 7
+        - 11
+      "20":
+        - 7
+        - 10
+      "34":
+        - 6
+        - 9

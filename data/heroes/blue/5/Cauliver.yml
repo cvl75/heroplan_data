@@ -1,0 +1,58 @@
+---
+name: Cauliver
+source: valiant
+family: vegetable
+speed: Average
+class: Monk
+power: 1390
+attack: 1477
+defense: 1446
+health: 2455
+skillsObj:
+  special: s_cauliver
+  passives: "@p_empoweredResistSSBlock#manaGain=5%@\r\n@p_seedlingSummoner#fiend1=Seedling;fiend2=Sprout;fiend3=Blossom
+    Mega;f2t=3;f3t=3;f1a=50%;f2a=75%;f3a=150%;f1h=20%;f2h=25%;f3h=70%@"
+skill: Happy Hops
+effects:
+- Uproots debuffs from all allies. (Uproot safely removes 2 status ailments, negative
+  Stacks or Wither effects from each target. This includes uncleansable status ailments
+  and dance effects.  * The caster receives 7% boosted health for each effect removed.
+  Boosted health can exceed max HP.  * Safe cleanse bypasses secondary effects, such
+  as damage on removal, from the removed status ailment. External effects such as
+  passive skills and family effects can still activate.  * Wither effects are removed
+  first. Other effects, the latest is removed first. )
+- All allies get +30% increase for any healing received for 4 turns.
+- All allies except the caster get +45% chance to dodge Special Skills for 4 turns.
+  Each dodge boosts health by 500. Boosted health can exceed max HP.
+types:
+- Uproot all debuffs All
+- Healing Buff All
+- Dodge Chance Buff All except Self
+- Boosts Health on dodge
+passives:
+- 'Empowered Resist Special Skill Blocking: This character is immune to status ailments
+  that prevent the use of Special Skills. They also gain 5% mana each time they resist.'
+- 'Seedling Summoner: Summons a Seedling Fiend every turn to a random enemy.'
+- ' * The Seedling Fiend evolves into a Sprout Fiend after 3 turns.'
+- ' * The Sprout Fiend evolves into a Blossom Mega Fiend after 3 turns.'
+- ' * Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.'
+- ' * An Evolving Fiend can''t replace another Evolving Fiend.'
+- 'Seedling Fiend: 50% attack, 20% health.'
+- 'Sprout Fiend: 75% attack, 25% health.'
+- 'Blossom Mega Fiend: 150% attack, 70% health.'
+image: https://i.imgur.com/2L6HakJ.jpg
+dtReleased: "2026-12-30"
+dtModified: ""
+fancy_name: Cauliflower Minstrel
+aetherPower: heal_increase
+lb1:
+  power: 1488
+  attack: 1592
+  defense: 1558
+  health: 2646
+lb2:
+  power: 1686
+  attack: 1822
+  defense: 1784
+  health: 3029
+...

@@ -8,20 +8,23 @@ power: 851
 attack: 824
 defense: 836
 health: 1460
+skillsObj:
+  special: s_peppermint
+  passives: ""
 skill: Putrid Perfume
 effects:
 - Deals 250% damage to all enemies.
 - Summons an Elf Minion for each ally with 10% HP and 10% attack inherited from the
   caster.
 - All enemies receive 280 Poison damage, and an increase of 16 damage per each Dark
-  shield on the board over 4 turns up to 408 damage.
+  shield on the board over 4 turns, up to 408 damage.
 types:
 - Hit All
-- Summoner All
+- Elf Minion Summoner All
 - DoT All
 image: https://i.imgur.com/egM1t1a.jpg
 dtReleased: "2022-12-01"
-dtModified: ""
+dtModified: "2026-11-02"
 fancy_name: Gnome Alchemist
 aetherPower: special_boost
 lb1:
@@ -33,5 +36,5 @@ lb2:
   power: 1021
   attack: 1016
   defense: 1031
-  health: 1800
+  health: 1801
 ...

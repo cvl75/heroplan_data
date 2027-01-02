@@ -8,16 +8,19 @@ power: 1122
 attack: 1108
 defense: 1143
 health: 2070
+skillsObj:
+  special: s_albin
+  passives: ""
 skill: A Cozy Break
 effects:
 - Deals 440% damage to all enemies.
 - The duration of buffs is reset for all allies.
-- Summons 2 Elf Minions for each ally with 10% HP and 10% attack inherited from the
+- Summons 2 Elf Minion for each ally with 10% HP and 10% attack inherited from the
   caster.
 types:
 - Hit All
 - Buff Duration Reset All
-- Summoner 2x All
+- Elf Minion Summoner All
 image: https://i.imgur.com/x9XJFnx.jpg
 dtReleased: "2024-12-01"
 dtModified: "2026-03-20"
@@ -30,7 +33,7 @@ lb1:
   health: 2231
 lb2:
   power: 1355
-  attack: 1366
-  defense: 1409
-  health: 2553
+  attack: 1367
+  defense: 1410
+  health: 2554
 ...

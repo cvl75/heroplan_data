@@ -1,7 +1,73 @@
-key: 2023
+---
 code: 2023
-description: 2023
-image: https://i.imgur.com/QVYmobT.png
+key: "2023"
+image: https://i.imgur.com/TA6WpIi.png
+description: "2023"
+famDescText: HOTM-2023
 bonus:
-  - "Bonus for 1/2/3 Heroes of the same element in team:"
-  - " * +15%/+20%/+25% defense."
+- 'Bonus for 1/2/3 Heroes of the same element in team:'
+- ' * +15%/+20%/+25% defense.'
+bonusCostume-5star: ""
+bonusCostume-4star: ""
+bonusCostume-3star: ""
+costumebonus-ascension:
+  3:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+  4:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+    16: ""
+    17: ""
+    18: ""
+    19: ""
+    20: ""
+  5:
+    1: ""
+    2: ""
+    3: ""
+    4: ""
+    5: ""
+    6: ""
+    7: ""
+    8: ""
+    9: ""
+    10: ""
+    11: ""
+    12: ""
+    13: ""
+    14: ""
+    15: ""
+    16: ""
+    17: ""
+    18: ""
+    19: ""
+    20: ""
+zodiacAnimals: ""
+...

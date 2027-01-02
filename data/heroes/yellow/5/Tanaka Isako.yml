@@ -8,36 +8,39 @@ power: 1357
 attack: 1442
 defense: 1398
 health: 2404
+skillsObj:
+  special: s_tanakaisako
+  passives: "@p_weakerMinions#healthP=-50%@\r\n@p_preventBoostedHealing#@\r\n@p_dishonorableDefeat#hit=450%;dot=1500;dotType=Bleed;turns=3@"
 skill: Swift Stabs
 effects:
 - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
 - 'x1 Mana Charge:'
-- Deals 225% damage to all enemies.
-- All allies get +35% chance to dodge Special Skill for 2 turns. Each dodge damages
-  the attacker for 350 damage.
+- ' * Deals 225% damage to all enemies.'
+- ' * All allies get +35% chance to dodge Special Skill for 2 turns. Each dodge damages
+  the attacker for 350 damage.'
 - 'x2 Mana Charge:'
-- Deals 350% damage to all enemies.
-- All allies get +45% chance to dodge Special Skill for 3 turns. Each dodge damages
-  the attacker for 450 damage.
+- ' * Deals 350% damage to all enemies.'
+- ' * All allies get +45% chance to dodge Special Skill for 3 turns. Each dodge damages
+  the attacker for 450 damage.'
 - 'x3 Mana Charge:'
-- Deals 550% damage to all enemies.
-- All allies get +65% chance to dodge Special Skill for 5 turns. Each dodge damages
-  the attacker for 1000 damage.
+- ' * Deals 550% damage to all enemies.'
+- ' * All allies get +65% chance to dodge Special Skill for 5 turns. Each dodge damages
+  the attacker for 1000 damage.'
 types:
 - Charge
 - Hit All
-- Dodge Chance Buff All
-- Damage attacker on dodge
+- Dodge SS Chance Buff All
+- Damage attacker on Dodge
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 - 'Prevent Boosted Healing: Enemies'' health cannot increase above their max health.'
 - 'Dishonorable Defeat: When this character is defeated by a Special Skill, they perform
-  the following actions'
+  the following actions:'
 - ' * The attacker receives 450% damage.'
 - ' * The attacker receives 1500 Bleed damage over 3 turns.'
 image: https://i.imgur.com/o3bVXQ3.jpg
 dtReleased: "2026-08-27"
-dtModified: ""
+dtModified: "2026-12-28"
 fancy_name: Ronin from a Rustic Village
 aetherPower: attack_up
 lb1:
@@ -47,7 +50,7 @@ lb1:
   health: 2591
 lb2:
   power: 1645
-  attack: 1778
-  defense: 1724
-  health: 2965
+  attack: 1779
+  defense: 1725
+  health: 2966
 ...

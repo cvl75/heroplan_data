@@ -8,6 +8,10 @@ power: 1274
 attack: 1322
 defense: 1308
 health: 2288
+skillsObj:
+  special: s_adelitza
+  passives: "@p_enhancedShieldsOnSS#elem=Fire;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
 skill: Crimson Hunt
 effects:
 - Deals 600% damage to the target.
@@ -16,11 +20,12 @@ effects:
 - The target gets -40% defense for 3 turns. Against Nature Titans, the target gets
   -60% defense and the status effect lasts 2 turns longer.
 types:
+- Titan Expert
 - Hit 1
-- Bypass
+- Bypass Buffs
 - Defense Debuff 1
 passives:
-- 'Enhanced Shields on Special: Passive Skill as attacking character'
+- 'Enhanced Shields on Special: Passive Skill as attacking character:'
 - ' * Fire shields on the board become enhanced with +54% critical chance when this
   character casts their Special Skill.'
 - 'Passive Skill as defending character:'
@@ -31,7 +36,7 @@ passives:
   Flare receives additional 150 damage when they receive a critical hit.'
 image: https://i.imgur.com/bUEdChh.jpg
 dtReleased: "2025-12-16"
-dtModified: "2026-05-20"
+dtModified: "2026-12-27"
 fancy_name: Vanguard of the Rainforest
 aetherPower: attack_up
 lb1:
@@ -41,7 +46,7 @@ lb1:
   health: 2466
 lb2:
   power: 1542
-  attack: 1630
-  defense: 1613
-  health: 2822
+  attack: 1631
+  defense: 1614
+  health: 2823
 ...

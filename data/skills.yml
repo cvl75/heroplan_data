@@ -11,13 +11,14 @@ bypass:
   - Bypass
 chainHit:
   key: chainHit
-  text: The attack chains through all the enemies who are adjacent to any hit enemy
-    and deals minor damage.
+  text: The attack chains through all the enemies who are adjacent to any hit enemy.
   types:
   - Chain Hit
 cleanserAll:
   key: cleanserAll
-  text: Cleanses status ailments from all allies.
+  text: Cleanses status ailments from all allies{endOfTurn}.
+  vars:
+    endOfTurn: ""
   types:
   - Cleanser All
 da_dampeningBlaze:
@@ -149,7 +150,7 @@ ds_voltina:
   title: Erratic Lightning
   text: |-
     @hit1#hit=250%@
-    @chainHit@
+    @Minor@
     @dotOnHitEachTurn#randomDoT=700-2100;dotType=Lightning ;turns=3@
     @dealsExtra#elem=Holy@
 ds_vzaakh:
@@ -196,7 +197,7 @@ info_dispelStack:
 info_manaAdditions:
   key: info_manaAdditions
   text: After a character has received {count} direct mana additions from Special
-    Skill during a single turn, all subsequent direct mana additions done by Special
+    Skills during a single turn, all subsequent direct mana additions done by Special
     Skills will have reduced power on that character.
   vars:
     count: 5
@@ -206,6 +207,7 @@ info_paralyzed:
   text: |-
     Paralyzed enemies can't attack or gain mana and receive {increase} increased damage.
     Once Paralyzed, the effect can't be cleansed.
+    A Paralyzed character's Shielded status is bypassed.
     Bosses, Titans and Mythic Titans are not affected by this status effect.
   vars:
     display: inlineParenthesis
@@ -498,7 +500,7 @@ dotAll:
   - DoT All
 dotOnHitEachTurn:
   key: dotOnHitEachTurn
-  text: All hit targets receive {randomDoT} {dotType}damage each turn for {turns}
+  text: All hit targets receive {randomDoT} {dotType} damage each turn for {turns}
     turns. (The amount of damage dealt is randomized each turn.
   vars:
     randomDoT: 700-2100
@@ -824,13 +826,13 @@ stackDefBuff:
   - Defense Buff Stack All
 summonFiend3:
   key: summonFiend3
-  text: Summons {fiend} Fiend to the target and nearby enemies. The Fiend damage the
-    enemies with {hit} attack every turn.
+  text: Summons {fiendPrefix}{fiend} Fiend for the target and nearby enemies. @fiendHit@
   vars:
-    fiend: an Angry Kitten
-    hit: 80%
+    fiend: Angry Kitten
+    fiendPrefix: 'an '
+    fiendHit: 80%
   types:
-  - Fiend Summoner 3
+  - '{fiend} Fiend Summoner 3'
 test2:
   key: test2
   title: test 2 tittle
@@ -1055,7 +1057,7 @@ dispelAll:
   key: dispelAll
   text: Dispels buffs from all enemies.
   types:
-  - Dispel 3
+  - Dispel All
 ds_gallakhran:
   key: ds_gallakhran
   title: Oceanic Torrent
@@ -1160,7 +1162,7 @@ ds_rangifer:
     @healingDebuff1#debuff1=-70%;debuff1Turns=5@
 buffImmun1:
   key: buffImmun1
-  text: The target is immune to new status effects buffs for {immun1Turns} turns.
+  text: The target is immune to new status effect buffs for {immun1Turns} turns.
   vars:
     immun1Turns: 5
   types:
@@ -1242,8 +1244,7 @@ counterattack3:
 reflectAilm3:
   key: reflectAilm3
   text: The caster and nearby allies reflect status ailments and negative stacks for
-    {reflect3} turns. (Status effects cast by characters, Minions and Fiends on the
-    same side cannot be refreshed.)
+    {reflect3} turns. @info_reflectSameSide#display=inlineParenthesis@
   vars:
     reflect3: 4
   types:
@@ -1280,7 +1281,7 @@ ds_ashenheart:
   title: Ancient Dragon Sword
   text: |-
     @hit1#hit=300%@
-    @chainHit#@
+    @Minor#@
     @elemDefDebuffOnHit#hitDebuffP=-3000;hitDebuffElem=Ice;hitDebuffTurns=5@
 elemDefDebuffOnHit:
   key: elemDefDebuffOnHit
@@ -1389,9 +1390,10 @@ ds_hightide:
     @hitAllWhenTakesDmg#triggerTurns=5;triggerDmg=2000@
 info_triggerSS:
   key: info_triggerSS
-  text: Each enemy can trigger this effect once per turn.
+  text: Each {who} can trigger this effect once per turn.
   vars:
     display: inlineParenthesis
+    who: enemy
 hitAllWhenTakesDmg:
   key: hitAllWhenTakesDmg
   text: For the next {triggerTurns} turns, each time the caster takes damage from
@@ -1409,8 +1411,9 @@ ds_firewing:
     @attBuffAll#attBuff=+3000;attBuffTurns=3@
 attBuffAll:
   key: attBuffAll
-  text: All allies get {attBuff} attack for {attBuffTurns} turns.
+  text: All {elem}allies get {attBuff} attack for {attBuffTurns} turns.
   vars:
+    elem: ""
     attBuff: "+999"
     attBuffTurns: 3
   types:
@@ -1420,7 +1423,7 @@ ds_elderclaw:
   title: Kitten Stampede
   text: |-
     @hit3#hit=230%@
-    @summonFiend3#fiend=an Angry Kitten;hit=80%@
+    @summonFiend3#fiendPrefix=an ;fiend=Angry Kitten;fiendHit=80%@
     @fiendAbsorbs#absorbs=40%@
     @fiendSkillBlind#blind=-35%@
   vars:
@@ -1646,14 +1649,15 @@ da_crashingBlaze:
     @dotAll#dot=500;type=Burn;turns=5@
 minionSummon3:
   key: minionSummon3
-  text: Summons a {minionType} Minion for the caster and nearby allies with {minionHP}
-    HP and {minionAtt} attack inherited from the caster.
+  text: Summons {count} {minionType} Minion for the caster and nearby allies with
+    {minionHP} HP and {minionAtt} attack inherited from the caster.
   vars:
+    count: a
     minionType: Hydra Head
     minionHP: 99%
     minionAtt: 99%
   types:
-  - Minion Summoner 3
+  - '{minionType} Minion Summoner 3'
 minionDefeatedBuff:
   key: minionDefeatedBuff
   text: |-
@@ -1794,9 +1798,10 @@ ds_lux:
     @criticalChanceAll#critP=+50%;critTurns=5@
 cleanserLatestAll:
   key: cleanserLatestAll
-  text: Cleanses {count} status ailments from all allies. @info_cleanseAilments@
+  text: Cleanses {count} status ailments from all allies{endOfTurn}. @info_cleanseAilments@
   vars:
     count: 3
+    endOfTurn: ""
   types:
   - Cleanse Latest {count} Ailments All
 criticalChanceAll:
@@ -2045,7 +2050,7 @@ info_criticalHits:
   key: info_criticalHits
   text: |-
     Critical hits deal +100% more damage from normal attacks.
-    Critical hits reduce enemies' max health in PVP battles. This effect is stronger against boosted health.
+    Critical hits reduce enemies' max health. This effect is stronger against boosted health.
   vars:
     display: inlineParenthesis
 ds_vraakhran:
@@ -2117,11 +2122,12 @@ ds_smoldercoil:
     dotType: Burn
 dotOnHit:
   key: dotOnHit
-  text: All hit enemies receive {dot} {dotType} damage over {turns} turns.
+  text: All hit {hitWord} receive {dot} {dotType} damage over {turns} turns.
   vars:
     dot: 999
     dotType: Burn
     turns: 3
+    hitWord: enemies
   types:
   - DoT on hit
 dotAsHealthSelf:
@@ -2437,7 +2443,7 @@ manaGenStealAll:
     steal: 10%
     stealTurns: 4
   types:
-  - Mana Steal All
+  - Mana Generated Steal All
 info_removeOnKill:
   key: info_removeOnKill
   text: This effect gets removed if the caster is defeated.
@@ -2485,15 +2491,15 @@ ds_phebix:
   title: Sticky Tongue
   text: |-
     @hit1#hit=300%@
-    @buffSteal2Random1#steal1Count=2@
+    @buffStealFrom1ToSelf#steal=2 random@
     @healingSteal1#steal1P=50%;steal1Turns=4@
-buffSteal2Random1:
-  key: buffSteal2Random1
-  text: Steals {steal1Count} random dispellable buffs from the target to the caster.
+buffStealFrom1ToSelf:
+  key: buffStealFrom1ToSelf
+  text: Steals {steal} dispellable buffs from the target to the caster.
   vars:
-    steal1Count: 2
+    steal: 2 random
   types:
-  - Steals {steal1Count} random Buffs 1
+  - Steals {steal} Buffs 1
 healingSteal1:
   key: healingSteal1
   text: The caster steals {steal1P} of any healing applied to the target for {steal1Turns}
@@ -2879,4 +2885,2732 @@ p_tinyFrame:
      * Growth and Wither effects
   vars:
     ability: attack
+ransack2:
+  key: ransack2
+  text: Ransacks enemies on the edges of the enemy formation, stealing {stealHP} health
+    and {stealBuffs}. If there is only one enemy ransacks twice. @info_ransack#display=inlineParenthesis@
+  vars:
+    stealHP: 500
+    stealBuffs: a buff
+  types:
+  - Ransack 2
+info_ransack:
+  key: info_ransack
+  text: |-
+    Safely steals one random status effect buff from the target. This includes undispellable buffs.
+    Safe stealing bypasses secondary effects, such as damage on removal, from the removed buffs. Passive skills and family effects can still activate.
+  vars:
+    display: inlineParenthesis
+s_vasily:
+  key: s_vasily
+  title: Stunning Right Jab
+  text: |-
+    @ransack2#stealHP=400;stealBuffs=a buff@
+    @hit2Edge#hit=450%@
+    @delayedParalyze2#delay=1 turn;turns=2@
+delayedParalyze2:
+  key: delayedParalyze2
+  text: After {delay} the enemies on the edges of the enemy formation get Paralyzed
+    for {turns} turns. @info_paralyzed@
+  vars:
+    delay: 1 turn
+    turns: 2
+  types:
+  - Delayed Paralyze 2
+p_thiefsOpportunity:
+  key: p_thiefsOpportunity
+  title: Thief's Opportunity
+  text: |-
+    When any other ally casts a Special Skill, this character Ransacks the enemy with the most buffs:
+     * Steals {stealHP} health.
+     * Safely steals {stealBuff} from the enemy. This includes undispellable buffs.
+  vars:
+    stealHP: 100
+    stealBuff: a buff
+p_cheatDeath:
+  key: p_cheatDeath
+  title: Cheat Death
+  text: "The first time this character would receive fatal damage from normal attacks
+    or Special Skills, they instead redirect up to {redirectDmg} damage to the attacker.
+    \nDoes not activate if this character is the only member of their team in battle."
+  vars:
+    redirectDmg: 2500
+s_ranvircostume1:
+  key: s_ranvircostume1
+  title: Mystic's Grace
+  text: |-
+    @hit1#hit=630%@
+    @attBuffAllWithBlind#attBuff=+195%;attBlind=-35%;turns=5@ @info_blind@
+    @dealsExtra#elem=Dark@
+    @elemLinkElemDefBuff#buffElem=Holy;buff=+60%;against=Dark;turns=4@
+elemLinkElemDefBuff:
+  key: elemLinkElemDefBuff
+  text: Element Link gives all {buffElem} allies {buff} defense against {against}
+    for {turns} turns. This effect can't be dispelled.
+  vars:
+    buffElem: Holy
+    buff: +60%
+    against: Dark
+    turns: 4
+  types:
+  - Elemental Link Defense Buff All
+p_legendaryReversal:
+  key: p_legendaryReversal
+  icon: /img/skills/passive_legendary_reversal.webp
+  title: Legendary Reversal
+  text: All allies gain {boostHP} boosted health and {boostMana} mana each time this
+    character resists any effects with Passive Skills. This effect can activate once
+    per turn.
+  vars:
+    boostHP: 600
+    boostMana: 10%
+p_resistPoison:
+  key: p_resistPoison
+  icon: /img/skills/status_poison.webp
+  title: Resist Poison
+  text: This character is immune to status ailments that deal Poison damage.
+info_criticalHits2:
+  key: info_criticalHits2
+  text: |-
+    The chance of dealing a critical hit is based on the Hero's overall critical chance when the damage is dealt. The chance is always at least 1%.
+    Critical hits caused by this Special Skill:
+     * Deal 50% more damage.
+    Critical hits reduce enemies' max health. This effect is stronger against boosted health.
+  vars:
+    display: inlineParenthesis
+ssCriticalChance:
+  key: ssCriticalChance
+  text: This Special Skill has a chance to deal critical hits. @info_criticalHits2#@
+boostHealthOnDmg:
+  key: boostHealthOnDmg
+  text: Boosts all allies' health by {boostP} of damage dealt. Boosted health can
+    exceed max HP.
+  vars:
+    boostP: 25%
+  types:
+  - Boosted Heal All
+manaGenBuffAllStubborn:
+  key: manaGenBuffAllStubborn
+  text: All allies get {manaP} mana generation for {turns} turns. This effect is Stubborn.
+    @info_manaGenStubborn#@
+  vars:
+    manaP: 99%
+    turns: 5
+  types:
+  - Stubborn Mana Generation Buff All
+info_manaGenStubborn:
+  key: info_manaGenStubborn
+  text: |-
+    Affects only mana generated from matching shields or mana gained by the defense team at the end of their turn.
+    Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces the duration by 1 turn or decreases activations left by 1.
+  vars:
+    display: inlineParenthesis
+p_stopChainAttacks:
+  key: p_stopChainAttacks
+  icon: /img/skills/passive_stop_chain.webp
+  title: Stop Chain Attacks
+  text: Special Skills that chain or attack multiple times stop at this character.
+    Does not stop friendly effects.
+p_playBall:
+  key: p_playBall
+  icon: /img/skills/passive_play_ball.webp
+  title: Play Ball
+  text: |-
+    Whenever this character casts their Special Skill, one random {element} shield turn into Gridiron Ball.
+    Attack Team:
+     * Deals {teamAhit} damage to all enemies on explosion
+     * Explodes when matched or after {teamAdelay} turns.
+     * The damage increases by {teamAincrease} each turn the Gridiron Ball is on the board, up to {teamAmaxDmg}.
+     * Only regular shields can turn into Gridiron Ball.
+     * Maximum of 2 Gridiron Balls per element on the board at the same time.
+    Defense Team:
+     * Explodes after {teamDdelay} turns if not matched.
+     * Deals {teamDhit} damage to all enemies on explosion.
+     * Only regular shields can turn into Gridiron Ball.
+     * Maximum of 2 Gridiron Balls per element on the board at the same time.
+  vars:
+    element: Holy
+    teamAhit: 500
+    teamAdelay: 3
+    teamAincrease: 100
+    teamAmaxDmg: 800
+    teamDdelay: 2
+    teamDhit: 1000
+  types:
+  - Gridiron Ball
+  - Delayed Exploding Ball All
+s_showtimeroy:
+  key: s_showtimeroy
+  title: Thunderbolt Rush
+  text: |-
+    Attack Team:
+     * @ssCriticalChance#@
+     * @hit1#hit=630%@
+     * @boostHealthOnDmg#boostP=25%@
+    Defense Team:
+     * @ssCriticalChance#@
+     * @hit1#hit=850%@
+     * @boostHealthOnDmg#boostP=35%@
+     * @manaGenBuffAllStubborn#manaP=+35%;turns=5@
+dot3Stubborn:
+  key: dot3Stubborn
+  text: The target and nearby enemies receive {dot3} {dot3Type} damage over {dot3Turns}
+    turns. @stubbornEffect#@ @info_stubborn@
+  vars:
+    dot3: 999
+    dot3Type: Burn
+    dot3Turns: 5
+  types:
+  - Stubborn DoT 3
+info_stubborn:
+  key: info_stubborn
+  text: Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces the
+    duration by 1 turn or decreases activations by 1.
+  vars:
+    display: inlineParenthesis
+stubbornEffect:
+  key: stubbornEffect
+  text: This effect is Stubborn.
+manaGenBuff3Stubborn:
+  key: manaGenBuff3Stubborn
+  text: The caster and nearby allies get {manaP} mana generation for {turns} turns.
+    @stubbornEffect@ @info_stubborn@
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Stubborn Mana Generation Buff 3
+manaGenBuff3:
+  key: manaGenBuff3
+  text: The caster and nearby allies get {manaP} mana generation for {turns} turns.
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Mana Generation Buff 3
+s_rocketrose:
+  key: s_rocketrose
+  title: Turbo Run
+  text: |-
+    Attack Team:
+     * @hit3#hit=285%@
+     * @dot3Stubborn#dot3=279;dot3Type=Burn;dot3Turns=3;info_stubborn.display=none@
+     * @manaGenBuff3Stubborn#manaP=+24%;turns=3@
+    Defense Team:
+     * @hit3#hit=415%@
+     * @dot3Stubborn#dot3=655;dot3Type=Burn;dot3Turns=5;info_stubborn.display=none@
+     * @manaGenBuff3Stubborn#manaP=+34%;turns=5;info_stubborn.display=none@
+     * @defBuff3Stubborn#def=+40%;turns=5@
+defBuff3:
+  key: defBuff3
+  text: The caster and nearby allies get {def} defense for {turns} turns.
+  vars:
+    def: +40%
+    turns: 5
+  types:
+  - Defense Buff 3
+defBuff3Stubborn:
+  key: defBuff3Stubborn
+  text: The caster and nearby allies get {def} defense for {turns} turns. @stubbornEffect@
+    @info_stubborn@
+  vars:
+    def: +99%
+    turns: 5
+  types:
+  - Stubborn Defense Buff 3
+s_jimcool:
+  key: s_jimcool
+  title: Golden Comet
+  text: |-
+    Attack Team:
+     * @hit3#hit=255%@
+     * @ailmentsImmun3Stubborn#turns=3@
+    Defense Team:
+     * @hit3#hit=365%@
+     * @ailmentsImmun3Stubborn#turns=5;info_stubborn.display=none@
+     * @attBuff3Stubborn#att=+55%;turns=5@
+ailmentsImmun3:
+  key: ailmentsImmun3
+  text: The caster and nearby allies are immune to new status ailments for {turns}
+    turns.
+  vars:
+    turns: 3
+  types:
+  - Ailments Immunity Buff 3
+ailmentsImmun3Stubborn:
+  key: ailmentsImmun3Stubborn
+  text: The caster and nearby allies are immune to new status ailments for {turns}
+    turns. @stubbornEffect@ @info_stubborn@
+  vars:
+    turns: 3
+  types:
+  - Stubborn Ailments Immunity Buff 3
+attBuff3:
+  key: attBuff3
+  text: The caster and nearby allies get {att} attack for {turns} turns.
+  vars:
+    att: +99%
+    turns: 5
+  types:
+  - Attack Buff 3
+attBuff3Stubborn:
+  key: attBuff3Stubborn
+  text: The caster and nearby allies get {att} attack for {turns} turns. @stubbornEffect@
+    @info_stubborn@
+  vars:
+    att: +99%
+    turns: 5
+  types:
+  - Stubborn Attack Buff 3
+ds_zepzar:
+  key: ds_zepzar
+  title: Unstable Wildspark
+  text: |-
+    @hitAll#hit=230%@
+    @defWitherAll#wither=-1500@
+    @hitRandomAfterEnemySS#turns=4;hit=180%;count=1@
+    @dealsExtra#elem=Holy@
+defWitherAll:
+  key: defWitherAll
+  text: 'Wither: All enemies get {wither} defense. @info_witherGrowth@'
+  vars:
+    wither: -1500
+  types:
+  - Wither Defense All
+hitRandomAfterEnemySS:
+  key: hitRandomAfterEnemySS
+  text: For the next {turns} turns, this character deals {hit} damage to {count} random
+    enemy after an enemy casts their Special Skill. @info_triggerSS#display=inlineParenthesis@
+  vars:
+    turns: 4
+    hit: 180%
+    count: 1
+  types:
+  - Hit random {count} After Enemy SS
+ds_jawbreaker:
+  key: ds_jawbreaker
+  title: Cannibalizing Munch
+  text: |-
+    @hit1#hit=300%@
+    @hitNearbyIfElem#elem=Ice;hit2=250%@
+    @elemDefDebuff1#def=-3000;elem=Nature;turns=4@
+hitNearbyIfElem:
+  key: hitNearbyIfElem
+  text: If the target is of the {elem} element, deals {hit2} damage to nearby enemies.
+  vars:
+    elem: Ice
+    hit2: 250%
+  types:
+  - Hit 2 if target is {elem}
+s_magpyre:
+  key: s_magpyre
+  title: Primordial Entropy
+  text: |-
+    @hitAll#hit=320%@
+    @extraDmgPerShield#extra=10%;elem=Fire;max=400%@
+    @reviveBlockAll#turns=4@
+    @buffImmunAll#turns=4@
+extraDmgPerShield:
+  key: extraDmgPerShield
+  text: Deals additional {extra} damage per each {elem} shield on the board, up to
+    {max} damage in total.
+  vars:
+    extra: 99%
+    elem: Fire
+    max: 999%
+reviveBlockAll:
+  key: reviveBlockAll
+  text: All enemies can't revive their allies or themselves for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Revive Block All
+buffImmunAll:
+  key: buffImmunAll
+  text: All enemies are immune to new status effect buffs for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Buff Immunity Debuff All
+p_empoweredResistSSBlock:
+  key: p_empoweredResistSSBlock
+  icon: /img/skills/passive_resist_boost_special_blocking.webp
+  title: Empowered Resist Special Skill Blocking
+  text: This character is immune to status ailments that prevent the use of Special
+    Skills. They also gain {manaGain} mana each time they resist.
+  vars:
+    manaGain: 5%
+p_minionCore:
+  key: p_minionCore
+  icon: /img/skills/passive_minion_core.webp
+  title: '{core}'
+  text: |-
+    The Construct Core of this character is {core}.
+    The {core} activates each time this character’s Special Skill is cast:
+     * With fully charged {core}, summon a {minion} with {botHP} HP and {botAtt} attack inherited from the caster on all allies.
+     * The HP and attack inherited from the caster are scaled by the amount of charge in the Core. All charge is exhausted when the Core is activated.
+     * The {minion} recovers {botRecover} health for its owner at the end of each turn.
+     * Wither: Each hit from a Killer Bot Minion gives its target {wither} attack. @info_witherGrowth#display=none@
+  vars:
+    core: Minion Core
+    minion: Killer Bot Minion
+    botHP: 25%
+    botAtt: 110%
+    botRecover: 7%
+    wither: -40
+s_riverfang:
+  key: s_riverfang
+  title: Vicious Cyclone
+  text: |-
+    @dispel3#@
+    @hit3#hit=400%@
+    @dot3#dot3=540;dot3Type=Water;dot3Turns=3@ @dotAsHealthSelf#dotP=50%;dotType=Water@
+    @lastingIncresedDmgAilments3#extra=+50%@
+info_lasting:
+  key: info_lasting
+  text: This effect lasts until it is cleansed, replaced or removed.
+  vars:
+    display: inlineParenthesis
+lastingIncresedDmgAilments3:
+  key: lastingIncresedDmgAilments3
+  text: The target and nearby enemies take lasting {extra} increased damage from status
+    ailments and negative stacks. @info_lasting@
+  vars:
+    extra: +50%
+  types:
+  - Lasting Increased Damage from Ailments 3
+s_morihyouei:
+  key: s_morihyouei
+  title: Whisper in the Night
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=440%@
+     * @silence1#silenceTurns=2@
+     * @hotSelf#healSelf=600 HP;healSelfTurns=2@
+    x2 Mana Charge:
+     * @hit3Minor#hit1=450%;hit2=minor@
+     * @silence3#turns=3@
+     * @hot3#heal=801 HP;turns=3@
+    x3 Mana Charge:
+     * @hitAll#hit=500%@
+     * @silenceAll#turns=4@
+     * @hotAll#hot=1000 HP;turns=4@
+  types:
+  - Charge
+silence3:
+  key: silence3
+  text: The target and nearby enemies get silenced for {turns} turns.
+  vars:
+    turns: 3
+  types:
+  - Silence 3
+silenceAll:
+  key: silenceAll
+  text: All enemies get silenced for {turns} turns.
+  vars:
+    turns: 5
+  types:
+  - Silence All
+hot3:
+  key: hot3
+  text: The caster and nearby allies regenerates {hot3} over {turns}
+  vars:
+    hot3: 801 HP
+    turns: 3
+  types:
+  - HoT 3
+p_weakerMinions:
+  key: p_weakerMinions
+  icon: /img/skills/passive_reduce_minion_health.webp
+  title: Weaker Minions
+  text: Enemy Minions have {healthP} HP.
+  vars:
+    healthP: -50%
+p_preventBoostedHealing:
+  key: p_preventBoostedHealing
+  icon: /img/skills/passive_prevent_boosted_health.webp
+  title: Prevent Boosted Healing
+  text: Enemies' health cannot increase above their max health.
+p_dishonorableDefeat:
+  key: p_dishonorableDefeat
+  icon: /img/skills/passive_dishonorable_death.webp
+  title: Dishonorable Defeat
+  text: |-
+    When this character is defeated by a Special Skill, they perform the following actions:
+     * The attacker receives {hit} damage.
+     * The attacker receives {dot} {dotType} damage over {turns} turns.
+  vars:
+    hit: 450%
+    dot: 1500
+    dotType: Bleed
+    turns: 3
+s_stella:
+  key: s_stella
+  title: '"Not So Fast, Fellas..."'
+  text: |-
+    @ssNeverMiss#@
+    @hitRandomAmong3#hits=2;dmg=550%@
+    @stackDoTonHit#dotType=Burn;dot=285@
+    @attackIncreaseBuff3#buff=+50%;incrP=20%;incrTurns=3;incrMax=+150%@
+p_trueGrit:
+  key: p_trueGrit
+  icon: /img/skills/passive_true_grit.webp
+  title: True Grit
+  text: |-
+    This character gets more powerful the fewer allies there are on the battlefield.
+    Bonus for 5 / 4 / 3 / 2 / 1 remaining allies:
+     * 0% / +20% / +30% / +40% / +50% attack.
+     * 0% / +20% / +30% / +40% / +50% defense.
+hitRandomAmong3:
+  key: hitRandomAmong3
+  text: Deals {hits} hits of {dmg} damage randomly among the target and nearby enemies.
+  vars:
+    hits: 2
+    dmg: 999%
+  types:
+  - Hit random {hits} from 3
+info_cleanseStack:
+  key: info_cleanseStack
+  text: Cleansing reduces negative stacks by 1.
+  vars:
+    display: inlineParenthesis
+stackDoTonHit:
+  key: stackDoTonHit
+  text: 'Stack (Max: 10): Each hit adds a {dotType} Stack, which deals {dot} {dotType}
+    damage per turn. @info_cleanseStack#display=inlineParenthesis@'
+  vars:
+    dotType: Burn
+    dot: 999
+  types:
+  - DoT Stack on hit
+attackIncreaseBuff3:
+  key: attackIncreaseBuff3
+  text: The caster and nearby allies get {buff} attack, and a further {incrP} increase
+    every time they are hit during {incrTurns} turns, up to {incrMax} attack.
+  vars:
+    buff: +99%
+    incrP: 99%
+    incrTurns: 5
+    incrMax: +99%
+  types:
+  - Increasing Attack Buff 3
+s_nautica:
+  key: s_nautica
+  title: Pathfinder's Compass
+  text: |-
+    @healerAll#heal=45%@
+    @manaIncrease2#increase=33%;extraInfo=This has no effect on other Nautica characters. @
+    @manaGenBuff2#manaP=+40%;turns=4@
+    @criticalChance3#critP=+50%;critTurns=4@
+manaIncrease2:
+  key: manaIncrease2
+  text: Increases the mana of nearby allies by {increase}. ({extraInfo}@info_manaAdditions#count=5;display=inline@)
+  vars:
+    increase: 33%
+    extraInfo: ""
+  types:
+  - Mana Increase nearby
+manaGenBuff2:
+  key: manaGenBuff2
+  text: Nearby allies get {manaP} mana generation for {turns} turns. @info_manaGen#display=inlineParenthesis@
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Mana Generation Buff nearby
+criticalChance3:
+  key: criticalChance3
+  text: The caster and nearby allies get {critP} critical chance for {critTurns} turns.
+    @info_criticalHits#display=inlineParenthesis@
+  vars:
+    critP: +99%
+    critTurns: 5
+  types:
+  - Critical Chance Buff 3
+p_resistSSBlock:
+  key: p_resistSSBlock
+  icon: /img/skills/passive_resist_boost_special_blocking.webp
+  title: Resist Special Skill Blocking
+  text: This character is immune to status ailments that prevent the use of Special
+    Skills.
+p_repairCore:
+  key: p_repairCore
+  icon: /img/skills/passive_repair_core.webp
+  title: Repair Core
+  text: |-
+    The Construct Core of this character is a Repair Core. The Repair Core activates each time this character's Special Skill is cast
+     * With a fully charged Repair Core, boosts the health of all allies by {boostHP}.
+     * The healing is scaled by the amount of charge in the Core. All charge is exhausted when the Core is activated.
+  vars:
+    boostHP: 25%
+s_maar:
+  key: s_maar
+  title: Crimson Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Nature;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+againstTitansHit:
+  key: againstTitansHit
+  text: Against Titans, deals {hit} damage.
+  vars:
+    hit: 500%
+againstElemTitansAtt:
+  key: againstElemTitansAtt
+  text: Against {elem} Titans, all allies get {hit} attack.
+  vars:
+    elem: Nature
+    hit: +60%
+shieldAlterOnSS:
+  key: shieldAlterOnSS
+  text: '{elem} shields on the board become {change} with {mod} when this character
+    casts their Special Skill.'
+  vars:
+    elem: Fire
+    change: weakened
+    mod: -47% accuracy
+p_enhancedShieldsOnSS:
+  key: p_enhancedShieldsOnSS
+  icon: /img/skills/status_tile_enhancment_titan_hunter_red.webp
+  title: Enhanced Shields on Special
+  text: |-
+    Passive Skill as attacking character:
+     * @shieldsEnhanceOnSS@
+    Passive Skill as defending character:
+     * @shieldsWeakenOnSS@
+  vars:
+    elem: Fire
+    modEnhance: +54% critical chance
+    modWeaken: -47% accuracy
+shieldsEnhanceOnSS:
+  key: shieldsEnhanceOnSS
+  text: '{elem} shields on the board become enhanced with {modEnhance} when this character
+    casts their Special Skill.'
+  vars:
+    elem: Fire
+    modEnhance: +99% accuracy
+  types:
+  - '{elem} Shields enhance'
+shieldsWeakenOnSS:
+  key: shieldsWeakenOnSS
+  text: '{elem} shields on the board become weakened with {modWeaken} when this character
+    casts their Special Skill.'
+  vars:
+    elem: Fire
+    modWeaken: -99% accuracy
+  types:
+  - '{elem} Shields weaken'
+p_markTitanHunter:
+  key: p_markTitanHunter
+  icon: /img/skills/passive_mark_of_the_titan.webp
+  title: Mark of the Titan Hunter
+  text: When this character casts their Special Skill, they mark a random enemy with
+    a {mark} for {turns} turns. A target marked with a {mark} receives additional
+    {extraDmg} damage when they receive a critical hit.
+  vars:
+    mark: Hunting Flare
+    turns: 4
+    extraDmg: 150
+s_juniper:
+  key: s_juniper
+  title: Verdant Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Ice;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+againstElemTitansLonger:
+  key: againstElemTitansLonger
+  text: Against {elem} Titans, the target gets {debuff} and the status effect lasts
+    {extraTurns} turns longer.
+  vars:
+    elem: Ice
+    debuff: -60% defense
+    extraTurns: 2
+s_ingrith:
+  key: s_ingrith
+  title: Arctic Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Ice;elemTitan=Fire;repeatPerTurn=2@
+  vars:
+    afflictedWith: Spike Trap
+  types:
+  - Titan Expert
+becomeAfflictedOnHit:
+  key: becomeAfflictedOnHit
+  text: Hit enemies become afflicted with {afflictedWith}.
+  vars:
+    afflictedWith: Spike Trap
+titanhunterSpikeTrap:
+  key: titanhunterSpikeTrap
+  text: |-
+    The {afflictedWith} gives its target {elemDefDebuff} defense against {elemDef}. Against {elemTitan} Titans, the {afflictedWith} gives its target {defDebuff} defense against {elemDef}.
+    {afflictedWith} explode in 3 turns dealing 300 damage to their owner. (If a {afflictedWith} is replaced by a new {afflictedWith} of the same element, it explodes. This can happen up to {repeatPerTurn} times per turn.)
+  vars:
+    afflictedWith: Spike Trap
+    defDebuff: -65%
+    elemDefDebuff: -42%
+    elemDef: Ice
+    elemTitan: Fire
+    repeatPerTurn: 2
+  types:
+  - Elemental Defense Debuff on hit
+  - Exploding Spike Trap on hit
+s_vendela:
+  key: s_vendela
+  title: Venom Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Holy;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+s_veldt:
+  key: s_veldt
+  title: Desert Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Holy;elemTitan=Dark;repeatPerTurn=2@
+  types:
+  - Titan Expert
+s_orson:
+  key: s_orson
+  title: Verdant Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Ice;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+s_konradus:
+  key: s_konradus
+  title: Artic Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Fire;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+s_avestalon:
+  key: s_avestalon
+  title: Crimson Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Fire;elemTitan=Nature;repeatPerTurn=2@
+  types:
+  - Titan Expert
+s_dagny:
+  key: s_dagny
+  title: Desert Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Dark;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+s_brachynd:
+  key: s_brachynd
+  title: Venom Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Holy;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+s_borgholf:
+  key: s_borgholf
+  title: Verdant Trap
+  text: |-
+    @hitRandom#hitP=275%;count=3@
+    @becomeAfflictedOnHit@
+    @titanhunterSpikeTrap#afflictedWith=Spike Trap;defDebuff=-65%;elemDefDebuff=-42%;elemDef=Nature;elemTitan=Ice;repeatPerTurn=2@
+  types:
+  - Titan Expert
+s_lumitaiga:
+  key: s_lumitaiga
+  title: Arctic Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Fire;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+s_adelitza:
+  key: s_adelitza
+  title: Crimson Hunt
+  text: |-
+    @hit1#hit=600%@
+    @againstTitansHit#hit=700%@
+    @bypassBuffs#@
+    @defDebuff1#def1=-40%;def1Turns=3@ @againstElemTitansLonger#elem=Nature;debuff=-60% defense;extraTurns=2@
+  types:
+  - Titan Expert
+s_aerontoon:
+  key: s_aerontoon
+  title: Toon Shield
+  text: |-
+    @hotAll#hot=1500 HP;turns=5@
+    @ailmentsImmun3#turns=5@ @undispelable#@
+    @elemDefBuff3#buff=+40%;elem=Holy;turns=5@
+    @cleanser3#@
+    @elementLink#elem=Dark;buff=+15% attack and +15% defense;turns=6@
+undispelable:
+  key: undispelable
+  text: This effect can't be dispelled.
+elemDefBuff3:
+  key: elemDefBuff3
+  text: The caster and nearby allies get {buff} defense against {elem} for {turns}
+    turns.
+  vars:
+    buff: +99%
+    elem: Holy
+    turns: 4
+  types:
+  - Elemental Defense Buff 3
+cleanser3:
+  key: cleanser3
+  text: Cleanses status ailments from the caster and nearby allies.
+  types:
+  - Cleanser 3
+elementLink:
+  key: elementLink
+  text: Element Link gives all {elem} allies {buff} for {turns} turns. @undispelable@
+  vars:
+    elem: Dark
+    buff: +15% attack and +15% defense
+    turns: 6
+  types:
+  - Elemental Link Buff All {elem}
+p_toon:
+  key: p_toon
+  icon: /img/skills/toon.png
+  title: Toon
+  text: '{toonP} extra chance to resist all status ailments, mana reductions and buff
+    dispels.'
+  vars:
+    toonP: 75%
+s_aeron:
+  key: s_aeron
+  title: Nethershield
+  text: "@hotAll#hot=1150 HP;turns=5@\n@ailmentsImmun3#turns=5@ @undispelable#@    \n@cleanser3#@\n@elementLink#elem=Dark;buff=+15%
+    attack and +15% defense;turns=6@"
+s_aeroncostume1:
+  key: s_aeroncostume1
+  title: Voidshield
+  text: |-
+    @healerAll#heal=47%@
+    @liftsAllCleansable3#@
+    @elementLink#elem=Dark;buff=+15% attack and +15% defense;turns=6@
+p_cleanseOnSS:
+  key: p_cleanseOnSS
+  icon: /img/skills/status_dispel.webp
+  title: Cleanse on Special Skill
+  text: When this character casts their Special Skill, they cleanse the newest status
+    ailment from all allies.
+liftsAllCleansable3:
+  key: liftsAllCleansable3
+  text: Lifts all cleansable status ailments from the caster and nearby allies and
+    randomly distributes them on enemies.
+  types:
+  - Lifts Ailments 3
+s_heimdall:
+  key: s_heimdall
+  title: Boon of Gjallarhorn
+  text: |-
+    @boostHealAll#boostedHealth=500@
+    @reviveChanceAll#chance=20%;revHP=30%@ @info_revivedBySSLess@
+    @attBuffAll#attBuff=+30%;attBuffTurns=4@
+s_heimdallcostume1:
+  key: s_heimdallcostume1
+  title: Blessing of Gjallarhorn
+  text: |-
+    @reviveChanceAll#chance=50%;revHP=20%@ @info_revivedBySSLess#display=inlineParenthesis@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@
+    @boostedHoTAll#boostedHoT=672;turns=4@
+s_heimdalltoon:
+  key: s_heimdalltoon
+  title: Toon Boon of Gjallarhorn
+  text: |-
+    @boostHealAll#boostedHealth=1000@
+    @reviveChanceAll#chance=45%;revHP=35%@ @info_revivedBySSLess@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @undispelableAndElemLastsLonger#turns=2;elem=Nature@
+undispelableAndElemLastsLonger:
+  key: undispelableAndElemLastsLonger
+  text: This status effect is undispellable and lasts {turns} turns longer on {elem}
+    characters.
+  vars:
+    turns: 2
+    elem: Nature
+fiendHit:
+  key: fiendHit
+  text: The Fiend damage the enemies with {fiendHit} attack every turn.
+  vars:
+    fiendHit: 99%
+s_onyx:
+  key: s_onyx
+  title: Crippling Claws
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=300%@
+     * @buffImmun1#immun1Turns=3@
+     * @dispel1#@
+    x2 Mana Charge:
+     * @hit3#hit=340%@
+     * @buffImmun3#imunTurns=4@
+     * @dispel3#@
+    x3 Mana Charge:
+     * @hitAll#hit=380%@
+     * @buffImmunAll#turns=5@
+     * @dispelAll#@
+  types:
+  - Charge
+p_rendingTouch:
+  key: p_rendingTouch
+  icon: /img/skills/status_bleed_on_counterattack.webp
+  title: Rending Touch
+  text: Each time this character counterattacks an enemy, the attacker receives {dot}
+    {dotType} damage over {turns} turns.
+  vars:
+    dot: 628
+    dotType: Bleed
+    turns: 4
+s_onyxcostume1:
+  key: s_onyxcostume1
+  title: Crushing Claws
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+    @hit1#hit=420%@
+    @buffImmun1#immun1Turns=3@
+    @safelyDispel1#@
+    x2 Mana Charge:
+    @hit3#hit=430%@
+    @buffImmun3#imunTurns=4@
+    @safelyDispel3#@
+    x3 Mana Charge:
+    @hitAll#hit=440%@
+    @buffImmunAll#turns=5@
+    @safelyDispelAll#@
+  types:
+  - Charge
+safelyDispel1:
+  key: safelyDispel1
+  text: Safely dispels buffs from the target. @info_safeDispel@
+  types:
+  - Safely Dispel 1
+info_safeDispel:
+  key: info_safeDispel
+  text: Safe dispel bypasses secondary effects, such as damage on removal, from the
+    removed status effect buffs. External effects such as passive skills and family
+    effects can still activate.
+  vars:
+    display: inlineParenthesis
+safelyDispel3:
+  key: safelyDispel3
+  text: Safely dispels buffs from the target and nearby enemies. @info_safeDispel@
+  types:
+  - Safely Dispel 3
+safelyDispelAll:
+  key: safelyDispelAll
+  text: Safely dispels buffs from all enemies. @info_safeDispel@
+  types:
+  - Safely Dispel All
+s_kogan:
+  key: s_kogan
+  title: Strength of the Mountain
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+    @healerAll#heal=20%@
+    @dropto1All#chance=20%;turns=2@
+    @dispellImmunAll#turns=2@
+    x2 Mana Charge:
+    @healerAll#heal=40%@
+    @dropto1All#chance=30%;turns=3@
+    @dispellImmunAll#turns=3@
+    x3 Mana Charge:
+    @healerAll#heal=60%@
+    @dropto1All#chance=40%;turns=5@
+    @dispellImmunAll#turns=5@
+  types:
+  - Charge
+s_ruby:
+  key: s_ruby
+  title: Crimson Calamity
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=290%@
+     * @manaReduct1#reduct1=25%@
+     * @manaGenDebuff1#manaP1=-14%;turns1=2@
+    x2 Mana Charge:
+     * @hit3#hit=330%@
+     * @manaReduct3#reduce=50%@
+     * @manaGenDebuff3#manaGen3=-24%;manaTurns3=3@
+    x3 Mana Charge:
+     * @hitAll#hit=370%@
+     * @manaReductAll#reduce=100%@
+     * @manaGenDebuffAll#mana=-34%;turns=4@ @info_manaGen@
+  types:
+  - Charge
+s_rubycostume1:
+  key: s_rubycostume1
+  title: Crimson Catastrophe
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=420%@
+     * @manaReduct1#reduct1=25%@
+     * @manaGenDebuff1#manaP1=-20%;turns1=2;info_manaGen.display=none@ @uncleansableAndElemLastsLonger#turns=2;elem=Nature@ @info_manaGen@
+    x2 Mana Charge:
+     * @hit3#hit=430%@
+     * @manaReduct3#reduce=50%@
+     * @manaGenDebuff3#manaGen3=-30%;manaTurns3=3;info_manaGen.display=none@ @uncleansableAndElemLastsLonger#turns=2;elem=Nature@ @info_manaGen@
+    x3 Mana Charge:
+     * @hitAll#hit=440%@
+     * @manaReductAll#reduce=100%@
+     * @manaGenDebuffAll#mana=-40%;turns=4@ @uncleansableAndElemLastsLonger#turns=2;elem=Nature@ @info_manaGen@
+  types:
+  - Charge
+uncleansableAndElemLastsLonger:
+  key: uncleansableAndElemLastsLonger
+  text: Against {elem} characters, this status effect becomes uncleansable and lasts
+    {turns} turns longer.
+  vars:
+    turns: 2
+    elem: Nature
+s_ayami:
+  key: s_ayami
+  title: Fox-Fire Blessing
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @manaIncreaseAll#increase=10%@ @info_manaAdditions@
+     * @cleanserLatestAll#count=1;endOfTurn= at the end of each turn for 2 turns;info_cleanseAilments.display=none@
+     * @hotAll#hot=700 HP;turns=2@
+    x2 Mana Charge:
+     * @manaIncreaseAll#increase=15%@ @info_manaAdditions@
+     * @cleanserAll#endOfTurn= at the end of each turn for 3 turns;info_cleanseAilments.display=none@
+     * @hotAll#hot=1020 HP;turns=3@
+    x3 Mana Charge:
+     * @manaIncreaseAll#increase=25%@ @info_manaAdditions@
+     * @@safelyCleanseAll#endOfTurn= at the end of each turn for 5 turns@ @undispelable@
+     * @hotAll#hot=1400 HP;turns=5@ @undispelable@
+  types:
+  - Charge
+safelyCleanseAll:
+  key: safelyCleanseAll
+  text: Safely cleanses status ailments from all allies{endOfTurn}.
+  vars:
+    endOfTurn: ""
+  types:
+  - Safely Cleanse All
+s_peridot:
+  key: s_peridot
+  title: Suffocating Smoke
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=240%@
+     * @dot1#dot=220;dotType=Poison;turns=2@
+     * @blind1#blind1=-35%;blind1Turns=2@
+    x2 Mana Charge:
+     * @hit3#hit=280%@
+     * @dot3#dot3=438;dot3Type=Poison;dot3Turns=3@
+     * @blind3#blind=-40%;turns=3@
+    x3 Mana Charge:
+     * @hitAll#hit=320%@
+     * @dotAll#dot=764;type=Poison;turns=4@
+     * @blindAll#blindAll=-54%;blindAllTurns=4@ @info_blind@
+s_peridotcostume1:
+  key: s_peridotcostume1
+  title: Suffocating Miasma
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=4100%@
+     * @dot1#dot=496;dotType=Poison;turns=2@
+     * @blind1#blind1=-35%;blind1Turns=2;info_blind.display=none@ @effectResetIfHealed@ @info_blind@
+    x2 Mana Charge:
+     * @hit3#hit=420%@
+     * @dot3#dot3=900;dot3Type=Poison;dot3Turns=3@
+     * @blind3#blind=-40%;turns=3;info_blind.display=none@ @effectResetIfHealed@ @info_blind@
+    x3 Mana Charge:
+     * @hitAll#hit=430%@
+     * @dotAll#dot=1368;type=Poison;turns=4@
+     * @blindAll#blindAll=-55%;blindAllTurns=4;info_blind.display=none@ @effectResetIfHealed@ @info_blind@
+effectResetIfHealed:
+  key: effectResetIfHealed
+  text: The effect duration resets if the target is healed.
+s_ishidaaoga:
+  key: s_ishidaaoga
+  title: Devastating Blades
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=450%@
+     * @witherAttDef1#att=-200;def=-200@
+    x2 Mana Charge:
+     * @hit3Minor#hit1=600%;hit2=minor@
+     * @witherAttDef3#att=-250;def=-250@
+    x3 Mana Charge:
+     * @hitAllLess4#hit1=800%;hitRest=minor@
+     * @witherAttDefAll#att=-650;def=-650@
+  types:
+  - Charge
+witherAttDef1:
+  key: witherAttDef1
+  text: 'Wither: The target gets {att} attack and {def} defense.'
+  vars:
+    att: -200
+    def: -200
+  types:
+  - Attack Debuff Wither 1
+  - Defense Debuff Wither 1
+witherAttDef3:
+  key: witherAttDef3
+  text: 'Wither: The target and nearby enemies get {att} attack and {def} defense.'
+  vars:
+    att: -200
+    def: -200
+  types:
+  - Attack Debuff Wither 3
+  - Defense Debuff Wither 3
+witherAttDefAll:
+  key: witherAttDefAll
+  text: 'Wither: All enemies get {att} attack and {def} defense.'
+  vars:
+    att: -200
+    def: -200
+  types:
+  - Attack Debuff Wither All
+  - Defense Debuff Wither All
+s_topazcostume1:
+  key: s_topazcostume1
+  title: Precise Needles
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @minionDestroy1@
+     * @hit1#hit=410%@
+     * @blockMinSummonDmg1#dmg=100;turns=2@
+     * @manaForEachDestroyedMinion#gain=5%@
+    x2 Mana Charge:
+     * @minionDestroy3@
+     * @hit3#hit=420%@
+     * @blockMinSummonDmg3#dmg=200;turns=3@
+     * @manaForEachDestroyedMinion#gain=5%@
+    x3 Mana Charge:
+     * @minionDestroyAll@
+     * @hitAll#hit=430%@
+     * @blockMinSummonDmgAll#dmg=500;turns=4@
+     * @manaForEachDestroyedMinion#gain=5%@
+  types:
+  - Charge
+s_topaz:
+  key: s_topaz
+  title: Lethal Needles
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @minionDestroy1#@
+     * @hit1#hit=310%@
+     * @manaForEachDestroyedMinion#gain=a small amount of@
+    x2 Mana Charge:
+     * @minionDestroy3#@
+     * @hit3#hit=350%@
+     * @manaForEachDestroyedMinion#gain=a small amount of@
+    x3 Mana Charge:
+     * @minionDestroyAll#@
+     * @hitAll#hit=390%@
+     * @manaForEachDestroyedMinion#gain=a small amount of@
+  types:
+  - Charge
+minionDestroy1:
+  key: minionDestroy1
+  text: Destroys all Minions from the target. This effect damages Mega Minions.
+  types:
+  - Minion Destroyer 1
+minionDestroy3:
+  key: minionDestroy3
+  text: Destroys all Minions from the target and nearby enemies. This effect damages
+    Mega Minions.
+  types:
+  - Minion Destroyer 3
+minionDestroyAll:
+  key: minionDestroyAll
+  text: Destroys all Minions from all enemies. This effect damages Mega Minions.
+  types:
+  - Minion Destroyer All
+blockMinSummonDmg1:
+  key: blockMinSummonDmg1
+  text: The target can't summon new Minions with Special Skill and receives {dmg}
+    damage for each Minion they attempt to summon for {turns} turns.
+  vars:
+    dmg: 100
+    turns: 2
+  types:
+  - Block Minion Summon 1
+  - Damage on each attempted Summon 1
+blockMinSummonDmg3:
+  key: blockMinSummonDmg3
+  text: The target and nearby enemies can't summon new Minions with Special Skill
+    and receives {dmg} damage for each Minion they attempt to summon for {turns} turns.
+  vars:
+    dmg: 100
+    turns: 2
+  types:
+  - Block Minion Summon 3
+  - Damage on each attempted Summon 3
+blockMinSummonDmgAll:
+  key: blockMinSummonDmgAll
+  text: All enemies can't summon new Minions with Special Skill and receives {dmg}
+    damage for each Minion they attempt to summon for {turns} turns.
+  vars:
+    dmg: 100
+    turns: 2
+  types:
+  - Block Minion Summon All
+  - Damage on each attempted Summon All
+manaForEachDestroyedMinion:
+  key: manaForEachDestroyedMinion
+  text: All allies get {gain} mana for each destroyed Minion. @info_manaAdditions@
+  vars:
+    gain: 5%
+  types:
+  - Mana Increase All on Minion kill
+s_tanakaisako:
+  key: s_tanakaisako
+  title: Swift Stabs
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hitAll#hit=225%@
+     * @ssDodgeChanceAll#dodgeP=+35%;turns=2@ @dmgOnDodge#dmg=350@
+    x2 Mana Charge:
+     * @hitAll#hit=350%@
+     * @ssDodgeChanceAll#dodgeP=+45%;turns=3@ @dmgOnDodge#dmg=450@
+    x3 Mana Charge:
+     * @hitAll#hit=550%@
+     * @ssDodgeChanceAll#dodgeP=+65%;turns=5@ @dmgOnDodge#dmg=1000@
+  types:
+  - Charge
+dmgOnDodge:
+  key: dmgOnDodge
+  text: Each dodge damages the attacker for {dmg} damage.
+  vars:
+    dmg: 999
+  types:
+  - Damage attacker on Dodge
+ssDodgeChanceAll:
+  key: ssDodgeChanceAll
+  text: All allies get {dodgeP} chance to dodge Special Skill for {turns} turns.
+  vars:
+    dodgeP: +99%
+    turns: 3
+  types:
+  - Dodge SS Chance Buff All
+s_zircon:
+  key: s_zircon
+  title: Wall of Ki
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @boostedHoTAll#boostedHoT=144;turns=2@
+     * @defIncreaseBuffAll#buffP=+24%;buffIncrP=5%;buffTurns=2;buffPMax=+49%@
+     * @dispellImmunAll#turns=2@
+    x2 Mana Charge:
+     * @boostedHoTAll#boostedHoT=504;turns=3@
+     * @defIncreaseBuffAll#buffP=+34%;buffIncrP=5%;buffTurns=3;buffPMax=+59%@
+     * @dispellImmunAll#turns=3@
+    x3 Mana Charge:
+     * @boostedHoTAll#boostedHoT=980;turns=4@
+     * @defIncreaseBuffAll#buffP=+54%;buffIncrP=5%;buffTurns=4;buffPMax=+79%@
+     * @dispellImmunAll#turns=4@
+  types:
+  - Charge
+s_zirconcostume1:
+  key: s_zirconcostume1
+  title: Defensive Ki
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @boostHealAll#boostedHealth=300@
+     * @defIncreaseBuffAll#buffP=+30%;buffIncrP=5%;buffTurns=2;buffPMax=+50%@
+     * @dispellImmunAll#turns=2@
+    x2 Mana Charge:
+     * @boostHealAll#boostedHealth=600@
+     * @defIncreaseBuffAll#buffP=+50%;buffIncrP=5%;buffTurns=3;buffPMax=+75%@
+     * @dispellImmunAll#turns=3@
+    x3 Mana Charge:
+     * @boostHealAll#boostedHealth=2000@
+     * @defIncreaseBuffAll#buffP=+65%;buffIncrP=5%;buffTurns=4;buffPMax=+90%@
+     * @dispellImmunAll#turns=4@
+  types:
+  - Charge
+s_tenzinkiba:
+  key: s_tenzinkiba
+  title: Bring it On!
+  text: "Special Skill has a different effect when charged with 100% / 200% / 300%
+    mana:\nx1 Mana Charge:\n * @hitAll#hit=250%@\n * @bypass#@\n * @taunt#tauntTurns=2@\nx2
+    Mana Charge:\n * @hitAll#hit=350%@\n * @bypass#@\n * @dropto1Self#chance=50%;turns=3@\n
+    * @taunt#tauntTurns=3@ \nx3 Mana Charge:\n * @hitAll#hit=500%@\n * @bypass#@\n
+    * @dropto1Self#chance=50%;turns=5@ @undispelable#@\n * @taunt#tauntTurns=5@ @undispelable#@"
+  types:
+  - Charge
+dropto1Self:
+  key: dropto1Self
+  text: The caster has a {chance} chance to drop any received damage to 1 for {turns}
+    turns.
+  vars:
+    chance: 20%
+    turns: 4
+  types:
+  - Damage Drop to 1 Chance Self
+s_quartz:
+  key: s_quartz
+  title: Incite Ki
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hotAll#hot=204 HP;turns=2@
+     * @attBuffAll#attBuff=+34%;attBuffTurns=2@
+     * @cleanserAll@
+    x2 Mana Charge:
+     * @hotAll#hot=624 HP;turns=3@
+     * @attBuffAll#attBuff=+44%;attBuffTurns=3@
+     * @cleanserAll@
+    x3 Mana Charge:
+     * @hotAll#hot=940 HP;turns=4@ @undispelable#@
+     * @attBuffAll#attBuff=+54%;attBuffTurns=4@
+     * @cleanserAll@
+  types:
+  - Charge
+s_quartzcostume1:
+  key: s_quartzcostume1
+  title: Investigate Ki
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hotAll#hot=600 HP;turns=2@
+     * @attackIncreaseBuffAll#buff=+40%;incrP=20%;incrTurns=2;incrMax=+100%@
+     * @cleanserAll@
+    x2 Mana Charge:
+     * @hotAll#hot=900 HP;turns=3@
+     * @attackIncreaseBuffAll#buff=+50%;incrP=20%;incrTurns=3;incrMax=+150%@
+     * @cleanserAll@
+    x3 Mana Charge:
+     * @hotAll#hot=1500 HP;turns=4@ @undispelable#@
+     * @attackIncreaseBuffAll#buff=+60%;incrP=20%;incrTurns=4;incrMax=+200%@
+     * @cleanserAll@
+  types:
+  - Charge
+s_mizunoseiko:
+  key: s_mizunoseiko
+  title: Spiritual Stance
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @dispelLatest1#latest=2 buffs@
+     * @hit1#hit=430%@
+     * @buffImmunDmg1#turns=2;dmg=300@
+    x2 Mana Charge:
+     * @dispel3#@
+     * @hit3#hit=440%@
+     * @buffImmunDmg3#turns=3;dmg=600@
+    x3 Mana Charge:
+     * @safelyDispelAll#@
+     * @hitAll#hit=540%@
+     * @buffImmunDmgAll#turns=5;dmg=1200@
+  types:
+  - Charge
+buffImmunDmg1:
+  key: buffImmunDmg1
+  text: The target is immune to new status effect buffs for {turns} turns, and receives
+    {dmg} damage for each attempted buff.
+  vars:
+    turns: 2
+    dmg: 999
+  types:
+  - Buff Immunity Debuff 1
+  - Damage on attempted Buff 1
+buffImmunDmg3:
+  key: buffImmunDmg3
+  text: The target and nearby enemies are immune to new status effect buffs for {turns}
+    turns, and receives {dmg} damage for each attempted buff.
+  vars:
+    turns: 2
+    dmg: 999
+  types:
+  - Buff Immunity Debuff 3
+  - Damage on attempted Buff 3
+buffImmunDmgAll:
+  key: buffImmunDmgAll
+  text: All enemies are immune to new status effect buffs for {turns} turns, and receives
+    {dmg} damage for each attempted buff.
+  vars:
+    turns: 2
+    dmg: 999
+  types:
+  - Buff Immunity Debuff All
+  - Damage on attempted Buff All
+s_garnet:
+  key: s_garnet
+  title: Awaken Ki
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @boostHealAll#boostedHealth=230@
+     * @ailmentsImmAll#immTurns=2@
+    x2 Mana Charge:
+     * @boostHealAll#boostedHealth=450@
+     * @ailmentsImmAll#immTurns=3@
+    x3 Mana Charge:
+     * @boostHealAll#boostedHealth=750@
+     * @ailmentsImmAll#immTurns=4@
+  types:
+  - Charge
+ailmentsImmHealAll:
+  key: ailmentsImmHealAll
+  text: All allies are immune to new status ailments for {turns} turns, and recover
+    {heal} health for each attempted status ailment.
+  vars:
+    turns: 2
+    heal: 100
+  types:
+  - Ailments Immunity Buff All
+  - Heal on attempted Ailment All
+s_garnetcostume1:
+  key: s_garnetcostume1
+  title: Restorative Ki
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @boostHealAll#boostedHealth=300@
+     * @ailmentsImmHealAll#turns=2;heal=100@
+    x2 Mana Charge:
+     * @boostHealAll#boostedHealth=600@
+     * @ailmentsImmHealAll#turns=3;heal=200@
+    x3 Mana Charge:
+     * @boostHealAll#boostedHealth=2000@
+     * @ailmentsImmHealAll#turns=4;heal=550@
+  types:
+  - Charge
+s_kitousayomi:
+  key: s_kitousayomi
+  title: Piercing Kurozuki Katana
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=410%@
+     * @dot1#dot=396;dotType=Poison;turns=2@
+    x2 Mana Charge:
+     * @hit3#hit=420%@
+     * @dot3#dot3=549;dot3Type=Poison;dot3Turns=3@
+     * @delayedParalyze3#delay=1 turn;turns=2@
+    x3 Mana Charge:
+     * @hitAll#hit=430%@
+     * @dotAll#dot=1044;type=Poison;turns=4@
+     * @delayedParalyzeAll#delay=1 turn;turns=3@
+  types:
+  - Charge
+delayedParalyze3:
+  key: delayedParalyze3
+  text: After {delay} the target and nearby enemies get Paralyzed for {turns} turns.
+    @info_paralyzed@
+  vars:
+    delay: 1 turn
+    turns: 2
+  types:
+  - Delayed Paralyze 3
+delayedParalyzeAll:
+  key: delayedParalyzeAll
+  text: After {delay} all enemies get Paralyzed for {turns} turns. @info_paralyzed@
+  vars:
+    delay: 1 turn
+    turns: 2
+  types:
+  - Delayed Paralyze All
+s_cobalt:
+  key: s_cobalt
+  title: Katana Rain
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=320%@
+     * @bypassBuffsChance#chance=60%@
+    x2 Mana Charge:
+     * @hit3#hit=355%@
+     * @bypassBuffsChance#chance=85%@
+    x3 Mana Charge:
+     * @hitAll#hit=390%@
+     * @bypassBuffsChance#chance=99%@
+     * @bypassBuffs#@
+  types:
+  - Charge
+s_cobaltcostume1:
+  key: s_cobaltcostume1
+  title: Katana Tempest
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=420%@
+     * @bypassBuffsChance#chance=65%@
+     * @gainManaOnBypassSelf#gain=15%@
+    x2 Mana Charge:
+     * @hit3#hit=430%@
+     * @bypassBuffsChance#chance=85%@
+     * @gainManaOnBypassSelf#gain=25%@
+    x3 Mana Charge:
+     * @hitAll#hit=440%@
+     * @bypassBuffs#@
+     * @gainManaAfterSS#gain=50%@
+  types:
+  - Charge
+bypassBuffsChance:
+  key: bypassBuffsChance
+  text: The attack has a {chance} chance to bypass defensive buffs. @info_inclCounterattacks@
+  vars:
+    chance: 99%
+  types:
+  - Bypass Buffs Chance
+gainManaOnBypassSelf:
+  key: gainManaOnBypassSelf
+  text: The caster gains {gain} mana if any defensive buffs were bypassed. @info_manaAdditions@
+  vars:
+    gain: 15%
+  types:
+  - Gain Mana Self on bypass
+gainManaAfterSS:
+  key: gainManaAfterSS
+  text: After the Special Skill has been cast, increases the mana of the caster by
+    {gain}. @info_manaAdditions@
+  vars:
+    gain: 50%
+  types:
+  - Gain Mana Self
+s_hiyori:
+  key: s_hiyori
+  title: Sensu of Immortality
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @healerAll#heal=15%@
+     * @reviveChanceAll#chance=30%;revHP=30%@ @info_revivedBySSLess#display=inlineParenthesis@
+     * @gainManaTurnsAll#turns=2;gain=10%@
+    x2 Mana Charge:
+     * @healerAll#heal=35%@
+     * @reviveChanceAll#chance=40%;revHP=40%@ @info_revivedBySSLess#display=inlineParenthesis@
+     * @cleanserLatestAll#count=1@
+     * @gainManaTurnsAll#turns=3;gain=10%@
+    x3 Mana Charge:
+     * @healerAll#heal=55%@
+     * @reviveChanceAll#chance=50%;revHP=60%@ @info_revivedBySSLess#display=inlineParenthesis@
+     * @cleanserAll@
+     * @gainManaTurnsAll#turns=4;gain=10%@
+  types:
+  - Charge
+gainManaTurnsAll:
+  key: gainManaTurnsAll
+  text: For the next {turns} turns, all allies receive {gain} mana at the end of the
+    turn.
+  vars:
+    turns: 2
+    gain: 10%
+  types:
+  - Gain Mana All each turn
+s_kageyamanagato:
+  key: s_kageyamanagato
+  title: Shuriken Storm
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=500%@
+     * @buffStealFrom1ToSelf#steal=a random@
+     * @throwShurikenSelf#shuriken=Piercing Shuriken;turns=2;hit=330%@
+    x2 Mana Charge:
+     * @hit1#hit=600%@
+     * @buffStealFrom1ToSelf#steal=2 random@
+     * @throwShuriken3#shuriken=Piercing Shuriken;turns=3;hit=330%@
+    x3 Mana Charge:
+     * @hit1#hit=700%@
+     * @buffStealFrom1ToSelf#steal=all@
+     * @throwShurikenAll#shuriken=Piercing Shuriken;turns=5;hit=330%@
+  types:
+  - Charge
+throwShurikenSelf:
+  key: throwShurikenSelf
+  text: |-
+    At the end of each turn, the caster throws a {shuriken} to a random enemy for {turns} turns.
+    Each Piercing Shuriken deals {hit} damage.
+  vars:
+    shuriken: Piercing Shuriken
+    turns: 2
+    hit: 330%
+  types:
+  - Throw {shuriken} Self
+throwShuriken3:
+  key: throwShuriken3
+  text: |-
+    At the end of each turn, the caster and nearby allies throw a {shuriken} to a random enemy for {turns} turns.
+    Each {shuriken} deals 330% damage.
+  vars:
+    shuriken: Piercing Shuriken
+    turns: 3
+    hit: 330%
+  types:
+  - Throw {shuriken} 3
+throwShurikenAll:
+  key: throwShurikenAll
+  text: |-
+    At the end of each turn, all allies throw a Piercing Shuriken to a random enemy for 5 turns.
+    Each Piercing Shuriken deals 330% damage.
+  vars:
+    shuriken: Piercing Shuriken
+    turns: 5
+    hit: 330%
+  types:
+  - Throw {shuriken} All
+s_mikanagimiran:
+  key: s_mikanagimiran
+  title: Iaijutsu
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=320%@
+     * @hitExtraRandom#hit=320%;count=1@
+     * @stackDefDebuff#debuff=-5%@
+     * @dispel1OnHit#@
+    x2 Mana Charge:
+     * @hit1#hit=330%@
+     * @hitExtraRandom#hit=330%;count=4@
+     * @stackDefDebuff#debuff=-5%@
+     * @dispel1OnHit#@
+    x3 Mana Charge:
+     * @hit1#hit=340%@
+     * @hitExtraRandom#hit=340%;count=10@
+     * @stackDefDebuff#debuff=-5%@
+     * @safeDispel1OnHit#@
+  types:
+  - Charge
+hitExtraRandom:
+  key: hitExtraRandom
+  text: Deals additional {hit} damage to {count} random enemies.
+  vars:
+    hit: 999%
+    count: 99
+  types:
+  - Hit random {count}
+stackDefDebuff:
+  key: stackDefDebuff
+  text: 'Stack (Max: 10): Each hit gives its target {debuff} defense. @info_cleanseStack#display=inlineParenthesis@'
+  vars:
+    debuff: -5%
+  types:
+  - Defense Debuff Stack on hit
+dispel1OnHit:
+  key: dispel1OnHit
+  text: Dispel 1 buff from each hit enemy.
+  types:
+  - Dispel 1 Buff on hit
+safeDispel1OnHit:
+  key: safeDispel1OnHit
+  text: Safely dispels 1 buff from each hit enemy. @info_safeDispel#display=inlineParenthesis@
+  types:
+  - Safely Dispel 1 Buff on hit
+s_asakuramasao:
+  key: s_asakuramasao
+  title: Two Sword Technique
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=280%@
+     * @chainHit#@
+     * @growthAttDefAll#att=120;def=120@
+    x2 Mana Charge:
+     * @hit1#hit=430%@
+     * @chainHit#@
+     * @growthAttDefAll#att=210;def=210@
+    x3 Mana Charge:
+     * @hit1#hit=650%@
+     * @chainHit#@
+     * @growthAttDefAll#att=750;def=750@
+  types:
+  - Charge
+growthAttDefAll:
+  key: growthAttDefAll
+  text: 'Growth: All allies get {att} attack and {def} defense. @info_witherGrowth#display=none@'
+  vars:
+    att: 999
+    def: 999
+  types:
+  - Attack Buff Growth All
+  - Defense Buff Growth All
+chainHitMinor:
+  key: chainHitMinor
+  text: The attack chains through all the enemies who are adjacent to any hit enemy
+    and deals minor damage.
+  types:
+  - Chain Hit
+s_aurum:
+  key: s_aurum
+  title: Rending Dagger
+  text: |-
+    Special Skill has a different effect when charged with 100% / 200% / 300% mana:
+    x1 Mana Charge:
+     * @hit1#hit=385%@
+     * @markBleed1#turns=2@
+     * @dot1#dot=316;dotType=Bleed;turns=2@
+    x2 Mana Charge:
+     * @hit3#hit=395%@
+     * @markBleed3#turns=4@
+     * @dot3#dot3=792;dot3Type=Bleed;dot3Turns=4@
+    x3 Mana Charge:
+     * @hitAll#hit=405%@
+     * @markBleedAll#turns=6;increase=+5%@
+     * @dotAll#dot=1506;type=Bleed;turns=6@
+  types:
+  - Charge
+markBleed1:
+  key: markBleed1
+  text: 'The target gets a Mark of Bleed for {turns} turns. Whenever a marked target
+    receives Bleed damage, they gain a stack (Max: 10). Each stack increases all damage
+    the target receives by {increase}. @info_cleanseStack@'
+  vars:
+    turns: 2
+    increase: +5%
+  types:
+  - Mark of Bleed Stack 1
+markBleed3:
+  key: markBleed3
+  text: 'The target and nearby enemies get a Mark of Bleed for {turns} turns. Whenever
+    a marked target receives Bleed damage, they gain a stack (Max: 10). Each stack
+    increases all damage the target receives by {increase}. @info_cleanseStack@'
+  vars:
+    turns: 2
+    increase: +5%
+  types:
+  - Mark of Bleed Stack 3
+markBleedAll:
+  key: markBleedAll
+  text: 'All enemies get a Mark of Bleed for {turns} turns. Whenever a marked target
+    receives Bleed damage, they gain a stack (Max: 10). Each stack increases all damage
+    the target receives by {increase}. @info_cleanseStack@'
+  vars:
+    turns: 2
+    increase: +5%
+  types:
+  - Mark of Bleed Stack All
+info_uproot:
+  key: info_uproot
+  text: |-
+    Uproot safely removes 2 status ailments, negative Stacks or Wither effects from each target. This includes uncleansable status ailments and dance effects.
+     * The caster receives 7% boosted health for each effect removed. @info_boostedHP@
+     * @info_safeCleanse@
+     * Wither effects are removed first. Other effects, the latest is removed first.
+  vars:
+    display: inlineParenthesis
+    info_boostedHP.display: inline
+    info_safeCleanse.display: inline
+info_boostedHP:
+  key: info_boostedHP
+  text: Boosted health can exceed max HP.
+info_externalEffects:
+  key: info_externalEffects
+  text: External effects such as passive skills and family effects can still activate.
+info_safeCleanse:
+  key: info_safeCleanse
+  text: Safe cleanse bypasses secondary effects, such as damage on removal, from the
+    removed status ailment. @info_externalEffects@
+uprootAll:
+  key: uprootAll
+  text: Uproots debuffs from all allies. @info_uproot@
+  types:
+  - Uproot all debuffs All
+s_cauliver:
+  key: s_cauliver
+  title: Happy Hops
+  text: |-
+    @uprootAll#@
+    @healingBuffAll#healP=+30%;turns=4@
+    @dodgeChance4#dodgeP=+45%;turns=4@ @boostHealthOnDodge#boost=500@
+healingBuffAll:
+  key: healingBuffAll
+  text: All allies get {healP} increase for any healing received for {turns} turns.
+  vars:
+    healP: +30%
+    turns: 4
+  types:
+  - Healing Buff All
+dodgeChance4:
+  key: dodgeChance4
+  text: All allies except the caster get {dodgeP} chance to dodge Special Skills for
+    4 turns.
+  vars:
+    dodgeP: +45%
+    turns: 4
+  types:
+  - Dodge Chance Buff All except Self
+boostHealthOnDodge:
+  key: boostHealthOnDodge
+  text: Each dodge boosts health by {boost}. @info_boostedHP#@
+  vars:
+    boost: 999
+  types:
+  - Boosts Health on dodge
+p_seedlingSummoner:
+  key: p_seedlingSummoner
+  icon: /img/skills/passive_seedling_summoner.webp
+  title: Seedling Summoner
+  text: |-
+    Summons a {fiend1} Fiend every turn to a random enemy.
+     * The {fiend1} Fiend evolves into a {fiend2} Fiend after {f2t} turns.
+     * The {fiend2} Fiend evolves into a {fiend3} Fiend after {f3t} turns.
+     * Fiends cannot evolve into Mega Fiends if there are Minions on the same hero.
+     * An Evolving Fiend can't replace another Evolving Fiend.
+    {fiend1} Fiend: {f1a} attack, {f1h} health.
+    {fiend2} Fiend: {f2a} attack, {f2h} health.
+    {fiend3} Fiend: {f3a} attack, {f3h} health.
+  vars:
+    fiend1: Seedling
+    fiend2: Sprout
+    fiend3: Blossom Mega
+    f2t: 3
+    f3t: 3
+    f1a: 50%
+    f2a: 75%
+    f3a: 150%
+    f1h: 20%
+    f2h: 25%
+    f3h: 70%
+s_flurry:
+  key: s_flurry
+  title: Snowball Incoming!
+  text: |-
+    @hit1#hit=500%@
+    @taunt#tauntTurns=3@
+    @counterattack1#counter1=100%;counter1Turns=3@
+    @minionSummonSelf#minionType=Snowsprite;minionHP=20%;minionAtt=20%@
+minionSummonSelf:
+  key: minionSummonSelf
+  text: Summons {count} {minionType} Minion with {minionHP} HP and {minionAtt} attack
+    inherited from the caster.
+  vars:
+    count: a
+    minionType: Snowsprite
+    minionHP: 99%
+    minionAtt: 99%
+  types:
+  - '{minionType} Minion Summoner Self'
+p_dotOnMinionHit:
+  key: p_dotOnMinionHit
+  icon: /img/skills/status_frost_on_minion_damage.webp
+  title: Frost on Minion Hit
+  text: Each hit from the Minions owned by the character inflicts {dmg} {dot} damage
+    over {turns} turns.
+  vars:
+    dot: Frost
+    dmg: 999
+    turns: 4
+s_tinsel:
+  key: s_tinsel
+  title: Malevolent Toys
+  text: |-
+    @hit3#hit=340%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defDebuffElemIncr3#def=-14%;decrease=-5%;elem=Ice;turns=4;max=-54%@
+    @blindElemDecrease3#blind=-10%;decrease=-5%;elem=Ice;turns=4;max=-50%@
+defDebuffElemIncr3:
+  key: defDebuffElemIncr3
+  text: The target and nearby enemies get {def} defense, and a further {decrease}
+    decrease per each {elem} shield on the board for {turns} turns, up to {max} defense.
+  vars:
+    def: -14%
+    decrease: -5%
+    elem: Ice
+    turns: 4
+    max: -99%
+  types:
+  - Defense Debuff 3
+blindElemDecrease3:
+  key: blindElemDecrease3
+  text: The target and nearby enemies get {blind} accuracy, and a further {decrease}
+    decrease per each {elem} shield on the board for {turns} turns, up to {max} accuracy.
+  vars:
+    blind: -10%
+    decrease: -5%
+    elem: Ice
+    turns: 4
+    max: -99%
+  types:
+  - Blind 3
+s_tinselcostume1:
+  key: s_tinselcostume1
+  title: Malevolent Utensils
+  text: |-
+    @hit3#hit=370%@
+    @extraDmgPerShield#extra=10%;elem=Ice;max=450%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defDebuffElemIncr3#def=-15%;decrease=-5%;elem=Ice;turns=4;max=-55%@
+    @blindElemDecrease3#blind=-15%;decrease=-5%;elem=Ice;turns=4;max=-55%@
+stealMana1:
+  key: stealMana1
+  text: The caster steals {steal} mana from the target. @info_manaAdditions#count=5;display=inlineParenthesis@
+  vars:
+    steal: 15%
+  types:
+  - Mana Steal 1
+s_carolcostume1:
+  key: s_carolcostume1
+  title: Spiced Present
+  text: |-
+    @stealMana1#steal=15%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @bomb1Exploding3#minionPrefix=a;bomb=Gift;turns=3;dmg=550;when=when@
+bomb1Exploding3:
+  key: bomb1Exploding3
+  text: The target receives {minionPrefix} {bomb} Bomb. After 3 turns the {bomb} Bomb
+    explodes and deals {dmg} damage to the target and nearby enemies. The {bomb} Bomb
+    also explodes {when} the target is defeated.
+  vars:
+    minionPrefix: a
+    bomb: Gift
+    turns: 3
+    dmg: 999
+    when: when
+  types:
+  - Delayed {bomb} Bomb 1 damages 3
+s_carol:
+  key: s_carol
+  title: Perilous Present
+  text: |-
+    @manaReduct1#reduct1=25%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @bomb1Exploding3#minionPrefix=a;bomb=Gift;turns=3;dmg=374;when=when@
+s_frosty:
+  key: s_frosty
+  title: Joyful Backup
+  text: |-
+    @healerAll#heal=32%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+minionSummonAll:
+  key: minionSummonAll
+  text: Summons {count} {minionType} Minion for each ally with {minionHP} HP and {minionAtt}
+    attack inherited from the caster.
+  vars:
+    count: 1
+    minionType: Elf
+    minionHP: 99%
+    minionAtt: 99%
+  types:
+  - '{minionType} Minion Summoner All'
+s_frostycostume1:
+  key: s_frostycostume1
+  title: Joyful Conjuration
+  text: |-
+    @healerAll#heal=35%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defBuffAll#def=+25%;turns=4@
+s_ginger:
+  key: s_ginger
+  title: Hasty Trigger Finger
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @hitRandomAfterAllySS#turns=3;hit=500%;count=1@
+    @ssExtraDmgAll#extra=+25%;turns=3@
+hitRandomAfterAllySS:
+  key: hitRandomAfterAllySS
+  text: For the next {turns} turns, this character deals {hit} damage to {count} random
+    enemy each time any other ally casts their Special Skill. @info_triggerSS#display=inlineParenthesis;who=character@
+  vars:
+    turns: 4
+    hit: 999%
+    count: a
+  types:
+  - Hit random {count} after Ally SS
+ssExtraDmgAll:
+  key: ssExtraDmgAll
+  text: All allies' except the caster's Special Skill deal an additional {extra} damage
+    for {turns} turns.
+  vars:
+    extra: +99%
+    turns: 3
+  types:
+  - SS Increased Damage Buff All
+s_gingercostume1:
+  key: s_gingercostume1
+  title: Hasty Gift Wrapper
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @hitRandomAfterAllySS#turns=3;hit=520%;count=1@
+    @manaGenBuff4#manaP=+15%;turns=3@
+    @ssExtraDmgAll#extra=+30%;turns=3@
+manaGenBuff4:
+  key: manaGenBuff4
+  text: All allies except the caster get {manaP} mana generation for {turns} turns.
+    @info_manaGen#display=inlineParenthesis@
+  vars:
+    manaP: +99%
+    turns: 5
+  types:
+  - Mana Generation Buff All except Self
+s_noel:
+  key: s_noel
+  title: Sledge Slide
+  text: |-
+    @boostHealAll#boostedHealth=760@
+    @enhancedDodgeAll#dodgeP=+50%;minion=Snowsprite;minionHP=20%;minionAtt=20%@
+enhancedDodgeAll:
+  key: enhancedDodgeAll
+  title: Enhanced Dodge
+  text: |-
+    Enhanced Dodge: All allies get {dodgeP} chance to dodge Special Skills that deal damage. This effect lasts until the ally successfully dodge once.
+    After the Enhance Dodge ends or is removed or replaced, the ally gets a {minion} Minion.
+    The {minion} Minion has {minionHP} HP and {minionAtt} attack inherited from the caster.
+  vars:
+    dodgeP: +99%
+    minion: Snowsprite
+    minionHP: 99%
+    minionAtt: 99%
+  types:
+  - Enhanced Dodge All
+  - '{minion} Minion Summoner All'
+s_florencia:
+  key: s_florencia
+  title: Watchful Duty
+  text: |-
+    @ssNeverMiss#@
+    @hitAll#hit=345%@
+    @silenceHighest1#turns=4@
+    @minionSummonAll#minionType=Snowsprite;minionHP=20%;minionAtt=20%@
+silenceHighest1:
+  key: silenceHighest1
+  text: The enemy that had the highest remaining HP gets silenced for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Silence 1
+s_mrpengi:
+  key: s_mrpengi
+  title: Herring Blaster
+  text: |-
+    @hit1#hit=450%@
+    @hitExtraRandomMinions#hit=130%@
+    @dotOnHit#dot=132;dotType=Frost;turns=3;hitWord=targets@
+    @minionSummon3#minionType=Elf;minionHP=10%;minionAtt=10%@
+hitExtraRandomMinions:
+  key: hitExtraRandomMinions
+  text: Deals an additional {hit} damage to as many random enemies as there are Minions
+    owned by allies. @dmgReducedConsec@
+  vars:
+    hit: 999%
+  types:
+  - Hit random
+dmgReducedConsec:
+  key: dmgReducedConsec
+  text: The damage is reduced on each consecutive hit.
+s_mrpengicostume1:
+  key: s_mrpengicostume1
+  title: Herring Surprise
+  text: |-
+    @hit1#hit=400%@
+    @hitExtraRandomMinions#hit=160%@
+    @dotOnHit#dot=231;dotType=Frost;turns=3;hitWord=targets@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+s_albin:
+  key: s_albin
+  title: A Cozy Break
+  text: |-
+    @hitAll#hit=440%@
+    @resetBuffsDuration#@
+    @minionSummonAll#count=2;minionType=Elf;minionHP=10%;minionAtt=10%@
+resetBuffsDuration:
+  key: resetBuffsDuration
+  text: The duration of buffs is reset for all allies.
+  types:
+  - Buff Duration Reset All
+s_ottilia:
+  key: s_ottilia
+  title: Mistletoe Medley
+  text: |-
+    @hit1#hit=440%@
+    @copyBuffToSelf#@
+    @healerSelfPerCopiedBuff#healP=10%;max=50%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+copyBuffToSelf:
+  key: copyBuffToSelf
+  text: Copies all dispellable buffs from the target to the caster.
+  types:
+  - Copy buffs to Self
+healerSelfPerCopiedBuff:
+  key: healerSelfPerCopiedBuff
+  text: The caster recovers {healP} health per copied buffs, up to {max} health in
+    total.
+  vars:
+    healP: 10%
+    max: 50%
+  types:
+  - Healer Self on buff copied
+s_zappa:
+  key: s_zappa
+  title: Blue Shroom Wand
+  text: |-
+    @hit1#hit=350%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @spreadingDOT1#dot=531;type=Frost;turns=3@
+s_cookie:
+  key: s_cookie
+  title: Mystery Potions
+  text: |-
+    @manaReductAll#reduce=20%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @bombAll#bomb=Mystery Potion;turns=3;dmg=450@
+bombAll:
+  key: bombAll
+  text: All enemies receive a {bomb}. After {turns} turns the {bomb} explodes and
+    deals {dmg} damage to the target. After the explosion the target can't gain mana
+    for {turns} turns.
+  vars:
+    bomb: Mystery Potion
+    turns: 3
+    dmg: 999
+  types:
+  - Delayed {bomb} Bomb Debuff All
+  - Mana Gain Freeze after explosion
+s_augustus:
+  key: s_augustus
+  title: Wisdom of the Gnomes
+  text: |-
+    @cleanserAll@
+    @boostHealAll#boostedHealth=690@
+    @boostHealthPerElemShield#boost=30;elem=Nature;max=930@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defBuffAllIncreasePerElemShield#buffP=+34%;buffIncrP=+6%;elem=Nature;turns=5;max=82%@
+boostHealthPerElemShield:
+  key: boostHealthPerElemShield
+  text: Boosts health by additional {boost} per each Nature shield on the board, up
+    to {max} boosted health.
+  vars:
+    boost: 99
+    elem: Fire
+    max: 999%
+defBuffAllIncreasePerElemShield:
+  key: defBuffAllIncreasePerElemShield
+  text: All allies get {buffP} defense and a further {buffIncrP} increase per each
+    {elem} shields on the board for {turns} turns, up to {max} defense.
+  vars:
+    buffP: +99%
+    buffIncrP: +99%
+    elem: Nature
+    turns: 5
+    max: 99%
+  types:
+  - Defense Buff All
+s_peppermint:
+  key: s_peppermint
+  title: Putrid Perfume
+  text: |-
+    @hitAll#hit=250%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @dotAllIncreasePerElemShield#dot=280;dotType=Poison;increase=16;elem=Dark;turns=4;max=408@
+dotAllIncreasePerElemShield:
+  key: dotAllIncreasePerElemShield
+  text: All enemies receive {dot} {dotType} damage, and an increase of {increase}
+    damage per each {elem} shield on the board over {turns} turns, up to {max} damage.
+  vars:
+    dot: 999
+    dotType: Poison
+    increase: 99
+    elem: Dark
+    turns: 5
+    max: 999
+  types:
+  - DoT All
+s_mothernorth:
+  key: s_mothernorth
+  title: Super Porridge
+  text: |-
+    @healerAll#heal=30%@
+    @reviveChanceAll#chance=50%;revHP=10%@ @info_revivedBySSLess#display=inlineParenthesis@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+s_mothernorthcostume1:
+  key: s_mothernorthcostume1
+  title: Hyper Porridge
+  text: |-
+    @reviveChanceAll#chance=50%;revHP=20%@ @info_revivedBySSLess#display=inlineParenthesis@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @hotAll#hot=612 HP;turns=4@
+s_santaclaus:
+  key: s_santaclaus
+  title: Ultimate Gift Sack
+  text: |-
+    @hitAll#hit=200%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attDebuffAll#debuff=-34%;turns=3@
+    @defenseDebuffAll#defDebuff=-44%;turns=3@
+s_santaclauscostume1:
+  key: s_santaclauscostume1
+  title: Gift of Rock
+  text: |-
+    @hitAll#hit=150%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attDebuffAll#debuff=-24%;turns=4@
+    @defenseDebuffAll#defDebuff=-54%;turns=4@
+s_krampuscostume1:
+  key: s_krampuscostume1
+  title: Merriest Misery
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @taunt#tauntTurns=3@
+    @defBuffSelf#defSelf=+30%;defSelfTurns=3@
+    @attackIncreaseBuffAll#buff=+45%;incrP=20%;incrTurns=3;incrMax=+145%@
+s_krampus:
+  key: s_krampus
+  title: Scourge of Joy
+  text: |-
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @taunt#tauntTurns=3@
+    @defBuffSelfIncreaseOnHit#def=+44%;increase=10%;turns=3;max=+94%@ @undispelable@
+    @attBuffAll#attBuff=+50%;attBuffTurns=3@
+defBuffSelfIncreaseOnHit:
+  key: defBuffSelfIncreaseOnHit
+  text: The caster gets {def} defense, and a further {increase} increase every time
+    they are hit during {turns} turns, up to {max} defense.
+  vars:
+    def: +44%
+    increase: 10%
+    turns: 3
+    max: +99%
+  types:
+  - Defense Buff Self
+s_buddycostume1:
+  key: s_buddycostume1
+  title: Gift List
+  text: |-
+    @hit3#hit=220%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attackDebuff3#debuff3=-18%;debuff3Turns=3@
+    @defDebuff3#defDebuff3=-38%;defDebuff3Turns=3@
+    @dealsExtra#elem=Ice@
+s_buddy:
+  key: s_buddy
+  title: Gift Sack
+  text: |-
+    @hit3#hit=205%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attackDebuff3#debuff3=-24%;debuff3Turns=3@
+    @defDebuff3#defDebuff3=-34%;defDebuff3Turns=3@
+s_dizzy:
+  key: s_dizzy
+  title: Gloomy Tune
+  text: |-
+    @hit3#hit=250%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @reflectBlock3FromElem#elem=Holy;turns=4@
+reflectBlock3FromElem:
+  key: reflectBlock3FromElem
+  text: The caster and nearby allies reflect all status effects and 100% damage back
+    to the attacker and block all other negative effect from enemies' {elem} Special
+    Skills for {turns} turns. @info_reflectSameSide#display=inlineParenthesis@
+  vars:
+    elem: Holy
+    turns: 4
+  types:
+  - Elemental Reflect Ailments 3
+  - Elemental Counterattack 3
+info_reflectSameSide:
+  key: info_reflectSameSide
+  text: Status effects cast by characters, Minions and Fiends on the same side cannot
+    be reflected.
+  vars:
+    display: inlineParenthesis
+s_holly:
+  key: s_holly
+  title: Hearty Stew
+  text: |-
+    @healerAll#heal=20%@
+    @healerExtraPerElemShield#extra=3%;elem=Holy;max=44%@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @attBuffAllIncreasePerElemShield#buffP=+14%;buffIncrP=5%;elem=Holy;turns=4;max=+54%@
+healerExtraPerElemShield:
+  key: healerExtraPerElemShield
+  text: Recovers additional {extra} health per each {elem} shield on the board, up
+    to {max} health in total.
+  vars:
+    extra: 3%
+    elem: Holy
+    max: 44%
+attBuffAllIncreasePerElemShield:
+  key: attBuffAllIncreasePerElemShield
+  text: All allies get {buffP} attack, and a further {buffIncrP} increase per each
+    {elem} shield on the board for {turns} turns, up to {max} attack.
+  vars:
+    buffP: +99%
+    buffIncrP: +99%
+    elem: Nature
+    turns: 5
+    max: +99%
+  types:
+  - Attack Buff All
+s_rudolphcostume1:
+  key: s_rudolphcostume1
+  title: Titanium Antler Attack
+  text: |-
+    @hit1#hit=295%@
+    @manaReduct1#reduct1=23%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @defBuffSelf#defSelf=+24%;defSelfTurns=3@
+s_rudolph:
+  key: s_rudolph
+  title: Antler Attack
+  text: |-
+    @hit1#hit=285%@
+    @manaReduct1#reduct1=20%@
+    @minionSummonSelf#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+s_jolly:
+  key: s_jolly
+  title: Birch Blessing
+  text: |-
+    @boostHealAll#boostedHealth=475@
+    @minionSummonAll#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @dmgReductBuffAll#reduce=-45%;turns=6@
+    @manaGenBuffAll#manaP=+35%;turns=6@
+s_buster:
+  key: s_buster
+  title: Frosty Punches
+  text: |-
+    @hit3#hit=275%@
+    @minionSummon3#count=an;minionType=Elf;minionHP=10%;minionAtt=10%@
+    @damageIncreaseDebuff 3ElemShield#debuff=+24%;increase=+2%;elem=Fire;turns=4;max=+40%@
+damageIncreaseDebuff 3ElemShield:
+  key: damageIncreaseDebuff 3ElemShield
+  text: All damage the target and nearby enemies receive is increased by {debuff}
+    and a further {increase} increase per each {elem} shield on the board for {turns}
+    turns, up to {max} received damage.
+  vars:
+    debuff: +99%
+    increase: +99%
+    elem: Fire
+    turns: 5
+    max: +99%
+  types:
+  - Damage Increase Debuff 3
+p_toymakerSiege:
+  key: p_toymakerSiege
+  icon: /img/skills/passive_toymakers_siege.webp
+  title: Toymaker's Siege
+  text: This character has {critP} critical chance for each Toy Soldier Minion owned
+    by the allies and for each Toy Soldier Fiend owned by the enemies.
+  vars:
+    critP: +5%
+s_hans:
+  key: s_hans
+  title: Midnight Barrage
+  text: |-
+    @hit3#hit=380%@
+    @summonFiend3#fiend=Toy Soldier;fiendPrefix=a ;fiendHit.display=none@ @info_toySoldierFiend@
+    @dotForMinionFiendOwner#dot=534;dotType=Frost;turns=3@
+info_toySoldierFiend:
+  key: info_toySoldierFiend
+  text: |-
+    Toy Soldier Fiend absorbs healing. It disappears after absorbing a healing amount equal to {absorb} of its target's max health.
+    Toy Soldier Fiend explodes after {turns} turns, dealing {dmg} damage to its target.
+    Each Toy Soldier Fiend decreases its target's defense by {defP}, down to {max}. @info_uncleansable#@
+    Toy Soldier Fiend cannot be replaced by Mega Minions.
+  vars:
+    display: inlineParenthesis
+    absorb: 20%
+    turns: 3
+    dmg: 700
+    defP: -20%
+    max: -60%
+    info_uncleansable.display: inline
+  types:
+  - Exploding Fiend
+  - Defense Debuff Fiend
+dotForMinionFiendOwner:
+  key: dotForMinionFiendOwner
+  text: All enemies who own a Minion or a Fiend receives {dot} {dotType} damage over
+    {turns} turns.
+  vars:
+    dot: 999
+    dotType: Burn
+    turns: 5
+  types:
+  - DoT for each Minion owner
+  - DoT for each Fiend owner
+info_toySoldierMinion:
+  key: info_toySoldierMinion
+  text: |-
+    Toy Soldier Minion has {health} HP inherited from the caster.
+    Toy Soldier Minion explodes after {turns} turns, dealing {dmg} damage to a random enemy.
+    Each Toy Soldier Minion increases its owner's attack by {attP}, up to {max}. @undispelable@
+    Toy Soldier Minion cannot be replaced by Mega Fiends.
+  vars:
+    display: inlineParenthesis
+    health: 10%
+    turns: 3
+    dmg: 700
+    attP: +50%
+    max: +150%
+    undispelable.display: inline
+  types:
+  - Exploding Minion
+  - Attack Buff Minion
+s_marie:
+  key: s_marie
+  title: Midnight Miracle
+  text: |-
+    Summons a Toy Soldier Minion for each ally. @info_toySoldierMinion#display=inlineParenthesis;health=10%;turns=3;dmg=700;attP=+50%;max=+150%;undispelable.display=inline@
+    @boostHealthPerMinion#boost=130@
+    @manaEffectsImmunityAll#turns=4@
+    @cleanserAll#endOfTurn=@
+  types:
+  - Toy Soldier Minion Summoner All
+boostHealthPerMinion:
+  key: boostHealthPerMinion
+  text: All allies' health is boosted by {boost} HP for each Minion owned by the allies.
+  vars:
+    boost: 130
+  types:
+  - Boosts Health All per minion
+manaEffectsImmunityAll:
+  key: manaEffectsImmunityAll
+  text: All allies are immune to new negative mana effects for {turns} turns.
+  vars:
+    turns: 4
+  types:
+  - Mana Effects Immunity All
+s_kingmouserinks:
+  key: s_kingmouserinks
+  title: Midnight Ultimatum
+  text: |-
+    @hit3#hit=650%@
+    @summonFiend3#fiend=Toy Soldier;fiendPrefix=a ;fiendHit.display=none@ @info_toySoldierFiend@
+    Summons a Toy Soldier Minion for the caster and nearby allies. @info_toySoldierMinion#display=inlineParenthesis;health=10%;turns=3;dmg=700;attP=+50%;max=+150%;undispelable.display=inline@
+  types:
+  - Toy Soldier Minion Summoner 3
+s_kratz:
+  key: s_kratz
+  title: Cavalry's Downfall
+  text: |-
+    @hit3#hit=300%@
+    Summons a Toy Soldier Minion for the caster and nearby allies. @info_toySoldierMinion#display=inlineParenthesis;health=5%;turns=3;dmg=250;attP=+50%;max=+150%;undispelable.display=inline@
+  types:
+  - Toy Soldier Minion Summoner 3
+s_mauser:
+  key: s_mauser
+  title: Petal Slash
+  text: |-
+    @hit1#hit=400%@
+    Summons 2 Toy Soldier Fiends for the target. @info_toySoldierFiend#display=inlineParenthesis;absorb=5%;turns=3;dmg=250;defP=-20%;max=-60%;info_uncleansable.display=inline@
+  types:
+  - 2x Toy Soldier Fiend Summoner 1
+s_tarlak:
+  key: s_tarlak
+  title: Martial Prowess
+  text: |-
+    @normalAttBuffAll#normalP=+100%;normalTurns=4;info_normalAttackMax.normalMax=+160%@
+    @hotAll#hot=324 HP;turns=4@
+s_tarlakcostume1:
+  key: s_tarlakcostume1
+  title: Kane Prowess
+  text: |-
+    @boostHealAll#boostedHealth=470@
+    @normalAttBuffAllIncreasing#normalP=+80%;turns=5;increase=+20%;normalMax=+160%@
+normalAttBuffAllIncreasing:
+  key: normalAttBuffAllIncreasing
+  text: All allies get {normalP} normal attack for {turns} turns. The normal attack
+    is increased by {increase} each turn. This effect can be active in addition to
+    effects that alter attack in general. Normal attacks can have a total maximum
+    of {normalMax} increased power while this effect is active. @info_normalAttackMax@
+  vars:
+    normalP: +80%
+    turns: 5
+    increase: +20%
+    normalMax: +160%
+  types:
+  - Normal Attack Buff All
+s_tarlaktoon:
+  key: s_tarlaktoon
+  title: Toon Prowess
+  text: |-
+    @normalAttBuffAll#normalP=+150%;normalTurns=4;info_normalAttackMax.display=none@ @undispelableAndElemLastsLonger#turns=2;elem=Nature@ @info_normalAttackMax#display=inlineParenthesis;normalMax=+200%@
+    @hotAll#hot=800 HP;turns=4@ @undispelableAndElemLastsLonger#turns=2;elem=Nature@
+s_delilah:
+  key: s_delilah
+  title: Summon Temple Guardians
+  text: |-
+    @healerAll#heal=42%@
+    @minionSummonAll#count=a;minionType=Guardian;minionHP=20%;minionAtt=20%@
+    @elementLinkGivesFor#elem=Holy;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_delilahcostume1:
+  key: s_delilahcostume1
+  title: Summon Celestial Guardians
+  text: |-
+    @healerAll#heal=40%@
+    @minionSummonAll#count=a;minionType=Guardian;minionHP=25%;minionAtt=30%@
+    @elementLinkGivesFor#elem=Holy;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_delilahtoon:
+  key: s_delilahtoon
+  title: Summon Toon Guardians
+  text: |-
+    @healerAll#heal=47%@
+    @minionSummonAll#count=a;minionType=Guardian;minionHP=25%;minionAtt=30%@
+    @defBuffElemAll#def=+40%;elem=Dark;turns=4@
+    @elementLinkGivesFor#elem=Holy;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+elementLinkGivesFor:
+  key: elementLinkGivesFor
+  text: Element Link gives {buff} for all {elem} allies for {turns} turns. @undispelable@
+  vars:
+    elem: Dark
+    buff: +15% attack and +15% defense
+    turns: 6
+  types:
+  - Elemental Link Buff All {elem}
+elementLinkRecovers:
+  key: elementLinkRecovers
+  text: Element Link recovers +4% health for all {elem} allies for {turns} turns.
+    @undispelable@
+  vars:
+    elem: Dark
+    heal: +99%
+    turns: 6
+  types:
+  - Elemental Link Buff All {elem}
+elementLinkSummon:
+  key: elementLinkSummon
+  text: Element Link summons {article} {elem} Minion for all {elem} allies with {minHP}
+    HP and {minAtt} attack inherited from the caster.
+  vars:
+    article: a
+    elem: Dark
+    minHP: 99%
+    minAtt: 99%
+  types:
+  - Elemental Link Minion to All {elem}
+defBuffElemAll:
+  key: defBuffElemAll
+  text: All allies get {def} defense against {elem} for {turns} turns.
+  vars:
+    def: +40%
+    elem: Dark
+    turns: 4
+  types:
+  - Elemental Defense Buff All
+s_zeline:
+  key: s_zeline
+  title: Emerald Flash
+  text: |-
+    @hitAll#hit=255%@
+    @attDebuffAll#debuff=-34%;turns=4@
+    @dealsExtra#elem=Ice@
+    @dispelAll#@
+    @elementLinkGivesFor#elem=Nature;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_zelinecostume1:
+  key: s_zelinecostume1
+  title: Plume Flash
+  text: |-
+    @dispelAll#@
+    @hitAll#hit=240%@
+    @attDebuffAll#debuff=-38%;turns=4@
+    @dealsExtra#elem=Ice@
+    @elementLinkGivesFor#elem=Nature;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+s_zelinetoon:
+  key: s_zelinetoon
+  title: Toon Flash
+  text: |-
+    @hitAll#hit=280%@
+    @attDebuffAll#debuff=-40%;turns=4@
+    @defDebuffElemAll#def=-35%;elem=Nature;turns=4@
+    @dealsExtra#elem=Ice@
+    @dispelAll#@
+    @elementLinkGivesFor#elem=Nature;buff=+10% mana generation;turns=4@ @info_manaGen#display=inlineParenthesis@
+defDebuffElemAll:
+  key: defDebuffElemAll
+  text: All enemies get {def} defense against {elem} for {turns} turns.
+  vars:
+    def: -99%
+    elem: Fire
+    turns: 4
+  types:
+  - Elemental Defense Debuff All
+p_dispelOnSpecialSkill:
+  key: p_dispelOnSpecialSkill
+  icon: /img/skills/status_dispel_buff.webp
+  title: Dispel on Special Skill
+  text: When this character casts their Special Skill, they dispel the newest status
+    effect buff from all enemies.
+s_natalya:
+  key: s_natalya
+  title: Burning Chains
+  text: |-
+    @dot1#dot=1016;dotType=Burn;turns=4@ @info_uncleansable#@
+    @manaGenDebuff1#manaP1=-54%;turns1=4;info_manaGen.display=none@ @info_uncleansable#@ @info_manaGen@
+    @dealsExtra#elem=Nature@
+    @elementLinkGivesFor#elem=Fire;buff=+10% mana generation;turns=4@ @info_manaGen@
+s_natalyacostume1:
+  key: s_natalyacostume1
+  title: Burning Thread
+  text: |-
+    @dot1#dot=1504;dotType=Burn;turns=4@ @info_uncleansable#@
+    @manaGenDebuff1#manaP1=-50%;turns1=4;info_manaGen.display=none@ @info_uncleansable#@ @info_manaGen@
+    @dealsExtra#elem=Nature@
+    @elementLinkGivesFor#elem=Fire;buff=+10% mana generation;turns=4@ @info_manaGen@
+s_natalyatoon:
+  key: s_natalyatoon
+  title: Burning Toon Chains
+  text: |-
+    @dot1#dot=1968;dotType=Burn;turns=4@ @info_uncleansable#@
+    @manaGenDebuff1#manaP1=-54%;turns1=4;info_manaGen.display=none@ @info_uncleansable#@ @info_manaGen@
+    @elemDefDebuff1#def=-34%;elem=Fire;turns=4@ @info_uncleansable#@
+    @dealsExtra#elem=Nature@
+    @elementLinkGivesFor#elem=Fire;buff=+10% mana generation;turns=4@ @info_manaGen@
+s_tethys:
+  key: s_tethys
+  title: Amphibious Assault
+  text: |-
+    @hit3#hit=300%@
+    @dot3#dot3=396;dot3Type=Water;dot3Turns=3@
+    @allAlliesNotElem#elem=Ice;get=+30% attack;turns=3@
+    @attBuffAll#elem=Ice ;attBuff=+60%;attBuffTurns=3@
+allAlliesNotElem:
+  key: allAlliesNotElem
+  text: All allies that are not of {elem} element get {get} for {turns} turns.
+  vars:
+    elem: Ice
+    get: +35% attack
+    turns: 3
+s_tethyscostume1:
+  key: s_tethyscostume1
+  title: Oceanic Offensive
+  text: |-
+    @hit3#hit=400%@
+    @dot3#dot3=657;dot3Type=Water;dot3Turns=3@
+    @allAlliesNotElem#elem=Ice;get=+35% attack;turns=3@
+    @attBuffAll#elem=Ice ;attBuff=+65%;attBuffTurns=3@
+s_tethystoon:
+  key: s_tethystoon
+  title: Toon Assault
+  text: |-
+    @hit3#hit=410%@
+    @dot3#dot3=909;dot3Type=Water;dot3Turns=3@
+    @allAlliesNotElem#elem=Ice;get=+40% attack;turns=3@
+    @attBuffAll#elem=Ice ;attBuff=+70%;attBuffTurns=3@ @undispelable#@
+    @dealsExtra#elem=Fire@
+s_azucena:
+  key: s_azucena
+  title: Maddening Sun Glare
+  text: |-
+    @hit1#hit=600%@
+    @castMindlessAttack1#cast=Shifting Mindless Attack;turns=4;shiftingMindlessAttack.display=inline@
+    @dispel1#@
+    @elementLinkSummon#article=a;elem=Holy;minHP=10%;minAtt=15%@
+shiftingMindlessAttack:
+  key: shiftingMindlessAttack
+  text: When this effect is triggered, it shifts to the hit ally and the duration
+    is refreshed.
+castMindlessAttack1:
+  key: castMindlessAttack1
+  text: The target automatically casts {cast} on a random ally when mana is full at
+    the start of a turn during {turns} turns. @shiftingMindlessAttack@
+  vars:
+    cast: Shifting Mindless Attack
+    turns: 4
+    shiftingMindlessAttack.display: inline
+  types:
+  - '{cast} Debuff 1'
+p_resistBuffBlocking:
+  key: p_resistBuffBlocking
+  icon: /img/skills/status_unbuffable.webp
+  title: Resist Buff Blocking
+  text: This character is immune to effects that would block them from receiving new
+    status effect buffs.
+p_healthRecoveryOnAilment:
+  key: p_healthRecoveryOnAilment
+  icon: /img/skills/passive_heal_on_debuff.webp
+  title: Health Recovery on Status Ailment Received
+  text: This character recovers {heal}  health when they receive a status ailment
+    or a negative stack.
+  vars:
+    heal: 10%
+s_crag:
+  key: s_crag
+  title: Desert Guard
+  text: |-
+    @hitAll#hit=250%@
+    @againstTitansHit#hit=500%@
+    @attBuffAll#attBuff=+50%;attBuffTurns=4@ @againstElemTitansAtt#elem=Dark;hit=+60%@
+    @soulConnBuffAll#turns=4@
+  types:
+  - Titan Expert
+p_hinderMana:
+  key: p_hinderMana
+  icon: /img/skills/passive_mana_generation_modifier.webp
+  title: Hinder Mana
+  text: Reduces the amount of mana increased by Special Skills, Passive Skills, family
+    bonuses and status effects by {manaP}. The effect applies to all enemies in the
+    battle.
+  vars:
+    manaP: -80%
+p_resistManaReduction:
+  key: p_resistManaReduction
+  icon: /img/skills/status_mana_direct_reduction.webp
+  title: Resist Mana Reduction
+  text: This character is immune to mana reductions.
+p_perfectAccuracy:
+  key: p_perfectAccuracy
+  icon: /img/skills/status_never_miss.webp
+  title: Perfect Accuracy
+  text: This character's Special Skill never misses its targets.
+p_resistHealingAilments:
+  key: p_resistHealingAilments
+  icon: /img/skills/status_deep_wound.webp
+  title: Resist Healing Ailments
+  text: This character is immune to status ailments that affect healing.
+s_isharra:
+  key: s_isharra
+  title: March of Constellations
+  text: |-
+    @healerAll#heal=30%@
+    @attBuffAll#elem=;attBuff=+40%;attBuffTurns=3@ @buffIncreaseToMax#buff=attack;increase=10%;max=+60%@
+    @shootAll#shoot=Astral Beam;article=an;turns=3;hit=75%;healthReduce=75;extra=75@
+buffIncreaseToMax:
+  key: buffIncreaseToMax
+  text: The {buff} increase by {increase} each turn, up to {max}.
+  vars:
+    buff: attack
+    increase: 99%
+    max: +99%
+shootAll:
+  key: shootAll
+  text: |-
+    At the end of each turn, all allies shoot an {shoot} at a random enemy for {turns} turns.
+    Each {shoot} deals {hit} damage.
+    Each {shoot} reduces the Max Health of the hit enemy by {healthReduce}. The effect is stronger against targets with boosted health. @info_maxHealth#display=inlineParenthesis;minP=30%;extra=75@
+  vars:
+    shoot: Astral Beam
+    article: an
+    turns: 4
+    hit: 100%
+    healthReduce: 100
+  types:
+  - '{shoot} Buff All'
 ...

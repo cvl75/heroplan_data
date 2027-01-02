@@ -17,7 +17,8 @@ effects:
 - Dispels 1 buff from the target. (The latest buffs are dispelled first.)
 - After 1 turn the target gets Paralyzed for 2 turns. (Paralyzed enemies can't attack
   or gain mana and receive +50% increased damage. Once Paralyzed, the effect can't
-  be cleansed. Bosses, Titans and Mythic Titans are not affected by this status effect.)
+  be cleansed. A Paralyzed character's Shielded status is bypassed. Bosses, Titans
+  and Mythic Titans are not affected by this status effect.)
 types:
 - Hit 3
 - Dispel Latest 1 buff 1
@@ -44,5 +45,5 @@ assist:
   - Reduces the mana of all enemies by 15%.
 image: https://i.imgur.com/GW254Jd.jpg
 dtReleased: "2026-04-14"
-dtModified: "2026-11-30"
+dtModified: "2026-12-21"
 ...

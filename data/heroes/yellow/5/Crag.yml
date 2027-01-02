@@ -1,0 +1,53 @@
+---
+name: Crag
+source: titanhunter
+family: titanhunter
+speed: Average
+class: Paladin
+power: 1390
+attack: 1456
+defense: 1446
+health: 2509
+skillsObj:
+  special: s_crag
+  passives: "@p_enhancedShieldsOnSS#elem=Dark;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
+skill: Desert Guard
+effects:
+- Deals 250% damage to all enemies.
+- Against Titans, deals 500% damage.
+- All allies get +50% attack for 4 turns. Against Dark Titans, all allies get +60%
+  attack.
+- All allies become Soul Connected for 4 turns. Soul Connected allies share received
+  damage.
+types:
+- Titan Expert
+- Hit All
+- Attack Buff All
+- Allies Damage Share
+passives:
+- 'Enhanced Shields on Special: Passive Skill as attacking character:'
+- ' * Dark shields on the board become enhanced with +54% critical chance when this
+  character casts their Special Skill.'
+- 'Passive Skill as defending character:'
+- ' * Dark shields on the board become weakened with -47% accuracy when this character
+  casts their Special Skill.'
+- 'Mark of the Titan Hunter: When this character casts their Special Skill, they mark
+  a random enemy with a Hunting Flare for 4 turns. A target marked with a Hunting
+  Flare receives additional 150 damage when they receive a critical hit.'
+image: https://i.imgur.com/gjDVWkN.jpg
+dtReleased: "2027-01-01"
+dtModified: ""
+fancy_name: Warden of the Wilds
+aetherPower: defense_up
+lb1:
+  power: 1488
+  attack: 1569
+  defense: 1558
+  health: 2704
+lb2:
+  power: 1686
+  attack: 1796
+  defense: 1784
+  health: 3095
+...

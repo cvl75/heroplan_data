@@ -8,6 +8,9 @@ power: 1377
 attack: 1450
 defense: 1409
 health: 2504
+skillsObj:
+  special: s_stella
+  passives: '@p_trueGrit#@'
 skill: '"Not So Fast, Fellas..."'
 effects:
 - This Special Skill never misses its targets.
@@ -17,9 +20,10 @@ effects:
 - The caster and nearby allies get +50% attack, and a further 20% increase every time
   they are hit during 3 turns, up to +150% attack.
 types:
-- Hit random 2
+- Never Miss
+- Hit random 2 from 3
 - DoT Stack on hit
-- Attack Buff 3
+- Increasing Attack Buff 3
 passives:
 - 'True Grit: This character gets more powerful the fewer allies there are on the
   battlefield.'
@@ -37,8 +41,8 @@ lb1:
   defense: 1518
   health: 2699
 lb2:
-  power: 1669
-  attack: 1788
-  defense: 1737
-  health: 3088
+  power: 1670
+  attack: 1789
+  defense: 1738
+  health: 3089
 ...

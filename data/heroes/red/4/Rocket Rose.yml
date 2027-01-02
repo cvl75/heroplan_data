@@ -1,0 +1,69 @@
+---
+name: Rocket Rose
+source: tavernoflegends
+family: gridiron
+speed: Two-Way
+class: Fighter
+power: 807
+attack: 847
+defense: 790
+health: 1466
+skillsObj:
+  special: s_rocketrose
+  passives: "@p_stopChainAttacks#@\r\n@p_playBall#element=Fire;teamAhit=250;teamAdelay=3;teamAincrease=50;teamAmaxDmg=400;teamDdelay=2;teamDhit=500@"
+skill: Turbo Run
+effects:
+- 'Attack Team:'
+- ' * Deals 285% damage to the target and nearby enemies.'
+- ' * The target and nearby enemies receive 279 Burn damage over 3 turns. This effect
+  is Stubborn.'
+- ' * The caster and nearby allies get +24% mana generation for 3 turns. This effect
+  is Stubborn. (Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces 
+  the duration by 1 turn or decreases activations by 1.)'
+- 'Defense Team:'
+- ' * Deals 415% damage to the target and nearby enemies.'
+- ' * The target and nearby enemies receive 655 Burn damage over 5 turns. This effect
+  is Stubborn.'
+- ' * The caster and nearby allies get +34% mana generation for 5 turns. This effect
+  is Stubborn.'
+- ' * The caster and nearby allies get +40% defense for 5 turns. This effect is Stubborn.
+  (Each attempt to dispel, cleanse or reallocate a Stubborn effect reduces the duration
+  by 1 turn or decreases activations by 1.)'
+types:
+- Hit 3
+- Stubborn DoT 3
+- Stubborn Mana Generation Buff 3
+- Stubborn Defense Buff 3
+passives:
+- 'Stop Chain Attacks: Special Skills that chain or attack multiple times stop at
+  this character. Does not stop friendly effects.'
+- 'Play Ball: Whenever this character casts their Special Skill, one random Fire shield
+  turn into Gridiron Ball.'
+- 'Attack Team:'
+- ' * Deals 250 damage to all enemies on explosion'
+- ' * Explodes when matched or after 3 turns.'
+- ' * The damage increases by 50 each turn the Gridiron Ball is on the board, up to
+  400.'
+- ' * Only regular shields can turn into Gridiron Ball.'
+- ' * Maximum of 2 Gridiron Balls per element on the board at the same time.'
+- 'Defense Team:'
+- ' * Explodes after 2 turns if not matched.'
+- ' * Deals 500 damage to all enemies on explosion.'
+- ' * Only regular shields can turn into Gridiron Ball.'
+- ' * Maximum of 2 Gridiron Balls per element on the board at the same time.'
+image: https://i.imgur.com/sYWrpON.jpg
+dtReleased: "2026-12-22"
+dtModified: ""
+fancy_name: Running Back of the Shaguad Salamanders
+aetherPower: attack_up
+lb1:
+  power: 870
+  attack: 920
+  defense: 858
+  health: 1593
+lb2:
+  power: 996
+  attack: 1068
+  defense: 996
+  health: 1848
+...

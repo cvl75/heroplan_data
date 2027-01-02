@@ -1,0 +1,46 @@
+---
+name: Jawbreaker
+fancy_name: ' '
+source: ancientUnderroot
+speed: Fast
+power: 9560
+attack: 12182
+defense: 11643
+health: 10332
+skill: Cannibalizing Munch
+skillsObj:
+  special: ds_jawbreaker
+  passives: ""
+  assist: '@da_blindingBlaze#hit=550;heal=100;blindAll=-15%@'
+effects:
+- Deals 300% damage to the target.
+- If the target is of the Ice element, deals 250% damage to nearby enemies.
+- The target gets -3000 defense against Nature for 4 turns.
+types:
+- Hit 1
+- Hit 2 if target is Ice
+- Elemental Defense Debuff 1
+spiritBonus:
+  spiritClass: Barbarian
+  all:
+    attack: "+160"
+    defense: "+120"
+    health: "+45"
+  elementalBond:
+    attack: "+20"
+    defense: "+15"
+    health: "+15"
+  classLink:
+    attack: "+20"
+    defense: "+15"
+    health: "+15"
+assist:
+  name: Blinding Blaze
+  effects:
+  - Deals 550 damage to all enemies.
+  - Recovers 100 health for all allies.
+  - All enemies get -15% accuracy for 5 turns.
+image: https://i.imgur.com/cbWmbcv.jpg
+dtReleased: "2026-12-22"
+dtModified: ""
+...

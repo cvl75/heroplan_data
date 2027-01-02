@@ -8,24 +8,27 @@ power: 1259
 attack: 1279
 defense: 1326
 health: 2253
+skillsObj:
+  special: s_noel
+  passives: '@p_dotOnMinionHit#dot=Frost;dmg=484;turns=4@'
 skill: Sledge Slide
 effects:
-- Boosts health for all allies by 760. Boosted health can exceed max HP.
+- Boosts health of all allies by 760. Boosted health can exceed max HP.
 - 'Enhanced Dodge: All allies get +50% chance to dodge Special Skills that deal damage.
   This effect lasts until the ally successfully dodge once.'
 - After the Enhance Dodge ends or is removed or replaced, the ally gets a Snowsprite
   Minion.
 - The Snowsprite Minion has 20% HP and 20% attack inherited from the caster.
 types:
-- Boosted Heal All
+- Boosts Health All
 - Enhanced Dodge All
-- Summoner All
+- Snowsprite Minion Summoner All
 passives:
-- 'Frost on Minion Hit: Each hit from the Minions owned by this character inflict
+- 'Frost on Minion Hit: Each hit from the Minions owned by the character inflicts
   484 Frost damage over 4 turns.'
 image: https://i.imgur.com/vYCIB57.jpg
 dtReleased: "2025-12-01"
-dtModified: "2026-06-13"
+dtModified: "2026-12-30"
 fancy_name: Joyful Sledge Kid
 aetherPower: damage_reduction
 lb1:
@@ -34,8 +37,8 @@ lb1:
   defense: 1429
   health: 2428
 lb2:
-  power: 1523
-  attack: 1577
-  defense: 1635
-  health: 2778
+  power: 1524
+  attack: 1578
+  defense: 1636
+  health: 2780
 ...

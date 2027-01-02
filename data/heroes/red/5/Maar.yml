@@ -8,6 +8,10 @@ power: 1364
 attack: 1425
 defense: 1415
 health: 2459
+skillsObj:
+  special: s_maar
+  passives: "@p_enhancedShieldsOnSS#elem=Fire;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
 skill: Crimson Guard
 effects:
 - Deals 250% damage to all enemies.
@@ -17,11 +21,12 @@ effects:
 - All allies become Soul Connected for 4 turns. Soul Connected allies share received
   damage.
 types:
+- Titan Expert
 - Hit All
 - Attack Buff All
 - Allies Damage Share
 passives:
-- 'Enhanced Shields on Special: Passive Skill as attacking character'
+- 'Enhanced Shields on Special: Passive Skill as attacking character:'
 - ' * Fire shields on the board become enhanced with +54% critical chance when this
   character casts their Special Skill.'
 - 'Passive Skill as defending character:'
@@ -32,7 +37,7 @@ passives:
   Flare receives additional 150 damage when they receive a critical hit.'
 image: https://i.imgur.com/5hElV6m.jpg
 dtReleased: "2026-10-01"
-dtModified: ""
+dtModified: "2026-12-27"
 fancy_name: Warden of the Rainforest
 aetherPower: defense_up
 lb1:
@@ -42,7 +47,7 @@ lb1:
   health: 2650
 lb2:
   power: 1653
-  attack: 1757
-  defense: 1745
-  health: 3033
+  attack: 1758
+  defense: 1746
+  health: 3034
 ...

@@ -8,41 +8,49 @@ power: 1329
 attack: 1369
 defense: 1390
 health: 2399
+skillsObj:
+  special: s_kitousayomi
+  passives: "@p_weakerMinions#healthP=-50%@\r\n@p_preventBoostedHealing#@\r\n@p_dishonorableDefeat#hit=450%;dot=1500;dotType=Bleed;turns=3@"
 skill: Piercing Kurozuki Katana
 effects:
 - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
-- x1 Mana Charge
+- 'x1 Mana Charge:'
 - ' * Deals 410% damage to the target.'
 - ' * The target receives 396 Poison damage over 2 turns.'
-- x2 Mana Charge
+- 'x2 Mana Charge:'
 - ' * Deals 420% damage to the target and nearby enemies.'
-- ' * The target and nearby enemies receives 549 Poison damage over 3 turns.'
+- ' * The target and nearby enemies receive 549 Poison damage over 3 turns.'
 - ' * After 1 turn the target and nearby enemies get Paralyzed for 2 turns. (Paralyzed
   enemies can''t attack or gain mana and receive +50% increased damage. Once Paralyzed,
-  the effect can''t be cleansed. Bosses, Titans and Mythic Titans are not affected
-  by this status effect.)'
-- x3 Mana Charge
-- ' * Deals 430% damage to all  enemies.'
-- ' * All enemies receives 1044 Poison damage over 4 turns.'
+  the effect can''t be cleansed. A Paralyzed character''s Shielded status is bypassed.
+  Bosses, Titans and Mythic Titans are not affected by this status effect.)'
+- 'x3 Mana Charge:'
+- ' * Deals 430% damage to all enemies.'
+- ' * All enemies receive 1044 Poison damage over 4 turns.'
 - ' * After 1 turn all enemies get Paralyzed for 3 turns. (Paralyzed enemies can''t
   attack or gain mana and receive +50% increased damage. Once Paralyzed, the effect
-  can''t be cleansed. Bosses, Titans and Mythic Titans are not affected by this status
-  effect.)'
+  can''t be cleansed. A Paralyzed character''s Shielded status is bypassed. Bosses,
+  Titans and Mythic Titans are not affected by this status effect.)'
 types:
 - Charge
-- Hit 1/3/All
-- DoT 1/3/All
-- Delayed Paralyze 3/All
+- Hit 1
+- DoT 1
+- Hit 3
+- DoT 3
+- Delayed Paralyze 3
+- Hit All
+- DoT All
+- Delayed Paralyze All
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 - 'Prevent Boosted Healing: Enemies'' health cannot increase above their max health.'
 - 'Dishonorable Defeat: When this character is defeated by a Special Skill, they perform
-  the following actions'
+  the following actions:'
 - ' * The attacker receives 450% damage.'
 - ' * The attacker receives 1500 Bleed damage over 3 turns.'
 image: https://i.imgur.com/bgQoOwE.jpg
 dtReleased: "2026-05-30"
-dtModified: "2026-06-08"
+dtModified: "2026-12-28"
 fancy_name: Midnight Hunter Ronin
 aetherPower: rage
 lb1:
@@ -51,8 +59,8 @@ lb1:
   defense: 1498
   health: 2586
 lb2:
-  power: 1609
-  attack: 1688
-  defense: 1714
-  health: 2959
+  power: 1610
+  attack: 1689
+  defense: 1715
+  health: 2960
 ...

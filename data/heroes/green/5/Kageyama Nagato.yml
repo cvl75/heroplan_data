@@ -8,52 +8,59 @@ power: 1320
 attack: 1392
 defense: 1336
 health: 2385
+skillsObj:
+  special: s_kageyamanagato
+  passives: "@p_weakerMinions#healthP=-50%@\r\n@p_preventBoostedHealing#@\r\n@p_dishonorableDefeat#hit=450%;dot=1500;dotType=Bleed;turns=3@"
 skill: Shuriken Storm
 effects:
 - 'Special Skill has a different effect when charged with 100% / 200% / 300% mana:'
 - 'x1 Mana Charge:'
-- Deals 500% damage to the target.
-- Steals a random dispellable buff from the target to the caster.
-- At the end of each turn, the caster throws a Piercing Shuriken to a random enemy
-  for 2 turns.
+- ' * Deals 500% damage to the target.'
+- ' * Steals a random dispellable buffs from the target to the caster.'
+- ' * At the end of each turn, the caster throws a Piercing Shuriken to a random enemy
+  for 2 turns.'
 - Each Piercing Shuriken deals 330% damage.
 - 'x2 Mana Charge:'
-- Deals 600% damage to the target.
-- Steals 2 random dispellable buffs from the target to the caster.
-- At the end of each turn, the caster and nearby allies throw a Piercing Shuriken
-  to a random enemy for 3 turns.
+- ' * Deals 600% damage to the target.'
+- ' * Steals 2 random dispellable buffs from the target to the caster.'
+- ' * At the end of each turn, the caster and nearby allies throw a Piercing Shuriken
+  to a random enemy for 3 turns.'
 - Each Piercing Shuriken deals 330% damage.
 - 'x3 Mana Charge:'
-- Deals 700% damage to the target.
-- Steals all dispellable buffs from the target to the caster.
-- At the end of each turn, all allies throw a Piercing Shuriken to a random enemy
-  for 5 turns.
+- ' * Deals 700% damage to the target.'
+- ' * Steals all dispellable buffs from the target to the caster.'
+- ' * At the end of each turn, all allies throw a Piercing Shuriken to a random enemy
+  for 5 turns.'
 - Each Piercing Shuriken deals 330% damage.
 types:
 - Charge
 - Hit 1
-- Buff/Buffs Steal each turn 1
-- Hit Random 1 each turn
+- Steals a random Buffs 1
+- Throw Piercing Shuriken Self
+- Steals 2 random Buffs 1
+- Throw Piercing Shuriken 3
+- Steals all Buffs 1
+- Throw Piercing Shuriken All
 passives:
 - 'Weaker Minions: Enemy Minions have -50% HP.'
 - 'Prevent Boosted Healing: Enemies'' health cannot increase above their max health.'
 - 'Dishonorable Defeat: When this character is defeated by a Special Skill, they perform
-  the following actions'
+  the following actions:'
 - ' * The attacker receives 450% damage.'
 - ' * The attacker receives 1500 Bleed damage over 3 turns.'
 image: https://i.imgur.com/YLXKgil.jpg
 dtReleased: "2026-04-06"
-dtModified: "2026-06-08"
+dtModified: "2026-12-29"
 fancy_name: Thief-Shuriken Ronin
 aetherPower: attack_up
 lb1:
   power: 1413
   attack: 1500
   defense: 1440
-  health: 2571
+  health: 2570
 lb2:
-  power: 1598
-  attack: 1716
-  defense: 1647
-  health: 2941
+  power: 1599
+  attack: 1717
+  defense: 1648
+  health: 2942
 ...

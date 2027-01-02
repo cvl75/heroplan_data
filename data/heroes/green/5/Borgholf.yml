@@ -8,24 +8,29 @@ power: 1291
 attack: 1351
 defense: 1316
 health: 2325
+skillsObj:
+  special: s_borgholf
+  passives: "@p_enhancedShieldsOnSS#elem=Nature;modEnhance=+54% critical chance;modWeaken=-47%
+    accuracy@\r\n@p_markTitanHunter#mark=Hunting Flare;turns=4;extraDmg=150@"
 skill: Verdant Trap
 effects:
 - Deals 275% damage to 3 random enemies.
 - Hit enemies become afflicted with Spike Trap.
 - The Spike Trap gives its target -42% defense against Nature. Against Ice Titans,
   the Spike Trap gives its target -65% defense against Nature.
-- Spike Traps explode in 3 turns dealing 300 damage to their owner. (If the Spike
-  Trap is replaced by a new Spike Trap, it explodes. This can happen up to 2 times
-  per turn.)
+- Spike Trap explode in 3 turns dealing 300 damage to their owner. (If a Spike Trap
+  is replaced by a new Spike Trap of the same element, it explodes. This can happen
+  up to 2 times per turn.)
 types:
-- Hit random 3
-- Exploding Spike Trap on hit
+- Titan Expert
+- Hit Random 3
 - Elemental Defense Debuff on hit
+- Exploding Spike Trap on hit
 passives:
-- 'Enhanced Shields on Special: Passive Skill as attacking character'
+- 'Enhanced Shields on Special: Passive Skill as attacking character:'
 - ' * Nature shields on the board become enhanced with +54% critical chance when this
   character casts their Special Skill.'
-- Passive Skill as defending character
+- 'Passive Skill as defending character:'
 - ' * Nature shields on the board become weakened with -47% accuracy when this character
   casts their Special Skill.'
 - 'Mark of the Titan Hunter: When this character casts their Special Skill, they mark
@@ -33,7 +38,7 @@ passives:
   Flare receives additional 150 damage when they receive a critical hit.'
 image: https://i.imgur.com/QlpsKs5.jpg
 dtReleased: "2026-02-16"
-dtModified: "2026-04-28"
+dtModified: "2026-12-27"
 fancy_name: Trapper from the Grove
 aetherPower: regen
 lb1:
@@ -42,8 +47,8 @@ lb1:
   defense: 1418
   health: 2506
 lb2:
-  power: 1563
-  attack: 1666
+  power: 1564
+  attack: 1667
   defense: 1623
-  health: 2867
+  health: 2868
 ...
